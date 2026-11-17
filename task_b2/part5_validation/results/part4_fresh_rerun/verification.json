@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "checks_by_type": {
+    "independent_baseline_comparisons": 49,
+    "marginal_only_closed_form_comparisons": 66,
+    "K3_correlation_closed_form_comparisons": 43,
+    "degenerate_marginal_handling": 1,
+    "full_vs_symmetric_comparisons": 18,
+    "reference_joint_distribution_checks": 3,
+    "nested_information_checks": 6,
+    "correlation_conversion_checks": 63,
+    "classifier_permutation_check": 1
+  },
+  "feasible_LP_problem_instances": 265,
+  "infeasible_LP_problem_instances": 34,
+  "max_formula_or_cross_solver_absolute_error": 5.915268275202834e-13,
+  "worst_numerical_diagnostics": {
+    "primal_equality_residual": 1.1373124664260104e-12,
+    "negative_mass_violation": 4.1203845890791513e-13,
+    "dual_inequality_violation": 5.941258596209309e-11,
+    "primal_dual_gap": 4.99844610146738e-12
+  },
+  "largest_full_joint_K_tested": 13,
+  "largest_symmetric_K_tested": 101,
+  "seed_for_rational_regression_vectors": 20261018,
+  "numerical_acceptance_tolerance": 1e-07,
+  "scope": "Numerical LP validation, with exact prior formulas where available. Symmetric reduction is proved in the notebook."
+}

@@ -1,0 +1,24 @@
+{
+  "marginals": [
+    0.55,
+    0.65,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "initial_width": "7/15",
+  "every_single_query_width": "7/15",
+  "query_e_1based": [
+    1,
+    2
+  ],
+  "query_f_1based": [
+    2,
+    3
+  ],
+  "two_query_width": "5/12",
+  "guaranteed_width_reduction": "1/20",
+  "diminishing_returns": "violated",
+  "batch_budget_2_candidates": 45,
+  "exact_certificates": 14
+}

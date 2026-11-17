@@ -1,0 +1,41 @@
+Part 5：Robust weighted voting under dependence uncertainty
+完成日期：2026-10-25
+
+入口：part5_robust_weighted_voting.ipynb
+该 notebook 已用本地 Python kernel 完整执行，包含证明、实验输出、英文图表和精确证书核验。
+
+核心结论
+1. 只知道各模型准确率、允许任意依赖时，最优非负加权投票的最坏准确率恰等于最佳单模型准确率。全文给出共同 U 构造及达到性证明。
+2. 严格多数规则把 tie 记为失败；任意含平票规则都被某条 tie-free 规则逐状态支配。因此可搜索有限条规则。最终最优规则全部无平票。
+3. K=3 有4条规则；K=5有81条规则、7种置换类型，提供完整解析分类。分类、margin LP 枚举和独立 Boolean 枚举相互一致。
+4. 对每条规则解 moment LP，保存有理 primal/dual 证书，并用精确分数比较外层最优值。14个展示场景共700个精确内层证书。
+5. 一个经筛选的构造例子中，权重(1,1,3,1,1)/7的保证为37/38，最佳单模型及最佳奇数等权子集均为18/19。共同最坏分布及dual polynomial形成精确saddle-point certificate。该例证明收益可能存在，不代表典型性能。
+
+独立验证
+兄弟目录 part5_validation 实际复跑了 Part 1–4，并检查46个P5场景、1955个精确下界证书。独立LP与主实现的最优值差不超过4.44e-16。
+发现并修复：外层浮点平手容差可能丢弃很小的收益；现精确证书通过时按Fraction比较，未认证时按真实浮点最大值选取。近似平手回归通过。
+实际notebook执行另发现跨目录sys.path插入导致同名run_experiments被遮蔽，现导入完Part 4后恢复搜索路径；notebook已重新执行通过。
+
+复现命令（在项目根目录；使用Python 3.12环境）
+  .venv/Scripts/python.exe task_b2/part5/run_experiments.py
+  .venv/Scripts/python.exe task_b2/part5/execute_notebook.py
+  .venv/Scripts/python.exe task_b2/part5_validation/independent_verification.py
+  .venv/Scripts/python.exe task_b2/part5_validation/crosscheck_production.py
+依赖版本见 requirements.txt。若重新安装环境，可运行 python -m pip install -r task_b2/part5/requirements.txt。
+请保留同级 part4 和 part5_validation；前者提供状态和输入校验，后者提供独立检查数据。
+
+主要输出
+  results/design_comparison.csv：14场景和全部baseline
+  results/all_rule_minima.csv：全部规则的精确下界
+  results/exact_certificates.json：700份有理证书
+  results/star_saddle_certificate.json：构造例子的共同最坏分布、dual证书和81规则分数
+  results/rules_k3.json、rules_k5.json：完整规则目录与权重
+  results/enumeration_k3.json、enumeration_k5.json：枚举和精确剪枝记录
+  results/verification.json：主验证摘要
+
+适用边界
+非负归一化权重、二分类、给定population moments；全局规则搜索仅支持K=3或5。未训练真实数据集，未建立有限样本置信保证。浮点 infeasible 结论无精确Farkas证书。任意输入的有理重建不保证成功；失败时明确标记未认证。
+允许某个权重大于1/2；若禁止单模型规则、限制权重或改变平票计分，需重新分析。
+
+独立研究模块
+research_extension/independent_pair_query_research.ipynb 研究固定规则下的pair信息查询，提供two-copy LP、bounded-error推广、non-submodularity反例和正反实验结果。该模块不属于P5权重优化，不将探索性成果宣称为已确立的论文创新。

@@ -1,0 +1,42 @@
+独立研究模块：Goal-directed pair-moment queries / Vote-width Query (VWQ)
+日期：2026-10-25
+
+与 P5 的关系
+本模块固定二分类、奇数 K、等权 majority rule，只选择下一步获取哪个 pair moment。
+P5 优化投票权重；这里优化信息获取，不把二者混为同一个成果。
+
+主要成果
+1. 证明 two-copy LP 可精确表示查询后的最坏 accuracy interval width，无需对连续 response 做网格搜索。
+2. 推导 coordinatewise bounded-error oracle 的对应 LP；未声称 finite-sample coverage。
+3. 给出明确非 submodular 反例：K=5，p=(11/20,13/20,7/10,4/5,9/10)。
+   所有单 pair 查询的最坏宽度仍是 7/15；查询 (1,2) 与 (2,3) 后为 5/12，保证缩减 1/20。
+   14 个 rational primal-dual certificates 已严格验证；两份 marginals RHS 已逐项核对。
+4. 6 组合成场景、每组 6 queries，与 widest-pair、lexicographic、24 个 random orders 对照。
+   VWQ 对 random mean 为 4 胜 2 负；对 widest-pair 为 2 胜 4 负，不能宣称普遍胜出。
+5. 数值验证包含 12 次独立 range-solver 对照、12 次 attaining response 检验、60 次 response 上界检验、12 次 bounded-noise 检验。
+
+理论边界
+two-copy 等价性属于模型层面的 exact formulation，普通 HiGHS 输出只作数值解。
+精确证书仅对指定 rational-input 反例提供；45 个 two-query batches 的比较仍为数值枚举。
+myopic minimax policy 不等于 horizon-optimal policy；worst-response guarantee 不等于每个 oracle law 的 realized 最优。
+bounded-error 模型要求误差可按坐标独立变化；不是从有限数据自动获得的置信区域。
+
+新颖性位置
+Moment LP、goal-oriented design、second-order majority analysis 都有成熟文献。
+当前贡献是本项目具体组合、严谨推导、反例和公开失败情况的 prototype，尚不能声称文献首创。
+Easy and optimal queries to reduce set uncertainty (2017) 为重要近邻；已读出版商 abstract、introduction 和 section snippets，未获取完整正文。
+该文已研究基于 minimax/Bayesian criteria 减少输出集合不确定性的 myopic queries；其 yes/no local-bound、pairwise-comparison protocol 与本模块 real-valued moment oracle 不同，但不足以排除一般形式等价。
+完整引用、访问范围和主张边界见 notebook References and access notes 及 references.bib。
+
+可交付文件
+independent_pair_query_research.ipynb：包含中文论述、英文摘要与图表、定理证明、结果和文献。
+pair_query.py：two-copy LP、bounded-error 模型、query policy、exact-certificate verifier。
+run_pair_query_experiments.py：独立验证、synergy、baseline 对照、noise sensitivity。
+results/：全部候选分数、query paths、最终表、图、精确证书与验证摘要。
+
+复现命令（从 workspace 根目录）
+.venv/Scripts/python.exe task_b2/research_extension/run_pair_query_experiments.py
+.venv/Scripts/python.exe task_b2/research_extension/execute_notebook.py
+
+Python 3.12；依赖版本见 requirements.txt。程序复用 Part 4 的 mixture generator 和 range solver 作交叉核验。
+build_notebook.py 会重建 notebook 源码并清空输出；修改叙述时先运行它，再运行 execute_notebook.py。

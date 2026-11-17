@@ -1,0 +1,7 @@
+case,p,rho_exact,rho,q_exact,feasible,A_min,A_max
+p50_rho0,0.5,0,0.0,1/4,True,0.25,0.75
+p70_rho0,0.7,0,0.0,49/100,True,0.73,0.91
+p70_min_feasible_rho,0.7,-3/7,-0.42857142857142855,2/5,True,1.0,1.0
+p70_part2_worst_rho,0.7,2/7,0.2857142857142857,11/20,True,0.55,0.85
+p70_rho1,0.7,1,1.0,7/10,True,0.7,0.7
+p50_rho_minus_04_INFEASIBLE,0.5,-2/5,-0.4,3/20,False,,

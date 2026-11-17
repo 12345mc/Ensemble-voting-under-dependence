@@ -1,0 +1,84 @@
+{
+  "part1": {
+    "fresh_result": {
+      "status": "passed",
+      "exact_binary_enumeration_cases": 55,
+      "exact_increment_and_symmetry_cases": 336,
+      "floating_point_grid_cases": 5050,
+      "maximum_increment_absolute_error": 1.7867651802561113e-16,
+      "scope": "Finite computational checks; not a substitute for the proofs."
+    },
+    "identical_to_saved_result": true,
+    "seconds": 0.17579660000046715
+  },
+  "part2": {
+    "fresh_result": {
+      "status": "passed",
+      "exact_exchangeable_equal_constructions": 105,
+      "exact_general_constructions_and_full_joint_lps": 674,
+      "equal_bound_monotonicity_checks": 1050,
+      "max_lp_vs_closed_form_absolute_error": 6.938893903907228e-16,
+      "max_lp_equality_constraint_residual": 9.880984919163893e-15,
+      "largest_general_construction_support_in_checks": 10,
+      "seed_for_rational_test_vectors": 20261018,
+      "lp_K_values": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "scope": "Finite exact checks and floating-point LP verification; proofs cover all odd K."
+    },
+    "identical_to_saved_result": true,
+    "seconds": 1.1965395999995962
+  },
+  "part3": {
+    "fresh_result": {
+      "status": "passed",
+      "distinct_p_q_cases": 2935,
+      "feasible_cases_with_exact_constructions_and_two_LP_extrema": 1077,
+      "infeasible_cases_confirmed_by_LP": 1858,
+      "exact_attaining_and_midpoint_distributions_checked": 3231,
+      "p_rho_grid_checks": 779,
+      "independence_and_Part2_recovery_checks": 101,
+      "max_LP_vs_formula_absolute_error": 4.440892098500626e-16,
+      "max_LP_equality_constraint_residual": 2.220446049250313e-16,
+      "scope": "K=3 symmetric moments; full-joint LP has no symmetry constraint. Finite tests supplement the proofs."
+    },
+    "identical_to_saved_result": true,
+    "seconds": 4.462411000000429
+  },
+  "part4": {
+    "fresh_result": {
+      "status": "passed",
+      "checks_by_type": {
+        "independent_baseline_comparisons": 49,
+        "marginal_only_closed_form_comparisons": 66,
+        "K3_correlation_closed_form_comparisons": 43,
+        "degenerate_marginal_handling": 1,
+        "full_vs_symmetric_comparisons": 18,
+        "reference_joint_distribution_checks": 3,
+        "nested_information_checks": 6,
+        "correlation_conversion_checks": 63,
+        "classifier_permutation_check": 1
+      },
+      "feasible_LP_problem_instances": 265,
+      "infeasible_LP_problem_instances": 34,
+      "max_formula_or_cross_solver_absolute_error": 5.915268275202834e-13,
+      "worst_numerical_diagnostics": {
+        "primal_equality_residual": 1.1373124664260104e-12,
+        "negative_mass_violation": 4.1203845890791513e-13,
+        "dual_inequality_violation": 5.941258596209309e-11,
+        "primal_dual_gap": 4.99844610146738e-12
+      },
+      "largest_full_joint_K_tested": 13,
+      "largest_symmetric_K_tested": 101,
+      "seed_for_rational_regression_vectors": 20261018,
+      "numerical_acceptance_tolerance": 1e-07,
+      "scope": "Numerical LP validation, with exact prior formulas where available. Symmetric reduction is proved in the notebook."
+    },
+    "identical_to_saved_result": true,
+    "seconds": 3.795766699999149
+  }
+}

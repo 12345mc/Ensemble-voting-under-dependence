@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "exact_binary_enumeration_cases": 55,
+  "exact_increment_and_symmetry_cases": 336,
+  "floating_point_grid_cases": 5050,
+  "maximum_increment_absolute_error": 1.7867651802561113e-16,
+  "scope": "Finite computational checks; not a substitute for the proofs."
+}

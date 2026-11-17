@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "distinct_p_q_cases": 2935,
+  "feasible_cases_with_exact_constructions_and_two_LP_extrema": 1077,
+  "infeasible_cases_confirmed_by_LP": 1858,
+  "exact_attaining_and_midpoint_distributions_checked": 3231,
+  "p_rho_grid_checks": 779,
+  "independence_and_Part2_recovery_checks": 101,
+  "max_LP_vs_formula_absolute_error": 4.440892098500626e-16,
+  "max_LP_equality_constraint_residual": 2.220446049250313e-16,
+  "scope": "K=3 symmetric moments; full-joint LP has no symmetry constraint. Finite tests supplement the proofs."
+}

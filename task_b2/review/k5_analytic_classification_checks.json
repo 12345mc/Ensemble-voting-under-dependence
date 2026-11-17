@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "types": [
+    {
+      "type": "dictator",
+      "integer_weights": [
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "normalization": 9,
+      "winning_pairs_1based": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "distinct_labeled_rules": 5
+    },
+    {
+      "type": "no_winning_pair",
+      "integer_weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "normalization": 5,
+      "winning_pairs_1based": [],
+      "distinct_labeled_rules": 1
+    },
+    {
+      "type": "one_edge",
+      "integer_weights": [
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "normalization": 9,
+      "winning_pairs_1based": [
+        [
+          1,
+          2
+        ]
+      ],
+      "distinct_labeled_rules": 10
+    },
+    {
+      "type": "star_2",
+      "integer_weights": [
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "normalization": 13,
+      "winning_pairs_1based": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "distinct_labeled_rules": 30
+    },
+    {
+      "type": "star_3",
+      "integer_weights": [
+        4,
+        2,
+        2,
+        2,
+        1
+      ],
+      "normalization": 11,
+      "winning_pairs_1based": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "distinct_labeled_rules": 20
+    },
+    {
+      "type": "star_4",
+      "integer_weights": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "normalization": 7,
+      "winning_pairs_1based": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "distinct_labeled_rules": 5
+    },
+    {
+      "type": "triangle",
+      "integer_weights": [
+        3,
+        3,
+        3,
+        1,
+        1
+      ],
+      "normalization": 11,
+      "winning_pairs_1based": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "distinct_labeled_rules": 10
+    }
+  ],
+  "distinct_rules": 81,
+  "independent_integer_weight_checks": 11006,
+  "scope": "Exact integer comparisons; finite checks supplement the analytic classification proof."
+}

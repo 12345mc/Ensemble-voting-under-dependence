@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "scenario_count": 14,
+  "rule_counts": {
+    "K3": 4,
+    "K5": 81
+  },
+  "analytic_k5_classification_matches_DFS": true,
+  "independent_Boolean_catalog_matches": [
+    3,
+    5
+  ],
+  "exact_inner_LP_certificates": 700,
+  "all_scenario_global_optima_compared_as_Fractions": true,
+  "scope": "Nonnegative normalized strict-majority voting, ties get zero guaranteed credit. All stated optimizers are tie-free.",
+  "constructed_example_selection": {
+    "seed": 20261025,
+    "trial": 99,
+    "counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      6,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      46
+    ],
+    "search_limit": 120,
+    "selection": "first example beating all unweighted odd subsets"
+  }
+}

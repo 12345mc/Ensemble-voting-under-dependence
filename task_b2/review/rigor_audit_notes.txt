@@ -1,0 +1,194 @@
+数学严谨性审查记录：Part 1-4 与 P5 核心结论
+审查日期：2026-10-25
+范围：现有 notebook 的推导、实现代码，以及 paper/build_paper.py 中的论断。
+本记录由独立审查代理完成；未改写 Part 1-4 原文件。
+
+1. 审查结论与问题严重程度
+
+未发现会推翻 Part 1-4 核心结论的数学错误。原有定理的适用条件与实现基本一致。
+
+需要保留的数值限制（低严重程度，现有文字已大体说明）：
+  (a) HiGHS 返回 infeasible 属于浮点求解结果；当前 Part 1-4 没有为每次不可行判定导出精确 Farkas certificate。
+  (b) primal residual、dual violation 和 primal-dual gap 很小，支持浮点解可信，但本身不是任意精度的代数证书。
+  (c) 完整状态 LP 仅测试至 K=13；K=101 结论依赖完全对称输入下的精确 reduction，不能宣传为任意异质 101 模型问题的计算能力。
+  (d) 构造分布展示“可能的最坏情况”，不能据此推断实际训练模型通常具有这种依赖关系。
+
+P5 必须新增并明确的定义条件：
+  (a) 使用非负权重，归一化为 sum_i w_i=1。
+  (b) 目标是 P(sum_i w_i Z_i>1/2)，即 tie 被记为失败或弃权；这不自动等同于任意标签 tie-breaking 策略的实际分类准确率。
+  (c) 允许某个权重大于 1/2，因此规则类包含 dictator / single-model decision。
+  (d) 要加入额外的权重上限、下限或公平性限制时，需要重新论证；不能直接沿用无约束 simplex 上的最优结论。
+
+2. Part 1：独立 baseline
+
+二项尾概率公式与 K 到 K+2 的增量公式正确。Coupling 证明只有两种状态会改变结果：原 S=n 且新增两者均对；原 S=n+1 且新增两者均错。相减得到
+  A_(K+2)-A_K = C(2n+1,n) [p(1-p)]^(n+1)(2p-1).
+严格单调性正确地排除了 p=0 和 p=1。Chebyshev 证明依赖固定 p 与 odd K；p=1/2 的结论由补事件对称性单独处理，完整。
+实现中的 Fraction 枚举和恒等式检查与上述公式一致。大 K 直接计算二项式的潜在数值问题已经用 K<=101 的实验范围加以限定。
+
+3. Part 2：一般边际 sharp lower bound 及达到性
+
+将 p_(1)>=...>=p_(K)，P_j=sum_(i<=j) p_(i)，m=(K+1)/2，令
+  alpha=max(0,max_(j=m,...,K) [P_j-m+1]/[j-m+1]).
+逐状态的子集计数不等式给出 A>=alpha。
+
+达到性的审查要点：
+  v_i^+=min(p_i,alpha)/alpha，v_i^-=(p_i-alpha)_+/(1-alpha)。
+当 0<alpha<1 时，这两个向量均在 [0,1]^K 内，并满足 p_i=alpha v_i^+ +(1-alpha)v_i^-。
+令 H={i:p_i>alpha}。若 |H|<=m-1，显然 sum v_i^-<=m-1；否则使用 alpha 定义中的 j=|H| 项，仍有 sum v_i^-<=m-1。
+取达到正最大值的 j_*。j_*=m 时，alpha<=p_(m)；j_*>m 时，由 r_(j_*-1)<=r_(j_*)=alpha 得 p_(j_*)>=alpha。因此至少 m 个 v_i^+=1，正确分支可始终获胜。
+区间拼接与随机平移格点的 systematic sampling 引理可让总成功数仅取 floor(sum v) 或 ceil(sum v)，因此错误分支始终失败。
+混合后的准确率恰为 alpha。alpha=0 与 alpha=1 的端点也都正确覆盖，包括 K=1。
+
+代码中的 ceil(b-U)-ceil(a-U) 与半开区间格点计数一致，Fraction 实现不依赖浮点舍入。所有目标概率在数学上确实可以达到。
+上界 A_+(p)=1-A_-(1-p) 使用 odd K 的补事件关系，正确。
+
+4. Part 3：K=3 的 p,q 可行域与区间唯一性
+
+给定共同 marginal p 和全部共同二阶矩 q，令 t=P(111)。八个状态必为：
+  P(000)=1-3p+3q-t；每个 singleton=p-2q+t；每个 doubleton=q-t；P(111)=t。
+这是由约束直接解出的一维 affine family；无需额外假设 exchangeability。
+非负性等价于 max(0,2q-p)<=t<=min(q,1-3p+3q)，进一步等价于
+  max(0,p-1/3,2p-1)<=q<=p。
+准确率 A=3q-2t，因此 min=max(q,6p-3q-2)，max=min(3q,2p-q)。
+对 0<p<1，区间宽度为零当且仅当 q=q_min 或 q=p；可行域内部宽度严格正。该结论也覆盖 p=1/3 和 p=2/3 的折点。
+p=0 或 p=1 时相关系数无定义，代码转向 p,q 并拒绝人为 rho，处理正确。
+PSD 反例 p=.5,rho=-.4 的计算正确：相关矩阵特征值为 .2,1.4,1.4，但 q=.15<1/6，不能对应三元 Bernoulli 分布。
+
+5. Part 4：完整 LP、对称化及渐近结论
+
+完整 LP 对每个 z in {0,1}^K 引入质量 w_z，使用归一化、全部单点矩和指定 pairs 的矩；目标为 majority event 指示。LP 与相容联合分布一一对应。
+缺失 pair 未被设置成 rho=0。代码对常量 marginal 的 correlation conversion 正确报错，允许直接提供 forced pair moments。
+
+对称 reduction 证明成立的条件：全部 p_i=p，且所有 unordered pairs 都有相同 q。对任意联合分布在所有置换上平均，约束与目标不变；反向以 a_s=P(S=s) 抽计数后均匀抽大小 s 的子集，可逐点恢复 p 与 q。因此 K+1 变量模型是精确模型等价。
+任意异质 p_i 或仅部分 pairs 的输入不能在不改变问题的前提下直接平均套用。代码和正文已明确限制。
+K=1 的 q 参数应无意义；代码已拒绝，正文命题限定 K>=3。
+
+rho=0 时 Bernoulli 变量两两独立，Var(S)=Kp(1-p)。Chebyshev 给出的统一误差界对所有相容分布成立，故固定 p>1/2 时最坏准确率趋于 1；该结论不蕴含有限 odd K 上单调。
+固定 0<rho<=1、1/2<p<1 时，独立与完全同步分支的混合是合法反例，极限 1-rho(1-p)<1。其存在足以否定普遍趋于 1，不需要把混合族当作最优分布族。
+不同 lambda 场景没有嵌套关系；同一场景中增加相容约束才保证上下界收缩。现有叙述正确区分了这两点。
+
+6. P5 可直接采用的定理：仅知 marginals 时，加权最优为最佳单模型
+
+定理。给定 p_i in [0,1]，令 W={w>=0:sum w_i=1}，并把 tie 记为失败。则
+  max_(w in W) min_(law:E Z_i=p_i) P(w·Z>1/2) = max_i p_i。
+
+证明。令 p_max=max_i p_i。构造共同 U~Uniform[0,1] 且 Z_i=1{U<p_i}。该分布满足全部 marginals。只要 U>=p_max，所有 Z_i 都为零，任何 w in W 均投票失败。因此，对所有 w，其最坏准确率不超过 p_max。
+另一方面，选取达到 p_max 的 j，并令 w_j>1/2，即可实现 g_w(z)=z_j；这条规则在任何相容联合分布下的准确率都等于 p_j。上下界相合。
+
+说明。无需实际把其余权重设为零：只要允许单权重超过 1/2，即使所有权重严格为正，dictator 规则也可实现。该结论同样限制对允许规则进行独立随机化后的保证，因为上述共同 U 分布对所有规则同时给出上界。
+若允许负权重、翻转基模型、label prior 或其他分类决策规则，则已改变可选规则类，不能直接引用此结论。
+
+7. P5 可直接采用的引理：可以只考虑 tie-free rules
+
+引理。令 g_w(z)=1{w·z>1/2}，w in W。存在所有权重严格正且没有任何 subset tie 的 w'，使对全部 z in {0,1}^K 都有 g_(w')(z)>=g_w(z)。
+
+证明。由于只有有限个状态，原来全部 winning states 的 margin w·z-1/2 存在严格正的最小值。先取任意足够小的邻域，使该邻域内权重都保留这些 strict inequalities。simplex 的相对内部在该邻域内非空；再避开有限个 proper hyperplanes sum_(i in S) w_i=1/2，即可选到内部的 generic w'。所有旧 winning states 仍然 winning；旧 losing 或 tie states 的 payoff 都是零，改变它们不会降低 payoff。因此得到逐点支配。
+
+该结论不要求原始 w 也在 simplex 内部，也不要求 marginals 相同。逐点支配意味着对任何给定的非空分布不确定集，都可把最优搜索限制到有限个 tie-free chambers。
+限制：若 tie payoff=1/2（随机打破平票），上述“旧 tie payoff=0”的支配论证失效。实际预测的 tie-breaking 需另行定义；本引理不能不加说明地挪用。
+
+8. P5 可直接采用的 K=3 分类与最优式
+
+定理。K=3 时，tie-free 的非负归一化 weighted-majority rules 恰为三个 dictator 和普通 majority 四类。
+证明。若某个 w_i>1/2，则 g_w(z)=z_i。否则所有 w_i<1/2，由 sum w_i=1，任意两个权重之和均大于 1/2，所以恰在至少两个 Z_i=1 时成功。
+结合第 7 节，给定任意非空 moment uncertainty set，稳健最优值为
+  max{p_1,p_2,p_3, min_(law in uncertainty set) P(Z_1+Z_2+Z_3>=2)}。
+最后一项可用 K=3 完整联合分布 LP 计算；等 marginal、等 pair moment 时可代入 Part 3 的闭式解。
+
+9. P5 可直接采用的 K=5 完整解析分类
+
+定理。K=5 时，tie-free 的非负归一化 weighted-majority rules 一共 81 条带编号规则。它们分为 7 个置换等价类型，均可由严格正权重实现。
+
+证明。
+第一步。若某个 singleton winning，则其权重超过 1/2，规则为相应 dictator，共 5 条。
+第二步。否则全部 singleton losing。tie-free 且 sum w_i=1 意味着 self-duality：g_w(1-z)=1-g_w(z)。因此所有 4-subsets winning，所有 3-subsets 的结果由其互补 2-subsets 决定。规则完全由 winning pairs 图 G 确定。
+第三步。G 中任意两条边必须相交。若两条 winning pairs 不相交，其四个权重之和严格大于 1，与第五个权重非负矛盾。
+第四步。两两相交的边族只能是 star 的子图或完整 triangle。证明：选取两条不同边 ab,ac；若所有边均经过 a，则是 star。否则一条不经过 a 的边为了同时交于 ab 和 ac，只能是 bc。任何还要同时交于 ab、ac、bc 的边只能是这三条边之一。因此图恰为 triangle。
+第五步。每个允许的图都可由下列正整数代表权重归一化实现，故必要条件也是充分条件。由于代表的权重总和均为奇数，任意 subset 的整数和都不可能等于一半总和，自动 tie-free。
+
+类型                 未归一化权重       总和   winning pairs（1-based）       不同带编号规则数
+dictator             (5,1,1,1,1)         9      12,13,14,15；singleton 1 赢    5
+无 winning pair      (1,1,1,1,1)         5      无                            1
+单边                 (3,3,1,1,1)         9      12                           10
+2-edge star          (5,3,3,1,1)        13      12,13                        30
+3-edge star          (4,2,2,2,1)        11      12,13,14                     20
+4-edge star          (3,1,1,1,1)         7      12,13,14,15                   5
+triangle             (3,3,3,1,1)        11      12,13,23                     10
+
+计数：无边 1；单边 C(5,2)=10；2-edge stars 为 5*C(4,2)=30；3-edge stars 为 5*C(4,3)=20；4-edge stars 为 5；triangles 为 C(5,3)=10。非 dictator 共 76，加 5 个 dictator 得 81。
+注意 dictator 与 4-edge star 具有相同的 winning-pair 图，但 singleton 的结果不同；分类时必须先把 dictator 单独取出。
+
+由以上解析完整性和第 7 节的支配引理，K=5 全局稳健加权优化可精确化为对 81 条确定规则分别求内层 moment LP，再取最大值。规则枚举本身不依赖数值搜索、权重网格或局部优化。
+若内层 LP 也提供 rational primal/dual certificate，则可进一步为指定有理输入给出端到端精确最优证书。
+
+10. 分类实现的独立验证
+
+已逐一核对七类代表的全部 32 个状态和全部 10 个 pairs。对所有权重排列去重，得到互不重叠的 5,1,10,30,20,5,10 条规则，合计 81。
+另独立枚举每个权重取整数 0,...,6 的全部非零向量，筛出 11006 个 tie-free 向量，全部对应上述 81 条规则之一。
+验证摘要：task_b2/review/k5_analytic_classification_checks.json。
+这一有限测试用于检查代表和代码；完整性依据第 9 节的证明，不能用有限测试代替证明。
+
+11. 文献与创新定位
+
+Part 1-4 已明确区分经典概率界与本项目的自洽推导，建议继续保留。P5 的图论分类和有限规则优化属于 weighted voting / threshold functions 的自然小规模分析，在完成针对性文献检索前不宜称为新的分类定理。
+可以将本项目的方法贡献定位为：把规则分类、分布不确定性和可验证最优证书连接起来，形成可复现的小规模 robust voting 分析流程。其是否达到独立研究创新要求，仍需与相关文献逐项比较。
+
+12. 独立研究模块：two-copy LP 的数学审查
+
+已审查 research_extension/pair_query.py 与 run_pair_query_experiments.py。
+本模块固定 majority vote 的决策规则，只选择需要进一步了解的 pair moments，目标与 P5 的权重优化不同。
+
+设当前可行分布集合 P 为非空紧 polytope，目标准确率为 c^T w，查询集合 E 对应线性测量 H_E w。对精确回答 y，posterior 为
+  P_y={w in P:H_E w=y}。
+最坏回答后的剩余区间宽度为
+  W(E)=max_(y:P_y非空) [max_(w in P_y)c^T w-min_(w in P_y)c^T w]。
+等价地，
+  W(E)=max {c^T(w_plus-w_minus): w_plus,w_minus in P,
+                                      H_E w_plus=H_E w_minus}。
+
+等价性证明：任何 posterior 内的上下界分布都满足 two-copy 的共同回答约束，因此其宽度不超过 LP 最优值。反过来，two-copy 的任意最优解给出共同回答 y，并使对应 posterior 的宽度至少为该目标值；而这一 posterior 宽度又不超过全局 W(E)。上下界相合。P 的紧性保证最优解存在。
+这不是交换 max 和 min 的未经证明步骤，而是将“存在共同回答”的条件直接写成两份分布之间的等式。
+
+有界误差版本：若每个查询满足 |q_e-y_e|<=epsilon_e，且没有额外的跨坐标误差耦合，则两份分布共享某个合法回答，当且仅当
+  |q_e(w_plus)-q_e(w_minus)|<=2 epsilon_e，逐 e 成立。
+证明是两个闭区间相交的充要条件。取两份 q 的中点作为 y，即可同时满足两边误差界。由于 q 本身在 [0,1] 中，中点也在 [0,1] 中；将 posterior moment bands 截到 [0,1] 不改变结果。
+如果误差有联合 budget、协方差限制或其他跨查询耦合，必须改写共同回答条件，不能直接沿用逐坐标 box 形式。
+
+13. 查询策略与保证的范围
+
+固定 budget 的 choose_query 穷举全部 nonadaptive batches，并对每批计算数值 W(E)。模型搜索空间是完整的，但 LP 数值解仍受 tolerance 限制。
+依次观测回答、更新 P 后再求一个 query，是 one-step greedy adaptive policy。它并没有求解全局最优多步 decision tree；不能将每一步的最优性叠加为全局 adaptive 最优性。
+程序只在确定 query 后读取 oracle[pair]，未发现用未来回答选择 query 的信息泄漏。
+random baseline 展示24个随机顺序的经验均值和分位范围；其10%-90%阴影不是置信区间。输入 moment bands 是确定性假设，不是自动生成的统计置信区间。
+
+发现并已由研究代理修正的两个细节：
+  (a) 原 docstring 的“Exact best”改为 numerical enumeration，避免把完整模型枚举与精确算术混为一谈。
+  (b) lexicographic tie tolerance 可能选中比最小浮点评分大不超过1e-9的 batch。返回值现改为所选 batch 的实际评分，确保后续 guarantee 与所选 query 对应。
+
+14. Non-submodularity 反例及证书独立审查
+
+固定 marginals 为 (11/20,13/20,7/10,4/5,9/10)，定义 F(E)=W(empty)-W(E)。
+令 e=(1,2)，f=(2,3)，按1-based编号。精确证书给出
+  W(empty)=W({e})=W({f})=7/15，W({e,f})=5/12。
+因此 F({e})=F({f})=0，F({e,f})=1/20>0，直接违反
+  F({e})+F({f})>=F({e,f})+F(empty)。
+这严格否定此 F 的一般 submodularity；它不自动证明具体 greedy policy 的近似比、实际路径表现或 adaptive submodularity 的任何结论。
+另有10个 single-query exact certificates，说明本例每一个单独查询的最坏剩余宽度都等于7/15。
+
+独立证书核验方法：没有重新运行 LP，而是从全部32个二元状态重新构造 two-copy 的 B、b 和 c，将导出的每个证书与原始数学模型逐项比较，再用 Fraction 检查 primal 非负性与等式、dual 不等式，以及 primal objective=dual objective。
+结果：14个证书全部通过。它们分别是 empty、e、f、ef，加全部10个single，其中e和f与single组存在重复，不应称为14个不同查询集合。
+
+rational reconstruction 的必要限制：函数对输入矩阵与RHS也做 limit_denominator，因此一般情况下严格证明的是重构后的有理 LP。当前指定小数对应上述明确分数，且已显式核对两份RHS中的[1,p]以及全部coupling RHS=0，故本例证书确实对应原始指定有理输入。
+45个二查询batch的最小评分目前是数值穷举结果。除非全部候选都进一步给出 exact certificates，否则“全局最优batch值精确为5/12”不应作为已证定理；非submodularity反例只需要上述四个集合的精确值，已经充分。
+
+15. 独立研究 Notebook 与结果叙述的补充审查
+
+已逐节阅读 independent_pair_query_research.ipynb 的数学文本。定理1和定理2均给出双向可行性论证；固定同一个未知 oracle law、二分类、固定投票规则、当前P非空、逐坐标box误差这些条件均明确。
+Notebook 明确区分 batch与adaptive、one-step与全horizon、worst-case width与给定oracle的realized width，没有把反例过度推广成greedy在所有路径上失败。
+它说明 pair moments 在完整预测矩阵已知时通常可以一起计算，因此该query模型需要额外的访问或测量成本动机；这是正确且必要的应用边界。
+
+已直接核对 query_summary.csv：VWQ 在6场景中对random mean为4胜2负，对widest-pair为2胜4负，和Notebook一致。
+其中 K7 lambda=.35 的VWQ为0.4608125，widest为0.488875，random mean约0.5117083333；K7 lambda=0 的相应值为0.474375、0.4075、0.4579340278。
+bounded_noise_sensitivity.csv 中 epsilon=.02 时宽度约.4433333333，epsilon=.08时回到7/15，和Notebook一致。
+未重复运行实验或LP。本补充审查未发现需要阻断交付的数学或结果叙述错误。

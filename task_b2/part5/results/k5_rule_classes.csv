@@ -1,0 +1,8 @@
+type,representative_unnormalized,labeled_rules
+single_classifier,5;1;1;1;1,5
+no_winning_pair,1;1;1;1;1,1
+one_winning_pair,3;3;1;1;1,10
+two_edge_star,5;3;3;1;1,30
+three_edge_star,4;2;2;2;1,20
+four_edge_star,3;1;1;1;1,5
+triangle,3;3;3;1;1,10

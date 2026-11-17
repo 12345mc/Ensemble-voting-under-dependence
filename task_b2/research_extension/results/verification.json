@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "independent_range_comparisons": 12,
+  "attaining_response_checks": 12,
+  "sampled_response_upper_bound_checks": 60,
+  "bounded_noise_response_checks": 12,
+  "LP_calls": 3992,
+  "maximum_numerical_residual": 1.3278267374516872e-13,
+  "exact_synergy_certificates": 14,
+  "experiment_scenarios": 6,
+  "random_orders_per_scenario": 24,
+  "query_budget": 6,
+  "noise_sensitivity_points": 7,
+  "seed": 20261025,
+  "selection_audit": "choose_query sees only current polytope; oracle read occurs afterward",
+  "scope": "exact population pair oracle or deterministic bounded errors; no statistical coverage claim"
+}

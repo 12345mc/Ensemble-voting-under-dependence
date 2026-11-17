@@ -1,0 +1,15 @@
+scenario,K,p_vector,known_pairs,best_single,uniform_lower,best_odd_subset_lower,optimal_lower,optimal_lower_exact,weights,rule_type,optimal_rule_count,all_rules_exactly_certified,reference_accuracy
+equal70_K3_marginals,3,7/10;7/10;7/10,0,0.7,0.55,0.7,0.7,7/10,0;0;1,single_classifier,3,True,
+equal70_K3_pairs_lambda0,3,7/10;7/10;7/10,3,0.7,0.73,0.73,0.73,73/100,1/3;1/3;1/3,majority3,1,True,
+equal70_K3_pairs_lambda1/5,3,7/10;7/10;7/10,3,0.7,0.604,0.7,0.7,7/10,0;0;1,single_classifier,3,True,
+heterogeneous_K3_marginals,3,3/5;13/20;7/10,0,0.7,0.475,0.7,0.7,7/10,0;0;1,single_classifier,1,True,
+heterogeneous_K3_pairs_lambda0,3,3/5;13/20;7/10,3,0.7,0.635,0.7,0.7,7/10,0;0;1,single_classifier,1,True,
+heterogeneous_K3_pairs_lambda1/5,3,3/5;13/20;7/10,3,0.7,0.518,0.7,0.7,7/10,0;0;1,single_classifier,1,True,
+equal70_K5_marginals,5,7/10;7/10;7/10;7/10;7/10,0,0.7,0.5,0.7,0.7,7/10,0;0;0;0;1,single_classifier,5,True,
+equal70_K5_pairs_lambda0,5,7/10;7/10;7/10;7/10;7/10,10,0.7,0.7,0.73,0.73,73/100,0;0;1/3;1/3;1/3,triangle,10,True,
+equal70_K5_pairs_lambda1/5,5,7/10;7/10;7/10;7/10;7/10,10,0.7,0.56,0.7,0.7,7/10,0;0;0;0;1,single_classifier,5,True,
+heterogeneous_K5_marginals,5,3/5;13/20;7/10;3/4;4/5,0,0.8,0.5,0.8,0.8,4/5,0;0;0;0;1,single_classifier,1,True,
+heterogeneous_K5_pairs_lambda0,5,3/5;13/20;7/10;3/4;4/5,10,0.8,0.7041666666666667,0.815,0.815,163/200,0;0;1/3;1/3;1/3,triangle,1,True,
+heterogeneous_K5_pairs_lambda1/5,5,3/5;13/20;7/10;3/4;4/5,10,0.8,0.5966666666666667,0.8,0.8,4/5,0;0;0;0;1,single_classifier,1,True,
+heterogeneous_K5_chain,5,3/5;13/20;7/10;3/4;4/5,4,0.8,0.585,0.8,0.8,4/5,0;0;0;0;1,single_classifier,1,True,
+constructed_star_example,5,55/76;13/19;18/19;65/76;16/19,10,0.9473684210526315,0.7894736842105263,0.9473684210526315,0.9736842105263158,37/38,1/7;1/7;3/7;1/7;1/7,four_edge_star,2,True,1.0

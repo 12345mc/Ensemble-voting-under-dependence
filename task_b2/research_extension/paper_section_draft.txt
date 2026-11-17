@@ -1,0 +1,104 @@
+论文正文两页建议稿：目标导向的 pair-moment 信息获取
+（供主文编辑采用；未修改 build_paper.py，未增加实验。）
+
+版面建议
+第一页：问题动机与定义 → two-copy 命题和短证明 → 非 submodular 反例。
+第二页：六场景设置 → 六行结果表 → 结果解释、近邻定位与适用边界。
+六面板路径图移入补充材料；正文不必再重复。14份精确证书、45个batch数值枚举、3992次LP残差等实现核验放附录。
+bounded-error 是一个简短推论即可，不必占另一套实验图。勿给“小论文扩展”比核心P1–P5更多篇幅。
+
+可直接采用的正文
+
+X. 目标导向的 pair-moment 信息获取
+
+前述分析在给定信息下选择投票规则；本节固定等权 majority rule，考察应优先获取哪些 pair moments。我们以查询后 accuracy interval 的最坏残余宽度为目标，得到一个可直接求解的 two-copy LP。该问题适用于 pair-specific 联合测量或访问具有实际成本的情形；若完整的有标签 prediction matrix 已经可得，各 pair estimates 通常能一并计算，此时逐 pair 查询预算并无天然优势。
+
+X.1 查询目标与 two-copy 表示
+
+沿用二分类、奇数K和正确性向量 z∈{0,1}^K 的设定，固定 c_z=1{Σ_i z_i≥(K+1)/2}。当前已知 marginals 及部分 pair 信息定义非空 moment polytope P⊆Δ_{2^K}。记其 accuracy interval 宽度为 W(P)=max_{x∈P}cᵀx−min_{x∈P}cᵀx。对 e=(i,j)，定义 h_e(z)=z_i z_j；exact population oracle 返回 h_eᵀx⋆，其中同一个未知真实分布 x⋆∈P 贯穿整个查询过程。对预先选定的 batch Q，H_Q 的各行为 h_eᵀ，response y 的后验集合为 P_Q(y)={x∈P:H_Qx=y}。最坏残余宽度定义为
+
+    D_Q(P)=max_{y∈H_Q P} W(P_Q(y)).                 (E1)
+
+命题（two-copy LP）。若P非空，则
+
+    D_Q(P)=max{cᵀ(x⁺−x⁻):x⁺,x⁻∈P, H_Qx⁺=H_Qx⁻}.   (E2)
+
+证明。任一非空后验集合的上、下端点均满足(E2)，所以其宽度不超过右侧最优值。反之，(E2)中的每一可行分布对共享某个response，目标值不超过该response对应的后验宽度。P为概率单纯形中的闭集，故紧；右侧达到最大值，其最优分布对的共同response也达到左侧最大值。两边相等。
+
+式(E2)用一个含2^{K+1}个非负变量的LP替代了对连续responses的搜索，但仍保留对K的指数复杂度。我们将逐步选择数值上最小 D_{ {e} }(P) 的策略记为 Vote-width Query（VWQ），观测response后更新P。它是one-step minimax design，不能被称为整个查询horizon的全局最优策略。实现仅使用当前P选择query，再读取oracle；1e−9以内的数值并列按lexicographic顺序处理。
+
+若每个response满足|y_e−h_eᵀx⋆|≤ε_e，且误差按坐标独立地在给定box内变化，则(E2)的等式约束可替换为|H_Q(x⁺−x⁻)|≤2ε。原因是两个分布能共享同一response恰好等价于各坐标允许区间相交，中点response即可实现。该结论依赖确定的error bounds，本身不是finite-sample coverage guarantee。
+
+X.2 查询协同：单个无保证改善，联合可严格改善
+
+令K=5、p=(11/20,13/20,7/10,4/5,9/10)，初始仅已知marginals。对全部10个singleton pair queries均有
+
+    D_∅=D_{ {g} }=7/15,
+    D_{ {(1,2),(2,3)} }=5/12.                     (E3)
+
+这些等式由有理primal-dual certificates逐项验证，而非由浮点近似猜测。令F(Q)=D_∅−D_Q，则F单调非减，但取e=(1,2)、f=(2,3)有
+
+    F({f})−F(∅)=0 < 1/20=F({e,f})−F({e}).        (E4)
+
+因此guaranteed width reduction一般不满足submodularity，不能直接套用依赖diminishing returns的greedy近似保证。该反例为batch或look-ahead查询提供动机；它并不证明任意look-ahead方法必然更好，也不意味着单个query在某个具体真实分布下没有realized收益。
+
+X.3 合成验证及适用边界
+
+实验固定K∈{5,7}与λ∈{0,0.35,0.7}，共6个场景。K=5采用上述p；K=7采用p=(0.55,0.60,0.65,0.70,0.75,0.80,0.85)。Oracle分布以概率1−λ独立生成各Z_i，以概率λ令Z_i=1{U≤p_i}，U∼Unif(0,1)。所有moments均由同一个合法population law精确计算。每个方法获得6次query，比较VWQ、当前pair自身可行区间最宽的widest-pair、lexicographic顺序和24个固定seed的随机顺序。选择阶段不读取未查询moments。表X给出6次query后的realized accuracy interval width；数值越小表示信息越充分。
+
+Table X. Realized accuracy interval width after six pair queries.
+K   λ      VWQ       Widest pair   Lexicographic   Random mean   All pairs
+5   0.00   0.285000   0.262500      0.295000        0.302135      0.235833
+5   0.35   0.294271   0.293792      0.307406        0.337954      0.274208
+5   0.70   0.240250   0.210167      0.240250        0.221878      0.154500
+7   0.00   0.474375   0.407500      0.474375        0.457934      0.251667
+7   0.35   0.460813   0.488875      0.460813        0.511708      0.381042
+7   0.70   0.398625   0.408875      0.398625        0.427463      0.232625
+
+Table note: Random mean averages 24 random query orders. “All pairs” is an information reference requiring 10 queries for K=5 and 21 for K=7 in total, and is not a six-query competitor.
+
+VWQ在6个场景中有4个优于random mean、2个劣于random mean；对widest-pair则仅2胜4负。其优化的D_Q是对所有可能responses取最坏值，而表X是在固定x⋆下的realized width，二者不能混同。大量minimax score并列以及myopic horizon也可能限制选择效果。结果支持two-copy formulation和查询协同现象的可计算性，尚不支持VWQ经验上普遍优越的结论。查询缩窄的是对固定vote accuracy的识别区间，并没有改变真实accuracy。
+
+目标导向的信息获取已有研究基础。Attia等以quantity of interest的posterior uncertainty设计Bayesian实验；更接近本节的是Ben Abdallah等对集合不确定性的myopic query design，其minimax/Bayesian规则选择local-bound或pairwise-comparison的yes/no queries。此处使用joint-probability polytope和real-valued pair-moment oracle，形成特定的majority-accuracy formulation；这类query protocol差异尚不足以支持一般方法首创的主张。本文将其作为可复现的研究扩展，保留non-submodularity反例与完整正反结果。若进一步处理实际有限数据，仍需同时有效的moment confidence regions和可信的查询成本模型。
+
+供主编使用的压缩选项
+如两页过满，依次删：1. 表中lexicographic列（仍在文字和补充材料说明baseline）；2. error-band段落移入附录；3. 复杂度与1e−9并列细节移入实现附录。必须保留：定理假设与短证明、反例四个精确数、6场景失败结果、population oracle与有限样本的区分、近邻工作的存在。
+
+Bibliography核验记录（primary sources）
+
+[B] N. Ben Abdallah, S. Destercke, and M. Sallak. Easy and optimal queries to reduce set uncertainty. European Journal of Operational Research, 256(2):592–604, 2017. DOI:10.1016/j.ejor.2016.06.038.
+官方出版记录：https://www.sciencedirect.com/science/article/pii/S0377221716304593
+作者列表页面：https://www.hds.utc.fr/~sallakmo/dokuwiki/fr/publis_hal
+作者团队页面：https://www.hds.utc.fr/~sdesterc/dokuwiki/doku.php?id=orus
+姓名：Nadia Ben Abdallah / Sébastien Destercke / Mohamed Sallak；正式文献可保留首字母以避免重音排版问题。
+年份应采用卷期出版年2017（16 January 2017）；DOI和早期作者团队页面有2016并不意味着正式卷期年份为2016。
+可访问范围：出版商搜索索引提供abstract、introduction和section snippets；直接open返回403，完整正文未获取。不要称已精读全文，不能排除与一般框架的等价性。
+
+[A] A. Attia, A. Alexanderian, and A. K. Saibaba. Goal-Oriented Optimal Design of Experiments for Large-Scale Bayesian Linear Inverse Problems. Inverse Problems, 34(9):095009, 2018. DOI:10.1088/1361-6420/aad210.
+作者preprint及DOI：https://arxiv.org/abs/1802.06517
+全文：https://arxiv.org/html/1802.06517v2
+卷期article number由作者机构slides核对：https://web.cels.anl.gov/~aattia/Files/Slides/ANL/ANL_DA_Oct_18.pdf
+此文是Bayesian linear inverse problems、A/D criteria，不是此处set-based worst interval width。正文一两句定位足够。
+
+[G] P. Germain, A. Lacasse, F. Laviolette, M. Marchand, and J.-F. Roy. Risk Bounds for the Majority Vote: From a PAC-Bayesian Analysis to a Learning Algorithm. Journal of Machine Learning Research, 16:787–860, 2015.
+正式PDF：https://jmlr.org/papers/volume16/germain15a/germain15a.pdf
+期刊页面：https://jmlr.org/papers/v16/germain15a.html
+重要校正：期刊HTML误写Mario March；正式PDF第一页是Mario Marchand，引用应采用Marchand。JMLR16(26)的26为article index，可写16:787–860避免把它当传统期号。
+此文C-bound/MinCq提供平均质量与disagreement的先例；不能把“二阶信息用于majority”作为本项目创新。
+
+[M] A. Masegosa, S. Lorenzen, C. Igel, and Y. Seldin. Second Order PAC-Bayesian Bounds for the Weighted Majority Vote. Advances in Neural Information Processing Systems, 33, 2020.
+正式proceedings：https://proceedings.neurips.cc/paper/2020/hash/386854131f58a556343e056f03626e00-Abstract.html
+作者、标题、会议卷号与年份已核对；本次未从成功获取的官方页面核到页码，正式引用可省页码，不应自行补造。
+
+[D] E. Delage and Y. Ye. Distributionally Robust Optimization Under Moment Uncertainty with Application to Data-Driven Problems. Operations Research, 58(3):595–612, 2010. DOI:10.1287/opre.1090.0741.
+正式出版记录：https://pubsonline.informs.org/doi/abs/10.1287/opre.1090.0741
+作者preprint：https://web.stanford.edu/~yyye/distRobOpt_OR_rev0.pdf
+出版商记录核对了作者、年份、卷期、页码和DOI；preprint的首页期刊占位信息不得拿来当正式出版年份/页码。
+
+[R] A. K. Ramachandra and K. Natarajan. Tight Probability Bounds with Pairwise Independence. arXiv:2006.00516v4, 2021.
+实际阅读版本：https://arxiv.org/html/2006.00516v4
+版本记录：https://arxiv.org/abs/2006.00516
+准确日期：v4为12 May 2021；arXiv当前默认v6为23 Nov 2022。若论文正文使用我们实际核对的v4 §1.1，应明确写v4/2021，不把它称为最新版本，也不擅自加未核实的期刊信息。
+
+引用安排
+独立扩展的两页正文只必须引用[A]和[B]；[R]可复用主文moment-LP相关工作。[G][M][D]放主文related work/limitations，避免独立扩展把文献综述又重复一遍。Bibliography里的访问审计注释不应全部占用正文；放复现附录或资料说明即可。
