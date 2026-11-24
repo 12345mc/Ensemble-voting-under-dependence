@@ -10,6 +10,8 @@ DSAA2011 · Fall 2026 · Task B, Project 2
 
 公告第 1–3 页给出提交要求，第 6 页为 B2 原题。课程要求使用 NeurIPS 2026 模板，报告正文 6–8 页，并随 ZIP 提交报告和演示文稿 PDF。上方完整研究稿为 18 页研究版本。
 
+**Group 09 Canvas 提交包：** [`submission/dist/09_taskB-project2.zip`](submission/dist/09_taskB-project2.zip)（含 6 页报告、演示 PDF、notebook、requirements）。生成脚本：[`submission/build_submission_pack.py`](submission/build_submission_pack.py)。
+
 | 研究问题 | 代码、Notebook 与结果 |
 | --- | --- |
 | 独立假设下，增加模型数如何改变投票准确率？ | [P1 · Independent baseline](task_b2/part1/) |
