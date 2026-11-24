@@ -1,0 +1,15 @@
+{
+  "scenario": "constructed_star_example_rerun",
+  "guarantee": 0.9736842105263154,
+  "target_37_38": 0.9736842105263158,
+  "abs_error": 4.440892098500626e-16,
+  "weights": [
+    "1/7",
+    "1/7",
+    "3/7",
+    "1/7",
+    "1/7"
+  ],
+  "matches_37_38": true,
+  "n_pairs": 10
+}

@@ -1,0 +1,31 @@
+{
+  "note": "no strict certified gain over singleton in searched grid",
+  "best_gap": "0",
+  "best": {
+    "ps": [
+      "11/20",
+      "7/10",
+      "17/20"
+    ],
+    "pair": [
+      0,
+      1
+    ],
+    "q": "1/4",
+    "frechet": [
+      0.25,
+      0.55
+    ],
+    "best_single": "17/20",
+    "majority_lower_exact": "17/20",
+    "weighted_exact": "17/20",
+    "weights": [
+      "0",
+      "0",
+      "1"
+    ],
+    "rule_id": 170,
+    "all_certified": true,
+    "strict_gain_over_singleton": false
+  }
+}

@@ -20,6 +20,7 @@ DSAA2011 · Fall 2026 · Task B, Project 2
 | 如何在一般情形下计算界，并利用对称性降维？ | [P4 · Moment LP 与数值实验](task_b2/part4/) |
 | 哪些权重能最大化最坏准确率？ | [P5 · 三模型与五模型的稳健加权](task_b2/part5/) · [独立验证](task_b2/part5_validation/) |
 | 固定投票规则后，查询哪些 pair moments 最有价值？ | [信息查询实验](task_b2/research_extension/) |
+| 查询目标与可重加权 maximin 是否一致？ | [P6 · Joint query–reweight](task_b2/part6_joint_design/) |
 
 ## 复现实验
 

@@ -1,0 +1,4 @@
+scenario,K,p_vector,best_single,margin_majority_lower,best_vwq_pair,best_reweight_pair,ranking_reversal,best_reweight_guarantee,best_reweight_gain_vs_singleton
+K3_het,3,0.6000;0.7000;0.8000,0.8,0.55,0-1,0-1,False,0.8,0.0
+K5_het,5,0.6000;0.6500;0.7000;0.7500;0.8000,0.8,0.5,2-4,2-4,False,0.8,0.0
+K5_near_equal,5,0.6800;0.7000;0.7200;0.7400;0.7600,0.76,0.5333333333333333,0-1,0-1,False,0.76,0.0

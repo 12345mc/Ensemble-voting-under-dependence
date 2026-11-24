@@ -1,0 +1,18 @@
+{
+  "ps": [
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8
+  ],
+  "n_batches": 120,
+  "best_vwq_batch": "0-1;0-2;0-3",
+  "best_vwq_width": 0.4666666666666667,
+  "best_reweight_batch": "2-3;2-4;3-4",
+  "best_reweight_guarantee": 0.8150000000000001,
+  "best_reweight_gain": 0.015000000000000013,
+  "ranking_reversal": true,
+  "n_batches_at_top_gain": 1,
+  "n_batches_with_strict_gain": 1
+}

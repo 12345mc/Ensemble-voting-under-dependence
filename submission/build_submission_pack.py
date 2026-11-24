@@ -153,7 +153,11 @@ def build_report():
             "the maximin value equals the best singleton accuracy. With additional pair "
             "moments, certified constructions can strictly beat both the singleton and the "
             "best odd equal-weight subset—for example a K=5 star-weight rule achieving 37/38 "
-            "versus 18/19.",
+            "versus 18/19. A new Part 6 studies the interaction of pair-moment queries with "
+            "post-query weight redesign: single pairs do not lift maximin above the singleton, "
+            "yet among three-pair batches the query that best shrinks majority width is not the "
+            "unique batch that raises redesignable maximin (certified top-triangle gain 163/200 "
+            "versus singleton 4/5).",
             s["abstract"],
         )
     )
@@ -436,62 +440,95 @@ def build_report():
         )
     )
 
-    story.append(Paragraph("7. Methodological remarks", s["h1"]))
+    story.append(Paragraph("7. New extension: queries vs redesignable weights", s["h1"]))
     story.append(
         Paragraph(
-            "All bounds reported as sharp are accompanied by either an explicit coupling or a "
-            "primal LP support of matching value. Dual polynomials (or dual multipliers on "
-            "margin/pair constraints) provide independent certificates that the reported "
-            "numbers cannot be improved within the stated information model. Floating-point "
-            "solves are cross-checked against rational reconstructions for the key Part 5 "
-            "examples. Where exchangeable reductions are used, we also solve the full-state "
-            "LP on overlapping small-K instances to confirm agreement.",
+            "Part 5 fixes the information set then optimizes weights; the companion VWQ module "
+            "fixes majority and chooses pair queries. Part 6 studies their interaction on "
+            "p=(3/5,13/20,7/10,3/4,4/5). After any single pair—whether the oracle answers "
+            "adversarially on the Frechet interval or returns the product moment—the weighted "
+            "maximin remains the singleton value 4/5. On the related K=3 vector (3/5,7/10,4/5), "
+            "VWQ residual widths still separate the three pairs (0.2, 0.3, 0.4). Thus shrinking "
+            "majority interval width is not the same objective as lifting redesignable maximin.",
             s["body"],
         )
     )
     story.append(
+        KeepTogether(
+            [
+                fig("task_b2/part6_joint_design/results/single_pair_objectives.png", 15.5 * cm),
+                Paragraph(
+                    "Figure 9. Single-pair queries: VWQ widths vs product-response weighted maximin.",
+                    s["caption"],
+                ),
+            ]
+        )
+    )
+    story.append(
         Paragraph(
-            "Limitations. Exact LPs scale as 2^K (or K+1 under full exchangeability). Our "
-            "computations focus on odd K ≤ 51 for equal-margin closed/constructive bounds and "
-            "on K∈{3,5} for exhaustive weighted-rule search. Extending certified weight design "
-            "to larger K would require symmetry pruning or column generation.",
+            "Among all 120 three-pair batches under product moments, exactly one batch strictly "
+            "beats the singleton: the top triangle {(2,3),(2,4),(3,4)} with certified guarantee "
+            "163/200 and weights (0,0,1/3,1/3,1/3). The VWQ-best batch is instead a star on the "
+            "weakest model, {(0,1),(0,2),(0,3)}, which does not raise weighted maximin. This is "
+            "a concrete ranking reversal between width minimization and redesignable maximin "
+            "(Figure 10). Re-solving the Part 5 star saddle still recovers 37/38.",
+            s["body"],
+        )
+    )
+    story.append(
+        KeepTogether(
+            [
+                fig("task_b2/part6_joint_design/results/batch3_objective_scatter.png", 14.5 * cm),
+                Paragraph(
+                    "Figure 10. Three-pair batches: VWQ width versus product-moment weighted maximin.",
+                    s["caption"],
+                ),
+            ]
+        )
+    )
+
+    story.append(Paragraph("8. Methodological remarks", s["h1"]))
+    story.append(
+        Paragraph(
+            "Sharp bounds are accompanied by couplings or primal LP supports; dual multipliers "
+            "certify optimality in the stated information model. Key Part 5/6 examples use "
+            "rational reconstruction. Limitations: exact LPs scale as 2^K; exhaustive weight "
+            "search covers K∈{3,5}; Part 6 product-moment batches are a structured oracle model, "
+            "not finite-sample estimates.",
             s["body"],
         )
     )
 
-    story.append(Paragraph("8. Main insight", s["h1"]))
+    story.append(Paragraph("9. Main insight", s["h1"]))
     story.append(
         Paragraph(
-            "Accuracy, independence, pairwise correlation, and the full joint play "
-            "qualitatively different roles. Independence paints an optimistic scaling law. "
-            "Margins alone support sharp but pessimistic guarantees that often collapse to "
-            "singleton strength. Pairwise correlations add partial diversity information and "
-            "shrink intervals without eliminating ambiguity for majority events. Full joints—"
-            "or optimized weights under richer moments—are required for tight guarantees. "
-            "Empirically, robust weighting helps only when information beyond margins is "
-            "available; otherwise the safest rule is to trust the best model.",
+            "Independence is optimistic; margin-only adversaries return you to the best model; "
+            "pairwise moments shrink majority intervals without eliminating ambiguity; redesignable "
+            "weights help only with enough dependence information. Part 6 sharpens this: the "
+            "pair batch that most reduces majority width need not be the batch that unlocks a "
+            "weighted free lunch—query design must state which objective it serves.",
             s["body"],
         )
     )
 
-    story.append(Paragraph("9. Reproducibility", s["h1"]))
+    story.append(Paragraph("10. Reproducibility", s["h1"]))
     story.append(
         Paragraph(
-            "Modules task_b2/part1–part5 contain code, notebooks, and frozen results/. "
-            "Independent validation in part5_validation re-solves LPs and checks certificates; "
-            "optimal-value discrepancies remain at machine precision (≤4.44e-16). Reproduce "
-            "with the companion requirements file and project notebook from the repository root.",
+            "Modules task_b2/part1–part5 and part6_joint_design contain code and frozen results/. "
+            "Part 5 validation re-solves LPs to machine precision; Part 6 writes verification.json "
+            "with the 163/200 triangle certificate and star regression. Reproduce via the "
+            "companion requirements file and project notebook.",
             s["body"],
         )
     )
 
-    story.append(Paragraph("10. Contribution and AI-use statements", s["h1"]))
+    story.append(Paragraph("11. Contribution and AI-use statements", s["h1"]))
     story.append(
         Paragraph(
             "<b>Contributions (Group 09).</b> Team members jointly developed the Part I–II "
-            "analysis, implemented the moment-LP pipeline (Parts 3–4), designed the robust "
-            "weighting search with exact certificates (Part 5), validated results, and prepared "
-            "the submission pack (report, slides, notebook). All members reviewed the final "
+            "analysis, implemented the moment-LP pipeline (Parts 3–4), designed robust weighting "
+            "with certificates (Part 5), added the Part 6 query–reweight interaction experiments, "
+            "validated results, and prepared the submission pack. All members reviewed the final "
             "documents.",
             s["body"],
         )
@@ -609,14 +646,24 @@ def build_presentation():
             Paragraph("Certified star example: weights (1,1,3,1,1)/7 achieve 37/38 vs 18/19.", s_b),
         ]
     )
-    # 7 takeaway
+    # 7 part6
+    story += slide(
+        [
+            Paragraph("Part 6 — Queries vs redesignable weights", s_h),
+            Paragraph("Single pair query: weighted maximin stays at best singleton (adv. & product).", s_b),
+            Paragraph("But VWQ widths still separate pairs (K=3: 0.2 / 0.3 / 0.4).", s_b),
+            Paragraph("Among 120 three-pair batches: only top triangle lifts maximin (163/200 > 4/5).", s_b),
+            Paragraph("VWQ-best batch ≠ reweight-best batch → ranking reversal.", s_b),
+        ]
+    )
+    # 8 takeaway
     story += slide(
         [
             Paragraph("Takeaways", s_h),
             Paragraph("1. Independence is optimistic; adversarial dependence returns you to the best model.", s_b),
-            Paragraph("2. Correlations partially identify ensemble accuracy—intervals remain.", s_b),
-            Paragraph("3. Robust weighting pays off only with information beyond margins.", s_b),
-            Paragraph("4. All numerical claims are backed by exact / high-precision certificates.", s_b),
+            Paragraph("2. Correlations shrink intervals but leave residual ambiguity.", s_b),
+            Paragraph("3. Robust weighting needs information beyond margins.", s_b),
+            Paragraph("4. Query design must state its objective: width ≠ maximin lift.", s_b),
         ]
     )
     # 8 end
@@ -755,9 +802,32 @@ def build_notebook():
                 "cell_type": "markdown",
                 "metadata": {},
                 "source": [
-                    "## 5. Optional full re-run (slower)\n",
+                    "## 5. Part 6 — joint query / reweight interaction\n",
                     "\n",
-                    "Uncomment to regenerate Part 5 experiments from scratch.\n",
+                    "Single-pair insufficiency, 3-pair ranking reversal, and certified top-triangle gain `163/200`.\n",
+                ],
+            },
+            {
+                "cell_type": "code",
+                "metadata": {},
+                "execution_count": None,
+                "outputs": [],
+                "source": [
+                    "import json\n",
+                    "p6 = ROOT/'task_b2'/'part6_joint_design'/'results'\n",
+                    "print(json.loads((p6/'verification.json').read_text(encoding='utf-8'))['status'])\n",
+                    "print('batch3', json.loads((p6/'batch3_summary.json').read_text(encoding='utf-8')))\n",
+                    "print('triangle', json.loads((p6/'top_triangle_certificate.json').read_text(encoding='utf-8')))\n",
+                    "print('star', json.loads((p6/'star_rerun.json').read_text(encoding='utf-8')))\n",
+                ],
+            },
+            {
+                "cell_type": "markdown",
+                "metadata": {},
+                "source": [
+                    "## 6. Optional full re-run (slower)\n",
+                    "\n",
+                    "Uncomment to regenerate Part 5 / Part 6 experiments from scratch.\n",
                 ],
             },
             {
@@ -768,6 +838,7 @@ def build_notebook():
                 "source": [
                     "# import runpy\n",
                     "# runpy.run_path(str(ROOT/'task_b2'/'part5'/'run_experiments.py'), run_name='__main__')\n",
+                    "# runpy.run_path(str(ROOT/'task_b2'/'part6_joint_design'/'run_experiments.py'), run_name='__main__')\n",
                     "print('Skipped by default. Saved results already verified.')\n",
                 ],
             },

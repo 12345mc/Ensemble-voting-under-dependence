@@ -1,0 +1,83 @@
+{
+  "module": "part6_joint_design",
+  "status": "passed",
+  "claims": [
+    "A single pair query does not raise adversarial (nor product-response) weighted maximin above the best singleton on the heterogeneous K=5 test vector.",
+    "VWQ still distinguishes pairs by residual majority width, so width-minimization and maximin-lift are different objectives.",
+    "Among 3-pair batches under product moments, some batches (e.g. the top triangle) strictly beat the singleton; VWQ-best and reweight-best batches can differ.",
+    "Part 5 star construction still recovers 37/38 numerically after re-optimization."
+  ],
+  "single_pair_claim": {
+    "ps": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "best_single": 0.8,
+    "n_pairs": 10,
+    "all_adv_gains_nonpositive": true,
+    "all_product_gains_nonpositive": true,
+    "vwq_widths_not_all_equal": false
+  },
+  "batch3_summary": {
+    "ps": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "n_batches": 120,
+    "best_vwq_batch": "0-1;0-2;0-3",
+    "best_vwq_width": 0.4666666666666667,
+    "best_reweight_batch": "2-3;2-4;3-4",
+    "best_reweight_guarantee": 0.8150000000000001,
+    "best_reweight_gain": 0.015000000000000013,
+    "ranking_reversal": true,
+    "n_batches_at_top_gain": 1,
+    "n_batches_with_strict_gain": 1
+  },
+  "top_triangle": {
+    "batch": "2-3;2-4;3-4",
+    "ps": [
+      "3/5",
+      "13/20",
+      "7/10",
+      "3/4",
+      "4/5"
+    ],
+    "moments": {
+      "2-3": "21/40",
+      "2-4": "14/25",
+      "3-4": "3/5"
+    },
+    "exact_guarantee": "163/200",
+    "best_single": "4/5",
+    "weights": [
+      "0",
+      "0",
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "all_certified": true,
+    "strict_gain": true
+  },
+  "star_rerun": {
+    "scenario": "constructed_star_example_rerun",
+    "guarantee": 0.9736842105263154,
+    "target_37_38": 0.9736842105263158,
+    "abs_error": 4.440892098500626e-16,
+    "weights": [
+      "1/7",
+      "1/7",
+      "3/7",
+      "1/7",
+      "1/7"
+    ],
+    "matches_37_38": true,
+    "n_pairs": 10
+  }
+}
