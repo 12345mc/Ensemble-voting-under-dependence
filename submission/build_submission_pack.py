@@ -36,15 +36,14 @@ def main_text_page_count(reader):
     raise RuntimeError("Cannot locate the References heading to check the main-text page limit")
 
 
-def build_report(engine="auto", command=None):
+def compile_document(source, engine, command):
     """Compile from submission/ into a fresh temporary directory.
 
     Tectonic/latexmk manage reruns. Direct LaTeX engines run twice. A compiler
     failure never copies a stale report over the previous deliverable.
     """
-    source = SUBMISSION / "report.tex"
     if not source.is_file():
-        raise FileNotFoundError(f"Official report source is missing: {source}")
+        raise FileNotFoundError(f"LaTeX source is missing: {source}")
     if command:
         executable = shutil.which(command) or str(Path(command).resolve())
         if not Path(executable).is_file():
@@ -62,7 +61,8 @@ def build_report(engine="auto", command=None):
     if engine not in {"tectonic", "latexmk", "pdflatex", "xelatex", "lualatex"}:
         raise ValueError(f"Unsupported engine {engine!r}; specify --latex-engine explicitly")
     DIST.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="taskb_report_") as temporary:
+    log_path = DIST / f"{source.stem}_build.log"
+    with tempfile.TemporaryDirectory(prefix=f"taskb_{source.stem}_") as temporary:
         output = Path(temporary).resolve()
         if engine == "tectonic":
             args = [executable, "--keep-logs", "--outdir", str(output), str(source)]
@@ -81,143 +81,33 @@ def build_report(engine="auto", command=None):
                                     errors="replace", stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, check=False)
             log.append(f"Pass {pass_number}: {engine}\n{result.stdout}")
-            (DIST / "report_build.log").write_text("\n".join(log), encoding="utf-8")
+            log_path.write_text("\n".join(log), encoding="utf-8")
             if result.returncode:
-                raise RuntimeError(f"{engine} failed; see {DIST / 'report_build.log'}\n"
+                raise RuntimeError(f"{engine} failed; see {log_path}\n"
                                    + result.stdout[-6000:])
-        built = output / "report.pdf"
+        built = output / source.with_suffix(".pdf").name
         if not built.is_file():
-            raise RuntimeError("Compiler did not produce a fresh report.pdf")
+            raise RuntimeError(f"Compiler did not produce {built.name}")
         from pypdf import PdfReader
         reader = PdfReader(built)
         pages = len(reader.pages)
-        main_pages = main_text_page_count(reader)
-        if not 6 <= main_pages <= 8:
-            raise RuntimeError(f"Main text uses {main_pages} pages; submission requires 6–8, "
-                               "excluding references and later contribution statements")
-        destination = DIST / f"report_{STEM}.pdf"
+        if source.stem == "report":
+            main_pages = main_text_page_count(reader)
+            if not 6 <= main_pages <= 8:
+                raise RuntimeError(f"Main text uses {main_pages} pages; submission requires 6–8, "
+                                   "excluding references and later contribution statements")
+        destination = DIST / f"{source.stem}_{STEM}.pdf"
         shutil.copy2(built, destination)
-    print(f"Report: {main_pages} main-text pages, {pages} total, compiled with {engine}")
+    print(f"{source.name}: {pages} pages, compiled with {engine}")
     return destination, pages
 
 
-def build_presentation():
-    """PDF slides with portable built-in fonts and one-based model labels."""
-    from reportlab.lib import colors
-    from reportlab.lib.pagesizes import A4, landscape
-    from reportlab.lib.styles import ParagraphStyle
-    from reportlab.lib.units import cm
-    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Image
-    from reportlab.lib.utils import ImageReader
-    ink = colors.HexColor("#19344b")
-    title = ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=28,
-                           leading=34, textColor=ink, spaceAfter=20)
-    heading = ParagraphStyle("heading", fontName="Helvetica-Bold", fontSize=24,
-                             leading=29, textColor=ink, spaceAfter=22)
-    body = ParagraphStyle("body", fontName="Helvetica", fontSize=17, leading=24,
-                          spaceAfter=15, textColor=colors.HexColor("#26333b"))
-    formula = ParagraphStyle("formula", parent=body, fontName="Helvetica-Bold",
-                             textColor=colors.HexColor("#1e6b68"), spaceAfter=18)
-    small = ParagraphStyle("small", parent=body, fontSize=12, leading=17,
-                           textColor=colors.HexColor("#576672"))
-    slides = [
-        ("Ensemble Voting Beyond Independence", [
-            ("DSAA2011 / Task B Project 2 / Group 09", body),
-            ("Sharp majority bounds, robust weights, and the value of pair information", body),
-            ("Binary correctness indicators. Model labels start at 1.", small)]),
-        ("What supports a voting guarantee?", [
-            ("Z<sub>i</sub> = 1 when model i is correct, with P(Z<sub>i</sub> = 1) = p<sub>i</sub>.", body),
-            ("For odd K, majority succeeds when S = sum Z<sub>i</sub> &gt; K/2.", formula),
-            ("Independence specifies a joint law. Marginals and pair moments usually leave many compatible joint laws.", body),
-            ("We first bound a fixed rule, then optimize nonnegative weights, and finally examine queries.", body)]),
-        ("Part I: two couplings, different guarantees", [
-            ("Independence, K = 2m - 1: A<sub>K+2</sub> - A<sub>K</sub> = C(2m-1,m-1)[p(1-p)]<super>m</super>(2p-1).", formula),
-            ("Proof idea: condition on the old vote being one vote from the threshold. With p &gt; 1/2, gains exceed losses.", body),
-            ("Margins only, common p: L = max(0, [Kp - (m-1)]/[K-m+1]).", formula),
-            ("S &lt;= (m-1) + (K-m+1)1{S &gt;= m} gives the lower bound. Mixing uniform subsets of size m-1 with the all-correct state attains its positive branch.", small)]),
-        ("Part II: one free triple moment", [
-            ("For K=3 with common p and pair moment q, set t = P(111). Symmetrization preserves constraints and the objective.", body),
-            ("P(111)=t, each P(110)=q-t, each P(100)=p-2q+t, P(000)=1-3p+3q-t.", formula),
-            ("Nonnegative masses give max(0,2q-p) &lt;= t &lt;= min(q,1-3p+3q). Majority accuracy is 3q-2t. Both sharp endpoints are attained.", body),
-            ("p=0.7, q=0.49 give [0.73,0.91]. Zero pairwise correlation does not imply mutual independence.", small)]),
-        ("LPs extend the calculation beyond symmetry", [
-            ("One variable for each of the 2<super>K</super> binary states. Constraints enforce normalization, marginals, and observed pair moments.", body),
-            ("Minimize or maximize the fixed voting payoff over compatible joint laws.", formula),
-            ("A primal distribution attains a bound. A feasible dual solution with the same value certifies optimality.", body),
-            ("Exchangeable reduction requires symmetric constraints and payoff. Numerical residual checks and exact rational certificates are reported separately.", small)]),
-        ("Robust weights need dependence information", [
-            ("w<sub>i</sub> &gt;= 0, sum w<sub>i</sub> = 1. A state wins exactly when w<super>T</super>z &gt; 1/2. Ties receive zero guaranteed credit.", body),
-            ("Maximize the minimum compatible-law accuracy. Complete rule enumeration covers K=3 and K=5.", body),
-            ("Margins alone: optimal guarantee = p* = max p<sub>i</sub>.", formula),
-            ("Proof: Z<sub>i</sub>=1{U&lt;p<sub>i</sub>} is one common adverse law. Every allowed rule fails when U &gt;= p*. The best singleton attains p*.", small),
-            ("With specified pair information, star weights (1,1,3,1,1)/7 attain 37/38, versus 18/19 for the best odd equal-weight subset.", small)]),
-        ("Queries: a sharp adversarial boundary", [
-            ("Any single feasible pair response still gives weighted maximin p*, for every K.", formula),
-            ("Proof idea: put the queried intersection inside an event C of mass p*. Put all other correct events inside C. Outside C, at most one queried model is correct. A non-dictatorial strict majority fails there.", body),
-            ("Even arbitrarily many adaptive queries cannot improve the ex-ante worst-case value from marginals alone: the common-U law remains an adversarial oracle.", body),
-            ("Improvement for a particular response is a conditional result, not an ex-ante worst-case improvement.", small)]),
-        ("A conditional batch comparison", [
-            ("p=(3/5,13/20,7/10,3/4,4/5). The synthetic oracle returns q<sub>ij</sub>=p<sub>i</sub>p<sub>j</sub> only for queried pairs.", body),
-            ("Of 120 three-pair batches, only {(3,4),(3,5),(4,5)} improves the conditional weighted guarantee: 163/200 &gt; 4/5, with (0,0,1/3,1/3,1/3).", formula),
-            ("The batch minimizing worst-case majority width is {(1,2),(1,3),(1,4)}: residual width 7/15, versus 1/2 for the triangle.", body),
-            ("Exact certificates cover all 175 batches of sizes 1–3 and all 120 three-pair widths. Three is the smallest improving budget for these responses. This retrospective benchmark is not an adaptive query policy.", small)]),
-        ("Budget and dependence sensitivity", [
-            ("Four pairs: 7 of 210 batches improve. Each adds one pair to the top triangle. The best guarantee remains 163/200.", body),
-            ("For p=(11/20,13/20,7/10,4/5,9/10), all 120 three-pair product-response batches give 9/10. They tie for reweighting, so no strict conflict with width minimization occurs.", small),
-            ("Original p, top triangle only: q<sub>ij</sub>(lambda)=(1-lambda)p<sub>i</sub>p<sub>j</sub>+lambda min(p<sub>i</sub>,p<sub>j</sub>).<br/>V(lambda)=max{4/5,(163-93 lambda)/200}, for 0 &lt;= lambda &lt;= 1.", formula),
-            ("Strict gain ends at lambda=1/31. A majority polynomial gives the lower bound. Common laws at 0, 1/31, and 1 cap all 81 rules. Linear interpolation proves the upper bound throughout both intervals.", small)]),
-        ("What the evidence supports", [
-            ("Independence and arbitrary dependence give different guarantees. More accurate models need not improve fixed majority's worst case.", body),
-            ("Pair information can narrow an interval without identifying majority accuracy.", body),
-            ("Weights can help for informative compatible moments. Worst-case query guarantees and conditional improvements are different quantities.", body),
-            ("Inputs are synthetic moment scenarios. Small-K enumeration does not establish scalability or finite-sample coverage.", small)]),
-        ("Reproduce the claims", [
-            ("python submission/reproduce.py --mode smoke", formula),
-            ("Smoke mode recomputes course checks and the exact triangle and star optimizations. Full mode regenerates every module in separate processes.", body),
-            ("The ZIP contains the notebook, pinned requirements, source, frozen results, and reproduction instructions. Experiments need Python 3.12, not LaTeX.", body),
-            ("Selected sources: Hailperin (1965); Ramachandra and Natarajan (2021); Germain et al. (2015); Masegosa et al. (2020). Full references appear in the report.", small)]),
-    ]
-    slides.insert(3, ("Part I: the effect of dependence", [
-        ("task_b2/part2/results/worst_case_comparison.png", None),
-        ("For p &gt; 1/2, independent majority improves with odd K. Its sharp marginal-only guarantee can decrease.", small)]))
-    slides.insert(5, ("Part II: accuracy remains partially identified", [
-        ("task_b2/part3/results/correlation_accuracy_bounds.png", None),
-        ("Compatible pair moments narrow the interval. Pairwise independence still leaves a range of majority accuracies.", small)]))
-    story = []
-    for index, (name, contents) in enumerate(slides):
-        if index:
-            story.append(PageBreak())
-        story.append(Paragraph(name, title if index == 0 else heading))
-        if index == 0:
-            story.append(Spacer(1, 1.2 * cm))
-        for text, style in contents:
-            if style is None:
-                image_path = ROOT / text
-                image_width, image_height = ImageReader(str(image_path)).getSize()
-                scale = min(24 * cm / image_width, 11.5 * cm / image_height)
-                story.append(Image(str(image_path), width=image_width * scale, height=image_height * scale))
-                story.append(Spacer(1, 0.25 * cm))
-            else:
-                story.append(Paragraph(text, style))
-    destination = DIST / f"presentation_{STEM}.pdf"
-    DIST.mkdir(parents=True, exist_ok=True)
-    width, height = landscape(A4)
+def build_report(engine="auto", command=None):
+    return compile_document(SUBMISSION / "report.tex", engine, command)
 
-    def footer(canvas, document):
-        canvas.setFont("Helvetica", 9)
-        canvas.setFillColor(colors.HexColor("#576672"))
-        canvas.drawString(2 * cm, 0.8 * cm, "Group 09 / Task B Project 2")
-        canvas.drawRightString(width - 2 * cm, 0.8 * cm, str(document.page))
 
-    SimpleDocTemplate(str(destination), pagesize=(width, height), leftMargin=2 * cm,
-                      rightMargin=2 * cm, topMargin=1.5 * cm, bottomMargin=1.5 * cm,
-                      title="Ensemble Voting Beyond Independence", author="Group 09").build(
-                          story, onFirstPage=footer, onLaterPages=footer)
-    from pypdf import PdfReader
-    count = len(PdfReader(destination).pages)
-    if count != len(slides):
-        raise RuntimeError(f"Slide overflow: expected {len(slides)} pages, generated {count}")
-    print(f"Slides: {count} pages")
+def build_presentation(engine="auto", command=None):
+    destination, _ = compile_document(SUBMISSION / "presentation.tex", engine, command)
     return destination
 
 
@@ -376,7 +266,7 @@ def build_zip(paths):
     with zipfile.ZipFile(destination) as archive:
         if bad := archive.testzip():
             raise RuntimeError(f"Corrupt archive member: {bad}")
-        required = {"submission/reproduce.py", "submission/report.tex", "task_b2/part5/search_example.json",
+        required = {"submission/reproduce.py", "submission/report.tex", "submission/presentation.tex", "task_b2/part5/search_example.json",
                     "task_b2/part4/ensemble_lp.py", "task_b2/research_extension/pair_query.py"}
         if missing := sorted(required - set(archive.namelist())):
             raise RuntimeError(f"Archive incomplete: {missing}")
@@ -394,7 +284,7 @@ def main():
     args = parser.parse_args()
     DIST.mkdir(parents=True, exist_ok=True)
     report, _ = build_report(args.latex_engine, args.latex_command)
-    slides = build_presentation()
+    slides = build_presentation(args.latex_engine, args.latex_command)
     notebook = build_notebook(execute=not args.skip_notebook_execution)
     requirements = build_requirements()
     readme = DIST / "README_SUBMISSION.txt"

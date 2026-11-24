@@ -5,4 +5,5 @@ __pycache__/
 .matplotlib/
 tmp/
 submission/dist/report_build.log
+submission/dist/presentation_build.log
 submission/reproduction_logs/

@@ -53,8 +53,8 @@ Synthetic oracle experiments do not establish finite-sample coverage or real-dat
 predictive performance.
 
 OPTIONAL DOCUMENT REBUILD
-Experiments and notebook execution DO NOT require LaTeX. To rebuild the report
-and submission ZIP, install Tectonic or a TeX distribution, then run:
+Experiments and notebook execution DO NOT require LaTeX. To rebuild the report,
+presentation and submission ZIP, install Tectonic or a TeX distribution, then run:
   python submission/build_submission_pack.py
 Automatic engine priority: tectonic, latexmk, pdflatex. Tectonic may download its
 TeX bundle on the first build. Direct pdflatex/xelatex/lualatex run twice.
@@ -65,8 +65,8 @@ Environment variables TECTONIC, LATEXMK, or PDFLATEX may also name executables.
 Compilers run from submission/ into temporary directories. The builder checks
 6-8 main-text pages before References (later contributions excluded), and executes
 the notebook before creating the ZIP in dist/.
-PDF slides use built-in ReportLab fonts. No Windows font directory is needed.
-The official LaTeX report is the sole report source.
+Edit submission/report.tex for the paper and submission/presentation.tex for the slides.
+Both PDFs use LaTeX math typesetting.
 
 INTEGRITY
 MANIFEST_SHA256.json records every archive member except itself. The ZIP contains
