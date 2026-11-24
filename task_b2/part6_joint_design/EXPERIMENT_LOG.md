@@ -221,3 +221,67 @@ python task_b2/part6_joint_design/pipeline_next.py
 - 备注: Retrospective process log created in EXPERIMENT_LOG.md; future pipeline runs auto-append.
 - 摘要: `{"steps": ["single_pair", "batch3_triangle", "pipeline_A_F", "adaptive_G", "extra_p_H", "b5_I"], "git_tip_expected": "4e1e1e2"}`
 
+
+---
+
+## Step 7 · 文献检索：有哪些增益方式（2026-11-24）
+
+**动机**  
+当前乘积矩下 maximin 增益约 +1.5pt，想找文献里更强的增益机制，指导下一步实验（仍不改报告）。
+
+**做法**  
+对照仓库 `references/README.md`，并检索 majority vote / pairwise dependence / tandem loss / ensemble pruning / pattern of success。
+
+**结论摘要（可做实验的方向）**  
+1. Kuncheva pattern of success：负相关可大幅抬升多数票上界（相对独立与 singleton）。  
+2. Masegosa tandem loss / Germain C-bound：用联合错误或分歧优化权重，无标签可估 disagreement。  
+3. 剪枝/子集选择：丢掉冗余高相关模型，等价于选“强模型三角形”。  
+4. 查询负相关对/低 Frechet 上端：与我们 λ↑ 增益消失一致。  
+5. 限制：Kuncheva 多样性指标与真实准确率关系不稳；我们的是对抗 maximin，不是平均准确率。
+
+**下一步候选实验**  
+- 负相关 oracle（Q 或 ρ 低于独立）下重跑 budget / triangle  
+- tandem-loss 启发的权重（非仅 threshold 枚举）对照  
+- 强制“只查强模型团”的查询启发式 vs VWQ
+
+
+### 自动运行记录 · 2026-11-24 16:52:01 +0800 · `literature_experiments_lit3_neg`
+
+- 命令: `literature_experiments.py (lit3 rho=-0.25)`
+- 备注: Finish lit-3 under neg rho after infeasibility fix
+- 摘要: `{"strong_clique_first_gain": 3, "vwq_first_gain": 6, "reweight_first_gain": 3, "peak_gain_lit1": 0.1944509719154454, "peak_rho": -0.35}`
+
+
+---
+
+## Step 8 · 文献启发实验（负相关 / tandem / 强团查询）· 2026-11-24
+
+**动机**  
+文献提示负相关与强模型子集可能放大增益；试三条线。
+
+**命令**
+```sh
+python task_b2/part6_joint_design/literature_experiments.py
+```
+
+**结果**
+1. **负相关 oracle（Lit-1）**  
+   - `rho=0` b=3：增益 0.015（旧）  
+   - `rho=-0.25` b=3：增益 **0.154**  
+   - `rho=-0.35` b=3：增益 **0.194**（保证约 0.994），最优仍是 top triangle  
+   - `rho=+0.15`：到 b=4 增益全灭  
+
+2. **Triangle ρ 扫描 + tandem 权重（Lit-2）**  
+   - enum maximin 随 ρ↓ 单调升：0.815 → 1.0（ρ: 0 → -0.40）  
+   - tandem QP 在强负相关时贴近 enum；接近独立时反而差于 singleton 保证  
+
+3. **强团查询（Lit-3）**  
+   - 乘积矩：strong_clique **第 3 步**解锁（VWQ 第 8 步）  
+   - ρ=-0.25：strong_clique **第 3 步**到 0.954；VWQ 第 6 步  
+
+**产物**  
+`results/lit_*.csv|json|png`, `lit_verification.json`
+
+**下一步**  
+可继续：只在强团内查的预算最优；或 tandem 仅作初始化再投影到 threshold 规则。
+

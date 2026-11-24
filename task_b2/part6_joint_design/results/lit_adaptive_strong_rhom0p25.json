@@ -1,0 +1,51 @@
+{
+  "myopic_vwq": {
+    "first_positive_gain_step": 6,
+    "final_gain": 0.15373486422124139,
+    "path_edges": [
+      "2-4",
+      "0-1",
+      "0-2",
+      "1-3",
+      "2-3",
+      "0-3",
+      "0-4",
+      "3-4",
+      "1-4"
+    ],
+    "hit_infeasible": false
+  },
+  "myopic_reweight": {
+    "first_positive_gain_step": 3,
+    "final_gain": 0.1359475451833272,
+    "path_edges": [
+      "0-2",
+      "0-1",
+      "1-2",
+      "0-3",
+      "2-3",
+      "1-3",
+      "0-4",
+      "1-4",
+      "3-4"
+    ],
+    "hit_infeasible": false
+  },
+  "strong_clique": {
+    "first_positive_gain_step": 3,
+    "final_gain": null,
+    "path_edges": [
+      "2-3",
+      "2-4",
+      "3-4",
+      "0-1",
+      "0-2",
+      "0-3",
+      "0-4",
+      "1-4",
+      "1-2",
+      "1-3"
+    ],
+    "hit_infeasible": true
+  }
+}
