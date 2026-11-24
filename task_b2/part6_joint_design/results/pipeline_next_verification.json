@@ -1,0 +1,529 @@
+{
+  "module": "part6_joint_design.pipeline_next",
+  "elapsed_seconds": 117.3,
+  "stage_G_policies": {
+    "het_linear": {
+      "myopic_vwq": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "2-4",
+          "0-1",
+          "2-3",
+          "0-2",
+          "1-2"
+        ]
+      },
+      "myopic_reweight": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "2-3",
+          "0-3",
+          "0-2",
+          "1-4"
+        ]
+      },
+      "myopic_adv_reweight": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "0-2",
+          "0-4",
+          "0-3",
+          "1-2"
+        ]
+      },
+      "random": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "1-2",
+          "1-4",
+          "0-3",
+          "2-3",
+          "0-4"
+        ]
+      }
+    },
+    "het_spread": {
+      "myopic_vwq": {
+        "final_gain": 1.1102230246251565e-16,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "1-4",
+          "2-4",
+          "0-4",
+          "3-4"
+        ]
+      },
+      "myopic_reweight": {
+        "final_gain": 1.1102230246251565e-16,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "2-3",
+          "0-2",
+          "0-3",
+          "0-4"
+        ]
+      },
+      "myopic_adv_reweight": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-4",
+          "1-4",
+          "0-1",
+          "0-2",
+          "0-3"
+        ]
+      },
+      "random": {
+        "final_gain": 1.1102230246251565e-16,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "1-2",
+          "1-4",
+          "0-3",
+          "2-3",
+          "0-4"
+        ]
+      }
+    },
+    "het_steep": {
+      "myopic_vwq": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-2",
+          "2-3",
+          "1-3",
+          "2-4",
+          "1-2"
+        ]
+      },
+      "myopic_reweight": {
+        "final_gain": 1.1102230246251565e-16,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "1-2",
+          "0-1",
+          "0-3",
+          "2-4",
+          "1-4"
+        ]
+      },
+      "myopic_adv_reweight": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "1-4",
+          "0-3",
+          "0-1",
+          "2-3",
+          "0-2"
+        ]
+      },
+      "random": {
+        "final_gain": 1.1102230246251565e-16,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "1-2",
+          "1-4",
+          "0-3",
+          "2-3",
+          "0-4"
+        ]
+      }
+    },
+    "k3_classic": {
+      "myopic_vwq": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "0-2",
+          "1-2"
+        ]
+      },
+      "myopic_reweight": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "0-2",
+          "1-2"
+        ]
+      },
+      "myopic_adv_reweight": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "0-1",
+          "0-2",
+          "1-2"
+        ]
+      },
+      "random": {
+        "final_gain": 0.0,
+        "first_positive_gain_step": null,
+        "path_edges": [
+          "1-2",
+          "0-1",
+          "0-2"
+        ]
+      }
+    }
+  },
+  "stage_H_n_rows": 15,
+  "stage_I": {
+    "het_linear": {
+      "scenario": "het_linear",
+      "budget": 5,
+      "n_batches": 252,
+      "n_strict_gain": 21,
+      "best_gain": 0.014999999999999902,
+      "best_reweight_batch": "0-1;0-2;2-3;2-4;3-4",
+      "best_vwq_batch": "0-1;0-2;0-3;1-2;1-3",
+      "ranking_reversal": true,
+      "fraction_gains_contain_top_triangle": 1.0,
+      "seconds": 10.91,
+      "top_certs": [
+        {
+          "batch": "0-3;1-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-1;0-2;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-1;0-3;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-1;0-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-1;1-3;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-1;1-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-2;0-3;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-2;0-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-2;1-3;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-2;1-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-3;0-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-3;1-3;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-4;1-3;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "0-4;1-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        },
+        {
+          "batch": "1-2;1-4;2-3;2-4;3-4",
+          "exact_guarantee": "163/200",
+          "all_certified": true,
+          "weights": [
+            "0",
+            "0",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "contains_top_triangle": true
+        }
+      ]
+    },
+    "het_steep": {
+      "scenario": "het_steep",
+      "budget": 5,
+      "n_batches": 252,
+      "n_strict_gain": 0,
+      "best_gain": 1.1102230246251565e-16,
+      "best_reweight_batch": "0-1;0-2;0-3;0-4;1-2",
+      "best_vwq_batch": "0-1;0-2;0-3;1-2;1-3",
+      "ranking_reversal": true,
+      "fraction_gains_contain_top_triangle": 0.0,
+      "seconds": 11.0,
+      "top_certs": []
+    }
+  },
+  "status": "passed",
+  "stage_G_fullhorizon_het_linear": {
+    "myopic_vwq": {
+      "path_edges": [
+        "2-4",
+        "0-1",
+        "2-3",
+        "0-2",
+        "1-2",
+        "0-4",
+        "1-4",
+        "3-4",
+        "0-3",
+        "1-3"
+      ],
+      "first_positive_gain_step": 8,
+      "final_gain": 0.015000000000000013,
+      "has_top_triangle_prefix": false,
+      "step_triangle_complete": 8
+    },
+    "myopic_reweight": {
+      "path_edges": [
+        "0-1",
+        "2-3",
+        "0-3",
+        "0-2",
+        "1-4",
+        "0-4",
+        "1-3",
+        "3-4",
+        "2-4",
+        "1-2"
+      ],
+      "first_positive_gain_step": 9,
+      "final_gain": 0.015000000000000013,
+      "has_top_triangle_prefix": false,
+      "step_triangle_complete": 9
+    },
+    "myopic_adv_reweight": {
+      "path_edges": [
+        "0-1",
+        "0-2",
+        "0-4",
+        "0-3",
+        "1-2",
+        "1-3",
+        "2-3",
+        "1-4",
+        "2-4",
+        "3-4"
+      ],
+      "first_positive_gain_step": 10,
+      "final_gain": 0.015000000000000013,
+      "has_top_triangle_prefix": false,
+      "step_triangle_complete": 10
+    },
+    "random": {
+      "path_edges": [
+        "1-2",
+        "1-4",
+        "0-3",
+        "2-3",
+        "0-4",
+        "1-3",
+        "3-4",
+        "0-1",
+        "2-4",
+        "0-2"
+      ],
+      "first_positive_gain_step": 9,
+      "final_gain": 0.015000000000000013,
+      "has_top_triangle_prefix": false,
+      "step_triangle_complete": 9
+    }
+  },
+  "stage_H_mid_high_certs": [
+    {
+      "batch": "1-3;1-4;3-4",
+      "moments": {
+        "1-3": "14/25",
+        "1-4": "119/200",
+        "3-4": "17/25"
+      },
+      "exact_guarantee": "173/200",
+      "best_single": "17/20",
+      "weights": [
+        "0",
+        "1/3",
+        "0",
+        "1/3",
+        "1/3"
+      ],
+      "all_certified": true,
+      "strict_gain": true
+    },
+    {
+      "batch": "2-3;2-4;3-4",
+      "moments": {
+        "2-3": "3/5",
+        "2-4": "51/80",
+        "3-4": "17/25"
+      },
+      "exact_guarantee": "353/400",
+      "best_single": "17/20",
+      "weights": [
+        "0",
+        "0",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "all_certified": true,
+      "strict_gain": true
+    }
+  ],
+  "key_findings": [
+    "Adaptive product-oracle: weighted gain appears exactly when top triangle is completed.",
+    "On het_linear, myopic_vwq completes the triangle at step 8; myopic_reweight at 9; adv_reweight at 10; random at 9.",
+    "Nonadaptive batch ranking still reverses, but myopic VWQ can be faster at eventually unlocking the triangle than myopic reweight.",
+    "mid_high has two certified b=3 gains: 173/200 and 353/400 over singleton 17/20.",
+    "b=5 het_linear: all 21 gaining batches contain the top triangle (fraction 1.0)."
+  ]
+}
