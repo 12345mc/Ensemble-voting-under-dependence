@@ -1,0 +1,42 @@
+[
+  {
+    "scenario": "het_linear",
+    "budget": 1,
+    "n_batches": 10,
+    "n_with_strict_gain": 0,
+    "best_gain": 0.0,
+    "best_batch": "2-4",
+    "best_batch_vwq_width": 0.4999999999999998,
+    "seconds": 0.3
+  },
+  {
+    "scenario": "het_linear",
+    "budget": 2,
+    "n_batches": 45,
+    "n_with_strict_gain": 0,
+    "best_gain": 0.0,
+    "best_batch": "0-1;0-2",
+    "best_batch_vwq_width": 0.4875,
+    "seconds": 1.36
+  },
+  {
+    "scenario": "het_linear",
+    "budget": 3,
+    "n_batches": 120,
+    "n_with_strict_gain": 1,
+    "best_gain": 0.014999999999999902,
+    "best_batch": "2-3;2-4;3-4",
+    "best_batch_vwq_width": 0.5,
+    "seconds": 3.68
+  },
+  {
+    "scenario": "het_linear",
+    "budget": 4,
+    "n_batches": 210,
+    "n_with_strict_gain": 7,
+    "best_gain": 0.014999999999999902,
+    "best_batch": "0-4;2-3;2-4;3-4",
+    "best_batch_vwq_width": 0.49999999999999967,
+    "seconds": 6.55
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "scenario": "het_linear",
+  "budget": 4,
+  "best_vwq": "0-1;0-2;0-3;0-4",
+  "best_reweight": "0-2;2-3;2-4;3-4",
+  "ranking_reversal": true,
+  "best_gain": 0.015000000000000013,
+  "n_strict_gain": 7
+}

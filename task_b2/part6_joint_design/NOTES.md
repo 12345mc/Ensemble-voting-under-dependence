@@ -1,33 +1,29 @@
 # Part 6 · Joint pair-query and adaptive reweighting
 
-## Motivation
+## Pipeline
 
-- **Part 5** designs weights for a fixed moment information set.
-- **research_extension (VWQ)** chooses pair queries under a *fixed* majority rule.
-- **Part 6** asks whether those objectives agree once weights may be redesigned after the oracle answers.
+```sh
+python task_b2/part6_joint_design/pipeline.py
+```
 
-## Main findings (heterogeneous test vector \(p=(0.6,0.65,0.7,0.75,0.8)\))
+Stages A–F write under `results/pipeline_*.csv|json|png`. Summary: `results/pipeline_verification.json`.
 
-1. **Single-pair insufficiency.** For every unordered pair, both
-   - the Frechet-adversarial post-query weighted maximin, and
-   - the product-moment (independence) response,
-   remain equal to the best singleton \(0.8\). Meanwhile on \(K=3\) margins \((0.6,0.7,0.8)\), VWQ residual widths still separate pairs \((0.2,0.3,0.4)\). Width reduction ≠ maximin lift.
+## Current experimental facts (`het_linear` = p=(3/5,13/20,7/10,3/4,4/5))
 
-2. **Minimal informative batch + ranking reversal.** Among all \(\binom{10}{3}=120\) three-pair batches, under product moments:
-   - exactly **one** batch strictly beats the singleton: the top triangle \(\{(2,3),(2,4),(3,4)\}\) with weighted guarantee \(0.815\) and weights \((0,0,1/3,1/3,1/3)\);
-   - the VWQ-best batch is \(\{(0,1),(0,2),(0,3)\}\) (a star on the weakest model), which does **not** raise the weighted maximin.
-   So the myopic batch that most shrinks majority width is not the batch that maximizes redesignable maximin.
+| Budget (#pairs, product moments) | #batches | #with strict gain | Best gain |
+| --- | ---: | ---: | ---: |
+| 1 | 10 | 0 | 0 |
+| 2 | 45 | 0 | 0 |
+| 3 | 120 | 1 | 0.015 = 163/200 − 4/5 |
+| 4 | 210 | 7 | 0.015 (same value) |
 
-3. **Regression.** Re-optimizing the Part 5 star construction recovers \(37/38\) (abs error \(<10^{-15}\)).
+- The unique size-3 gaining batch is the **top triangle** `{2-3,2-4,3-4}`, certified **163/200** with weights `(0,0,1/3,1/3,1/3)`.
+- All 7 size-4 gaining batches are exactly that triangle plus one extra edge; still certified **163/200**.
+- **VWQ ranking ≠ reweight ranking** at budgets 3 and 4.
+- **λ sweep** on the top triangle: λ=0 (product) → 163/200; λ=1 (upper Frechet / comonotone) → collapses to singleton 4/5. High correlation can destroy the redesignable free lunch.
+- Across three scenarios, **every single pair** leaves adversarial and product-response weighted maximin at the singleton.
+- Part 5 star regression still matches 37/38.
 
 ## Non-claims
 
-- Product-moment responses are a structured oracle model, not estimated correlations.
-- Adversarial single-pair grids are numerical proxies on Frechet intervals.
-- No finite-sample coverage.
-
-## Reproduce
-
-```sh
-python task_b2/part6_joint_design/run_experiments.py
-```
+Product-moment and λ-path oracles are structured population models, not finite-sample estimates.
