@@ -1,5 +1,7 @@
 # Part 6 · Pair queries and robust weights
 
+**过程日志（逐步记录）：** [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md) · 自动追加：`results/run_history.jsonl`
+
 For fixed majority voting, a query design minimizes the largest remaining accuracy interval across feasible answers. With reweighting, the decision maker sees the answers, then chooses weights to maximize guaranteed accuracy. The budget experiment compares the first objective with the second evaluated at specified product moments. With arbitrary answers and only initial marginals, a common uniform random variable can couple all classifiers so that selecting the best singleton remains optimal at any budget.
 
 Model indices in the source, CSVs and certificates start at zero. Indices in the report, notebook summary and slides start at one.

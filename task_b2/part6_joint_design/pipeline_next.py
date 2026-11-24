@@ -323,6 +323,31 @@ def main():
     (OUT / "pipeline_next_verification.json").write_text(
         json.dumps(verification, indent=2), encoding="utf-8"
     )
+    try:
+        from logutil import record_run
+
+        record_run(
+            stage="pipeline_G_I",
+            command="python task_b2/part6_joint_design/pipeline_next.py",
+            summary={
+                "elapsed_seconds": verification["elapsed_seconds"],
+                "stage_I": {
+                    k: {
+                        "n_strict_gain": v.get("n_strict_gain"),
+                        "best_gain": v.get("best_gain"),
+                        "ranking_reversal": v.get("ranking_reversal"),
+                        "fraction_gains_contain_top_triangle": v.get(
+                            "fraction_gains_contain_top_triangle"
+                        ),
+                    }
+                    for k, v in verification["stage_I"].items()
+                },
+                "stage_H_n_rows": verification["stage_H_n_rows"],
+            },
+            note="Stages G–I completed; see EXPERIMENT_LOG.md Steps 4–6.",
+        )
+    except Exception as exc:  # noqa: BLE001
+        print("logutil warning:", exc)
     print("DONE elapsed", verification["elapsed_seconds"], "s")
 
 
