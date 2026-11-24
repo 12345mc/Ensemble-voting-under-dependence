@@ -2,8 +2,25 @@
   "scenario": "het_linear",
   "budget": 4,
   "best_vwq": "0-1;0-2;0-3;0-4",
-  "best_reweight": "0-2;2-3;2-4;3-4",
+  "best_reweight": "0-1;2-3;2-4;3-4",
+  "best_vwq_batches": [
+    "0-1;0-2;0-3;0-4"
+  ],
+  "best_reweight_batches": [
+    "0-1;2-3;2-4;3-4",
+    "0-2;2-3;2-4;3-4",
+    "0-3;2-3;2-4;3-4",
+    "0-4;2-3;2-4;3-4",
+    "1-2;2-3;2-4;3-4",
+    "1-3;2-3;2-4;3-4",
+    "1-4;2-3;2-4;3-4"
+  ],
+  "optimal_set_intersection": [],
+  "optimal_sets_intersect": false,
   "ranking_reversal": true,
-  "best_gain": 0.015000000000000013,
-  "n_strict_gain": 7
+  "reversal_definition": "disjoint exact argmin-width and argmax-reweight batch sets",
+  "minimum_width_exact": "13/30",
+  "best_gain": 0.015,
+  "n_strict_gain": 7,
+  "rank_convention": "competition ranks; equal rational values have equal rank"
 }

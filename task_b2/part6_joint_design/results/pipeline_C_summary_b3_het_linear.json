@@ -3,7 +3,18 @@
   "budget": 3,
   "best_vwq": "0-1;0-2;0-3",
   "best_reweight": "2-3;2-4;3-4",
+  "best_vwq_batches": [
+    "0-1;0-2;0-3"
+  ],
+  "best_reweight_batches": [
+    "2-3;2-4;3-4"
+  ],
+  "optimal_set_intersection": [],
+  "optimal_sets_intersect": false,
   "ranking_reversal": true,
-  "best_gain": 0.014999999999999902,
-  "n_strict_gain": 1
+  "reversal_definition": "disjoint exact argmin-width and argmax-reweight batch sets",
+  "minimum_width_exact": "7/15",
+  "best_gain": 0.015,
+  "n_strict_gain": 1,
+  "rank_convention": "competition ranks; equal rational values have equal rank"
 }

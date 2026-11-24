@@ -17,6 +17,11 @@
       "1/3"
     ],
     "all_certified": true,
-    "strict_gain": true
+    "strict_gain": true,
+    "independent_certificate_audit": {
+      "verified": true,
+      "rule_certificates": 81,
+      "exact_guarantee": "163/200"
+    }
   }
 ]

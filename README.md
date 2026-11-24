@@ -4,11 +4,11 @@ DSAA2011 · Fall 2026 · Task B, Project 2
 
 当每个分类器的准确率已知，但它们可能在同一批样本上出错时，多数投票能保证多高的准确率？本项目推导等权投票的 sharp bounds，再研究如何选择投票权重，以及查询哪些模型对可以缩窄准确率区间。
 
-**[完整研究稿（PDF）](output/pdf/B2_Robust_Voting_and_Information_Acquisition.pdf)** · [P1–4 阶段稿](output/pdf/B2_Majority_Voting_Parts1-4_Research_Report.pdf) · [课程公告](<DSAA2011-26fa-project-B_announce-L01 (Thur).pdf>) · [参考论文与全文](references/README.md)
+**[最新课程论文（PDF）](submission/dist/report_09_taskB-project2.pdf)** · [早期中文研究长稿](output/pdf/B2_Robust_Voting_and_Information_Acquisition.pdf) · [P1–4 阶段稿](output/pdf/B2_Majority_Voting_Parts1-4_Research_Report.pdf) · [课程公告](<DSAA2011-26fa-project-B_announce-L01 (Thur).pdf>) · [参考论文与全文](references/README.md)
 
 ## 课程要求与对应成果
 
-公告第 1–3 页给出提交要求，第 6 页为 B2 原题。课程要求使用 NeurIPS 2026 模板，报告正文 6–8 页，并随 ZIP 提交报告和演示文稿 PDF。上方完整研究稿为 18 页研究版本。
+公告第 1–3 页给出提交要求，第 6 页为 B2 原题。课程要求使用 NeurIPS 2026 模板，报告正文 6–8 页，并随 ZIP 提交报告和演示文稿 PDF。最新课程论文包含 Part 6 的查询预算和依赖路径结果。
 
 **Group 09 课程材料** · [提交 ZIP](submission/dist/09_taskB-project2.zip) · [课程报告](submission/dist/report_09_taskB-project2.pdf) · [答辩 slides](submission/dist/presentation_09_taskB-project2.pdf)。ZIP 中含实验代码、结果、Notebook、版本依赖和复现说明。
 
@@ -25,6 +25,10 @@ DSAA2011 · Fall 2026 · Task B, Project 2
 | 查询目标与可重加权 maximin 是否一致？ | [P6 · Joint query–reweight](task_b2/part6_joint_design/) |
 
 ## 复现实验
+
+从仓库根目录安装 `submission/dist/requirements_09_taskB-project2.txt` 中的依赖后，运行 `python submission/reproduce.py --mode full` 可重算整篇论文的实验。解压课程 ZIP 后，依赖文件位于解压目录的顶层。
+
+在五模型主例中，查询四对时，210 个组合里有 7 个把保证准确率从 0.8 提高到 0.815。这 7 个组合都包含最强三模型构成的三角形。沿该三角形从乘积矩到最大可行二阶矩的线性路径，增益在 `λ = 1/31` 处消失。[实验设定与证书](task_b2/part6_joint_design/NOTES.md)
 
 已执行的 Notebook 可在各模块直接浏览，`results/` 保存对应的表格、图和验证结果。在 Python 3.12 虚拟环境中，从仓库根目录运行以下命令可复现 P5 主实验。
 

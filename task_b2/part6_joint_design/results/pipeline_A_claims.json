@@ -1,20 +1,29 @@
 {
   "het_linear": {
     "best_single": "4/5",
+    "n_pairs": 10,
     "all_adv_nonpositive": true,
     "all_product_nonpositive": true,
-    "vwq_widths_vary": false
+    "vwq_widths_vary": false,
+    "accuracy_evidence": "independent exact common-law upper bounds and singleton lower bounds",
+    "oracle_scope": "Worst-answer min_q max_rule min_law after observing one exact pair moment; product-response value conditions on q_ij=p_i*p_j."
   },
   "het_spread": {
     "best_single": "9/10",
+    "n_pairs": 10,
     "all_adv_nonpositive": true,
     "all_product_nonpositive": true,
-    "vwq_widths_vary": false
+    "vwq_widths_vary": false,
+    "accuracy_evidence": "independent exact common-law upper bounds and singleton lower bounds",
+    "oracle_scope": "Worst-answer min_q max_rule min_law after observing one exact pair moment; product-response value conditions on q_ij=p_i*p_j."
   },
   "near_equal": {
     "best_single": "19/25",
+    "n_pairs": 10,
     "all_adv_nonpositive": true,
     "all_product_nonpositive": true,
-    "vwq_widths_vary": false
+    "vwq_widths_vary": false,
+    "accuracy_evidence": "independent exact common-law upper bounds and singleton lower bounds",
+    "oracle_scope": "Worst-answer min_q max_rule min_law after observing one exact pair moment; product-response value conditions on q_ij=p_i*p_j."
   }
 }

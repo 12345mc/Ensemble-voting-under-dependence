@@ -1,7 +1,7 @@
 % Body only. Required packages: amsmath, amssymb, booktabs, graphicx, natbib.
 % All model indices in this manuscript are one-based.
 \begin{abstract}
-Given classifier accuracies and partial pairwise information, we study sharp ensemble guarantees under unknown higher-order dependence. We construct attaining distributions for majority bounds, derive the sharp interval for three classifiers with common marginals and correlation, and formulate the general moment LP. For strict majority with nonnegative normalized weights, marginal-only maximin accuracy equals the best individual's. Tie-free reduction gives 4 and 81 rules for three and five models. A five-model certificate attains $37/38$, exceeding the best odd equal-weight subset's $18/19$. Finally, a single observed pair cannot improve weighted maximin accuracy; specified three-pair product responses give a $1.5$ percentage-point gain. Exact constructions and rational certificates support these population-moment guarantees.
+Given classifier accuracies and partial pairwise information, we study sharp ensemble guarantees under unknown higher-order dependence. We construct attaining distributions for majority bounds, derive the sharp interval for three classifiers with common marginals and correlation, and formulate the general moment LP. For strict majority with nonnegative normalized weights, marginal-only maximin accuracy equals the best individual's. Tie-free reduction gives 4 and 81 rules for three and five models. A five-model certificate attains $37/38$, exceeding the best odd equal-weight subset's $18/19$. Finally, a single observed pair cannot improve weighted maximin accuracy; specified three-pair product responses give a $1.5$ percentage-point gain. Along the specified product-to-comonotone response path, this gain vanishes at $\lambda=1/31$. Exact constructions and rational certificates support these population-moment guarantees.
 \end{abstract}
 
 \section{Problem, information, and independent baseline}
@@ -239,7 +239,31 @@ The lower bound is transparent: for $t=\Pr(Z_3=Z_4=Z_5=1)$, the three-model majo
 Separately, exact primal/dual certificates for all 120 three-pair width LPs give the unique minimizer
 $Q_{\rm width}=\{(1,2),(1,3),(1,4)\}$ with $D_Q=7/15$, whereas $D_{Q_{\rm triangle}}=1/2$. Its product-response weighted value is $4/5$: the two objectives select different batches. The $1.5$ percentage-point gain is conditional on the stated responses. All indices are one-based. When all labeled predictions are available, pair estimates can be computed together; a query budget therefore needs a measurement or communication-cost motivation.
 
+\paragraph{Larger budgets and a contrasting marginal profile.}
+For the same marginals and product responses, exactly 7 of the $\binom{10}{4}=210$ four-pair batches improve the guarantee. They are precisely $Q_{\rm triangle}\cup\{e\}$ for any of the seven remaining pairs $e$. Their optimum remains $163/200$: the triangle rule supplies the lower bound, and a compatible common-law certificate bounds all 81 rules by that value for each batch. The other 203 batches have value $4/5$. A fourth measurement therefore expands the set of improving batches without improving the best value. The unique width minimizer, $\{(1,2),(1,3),(1,4),(1,5)\}$, has width $13/30$ and lies outside those seven optima. With the spread profile $\mathbf p=(11/20,13/20,7/10,4/5,9/10)$, every one of the 120 three-pair product-response batches instead has value $9/10$. Its unique width minimizer is $\{(1,2),(1,3),(2,3)\}$, with width $23/60$. All batches tie for reweighting, so this profile has no strict objective conflict.
+
+\paragraph{An exact dependence-sensitivity curve.}
+Return to $\mathbf p=(3/5,13/20,7/10,3/4,4/5)$ and query only $Q_{\rm triangle}$. For $0\le\lambda\le1$, specify
+\begin{align}
+ q_{ij}(\lambda)&=(1-\lambda)p_ip_j+\lambda\min(p_i,p_j),
+ \quad (i,j)\in Q_{\rm triangle},\notag\\
+ V(\lambda)&=\max\!\left\{\frac45,\frac{163-93\lambda}{200}\right\}.
+ \label{eq:lambda-path}
+\end{align}
+Here $V(\lambda)$ denotes the optimal weighted guarantee for these moments; the other pairs remain unobserved. The specified moments are compatible, for example by mixing independent and common-$U$ laws. Strict improvement occurs exactly when $0\le\lambda<1/31$ (Figure~\ref{fig:lambda-path}).
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=.78\linewidth]{task_b2/part6_joint_design/results/pipeline_D_lambda_triangle.png}
+ \caption{Dependence sensitivity with only the top triangle observed. The full curve follows~\eqref{eq:lambda-path}; the enlarged view resolves the exact threshold $1/31$. Three rational laws and interpolation certify the continuum.}
+ \label{fig:lambda-path}
+\end{figure}
+
+For the lower bound, the polynomial
+$h_{\triangle}(z)=-2+2(z_3+z_4+z_5)-(z_3z_4+z_3z_5+z_4z_5)$
+is at most the three-model majority indicator: for zero, one, two, and three successes its values are $-2,0,1,1$. Its expectation is $(163-93\lambda)/200$, while singleton 5 guarantees $4/5$. For the upper bound, exact rational laws at $\lambda=0,1/31,1$ simultaneously cap all 81 rules by $163/200,4/5,4/5$, respectively. On each adjacent interval, linearly interpolate the two laws. The moments and each rule's accuracy are linear in the law, so this gives the matching piecewise-linear cap for every $\lambda$. Tie-free dominance extends it to every allowed weight vector. This proves~\eqref{eq:lambda-path} on the full continuum.
+
 \section{Verification and scope}
-Full-state LPs were tested through $K=13$, and symmetric count LPs through $K=101$. Weighted design records 700 rational inner certificates over 14 scenarios; an independent implementation checks 46 scenarios and 1,955 rule-lower certificates, with maximum value difference $4.44\times10^{-16}$. Part 6 rationally verifies 175 common-law batch certificates, 120 width primal/dual certificates, and 81 rule certificates for each of the star and triangle examples. These overlapping counts are verification checks, not statistical samples.
+Full-state LPs were tested through $K=13$, and symmetric count LPs through $K=101$. Weighted design records 700 rational inner certificates over 14 scenarios; an independent implementation checks 46 scenarios and 1,955 rule-lower certificates, with maximum value difference $4.44\times10^{-16}$. Part 6 rationally verifies the stated batch values, all 450 width LPs, and the three laws certifying~\eqref{eq:lambda-path}; both the star and triangle examples also have 81 individual rule certificates. These overlapping counts are verification checks, not statistical samples.
 
 These results concern fixed binary classifiers and population moments, without a trained-data benchmark or finite-sample coverage claim. General LPs are exponential; complete weight enumeration covers only $K=3,5$. The $K=101$ experiment requires symmetric information and an equal-weight objective.

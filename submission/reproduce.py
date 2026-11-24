@@ -53,10 +53,12 @@ def smoke():
     sys.path.insert(0, str(ROOT / "task_b2/part6_joint_design"))
     from verify_certificates import verify_bundle
     from batch_certificates import verify_batches
+    from pipeline_certificates import verify_pipeline
     directory = ROOT / "task_b2/part6_joint_design/results"
     exact_rules = [verify_bundle(json.loads((directory / name).read_text(encoding="utf-8")))
                    for name in ("top_triangle_rule_certificates.json", "star_rule_certificates.json")]
     batch_audit = verify_batches(json.loads((directory / "batch_certificates.json").read_text(encoding="utf-8")))
+    extended = verify_pipeline(json.loads((directory / "pipeline_exact_witnesses.json").read_text(encoding="utf-8")))
     print("Fresh smoke verification: PASSED")
     print("Part I independence: exact enumeration, increment identity, and 5,050 grid checks passed")
     print("Marginal-only bounds: 674 general construction/LP comparisons passed")
@@ -67,6 +69,8 @@ def smoke():
     print("Independent stored-rule certificate checks:", sum(x['rule_certificates'] for x in exact_rules))
     print("Independent batch-value certificates:", batch_audit['product_batch_certificates'])
     print("Independent width certificates:", batch_audit['width_certificates'])
+    print("Extended product values and widths:", extended["product_batch_certificates"], "and", extended["width_certificates"])
+    print("Strict gain on the triangle path:", extended["lambda_path"]["strict_gain_interval"])
 
 
 FULL_SCRIPTS = (
@@ -81,6 +85,8 @@ FULL_SCRIPTS = (
     ("task_b2/part6_joint_design/run_experiments.py",),
     ("task_b2/part6_joint_design/verify_certificates.py",),
     ("task_b2/part6_joint_design/batch_certificates.py",),
+    ("task_b2/part6_joint_design/pipeline.py",),
+    ("task_b2/part6_joint_design/pipeline_certificates.py",),
 )
 
 
@@ -118,6 +124,9 @@ def main():
             assert result["status"] == "passed", (part, result)
         validation = json.loads((ROOT / "task_b2/part5_validation/results/verification.json").read_text(encoding="utf-8"))
         assert validation["validation"]["status"] == "passed"
+        pipeline = json.loads((ROOT / "task_b2/part6_joint_design/results/pipeline_verification.json").read_text(encoding="utf-8"))
+        if pipeline["status"] != "passed":
+            raise RuntimeError("Part 6 extended pipeline verification failed")
         print("Full-regeneration workers passed. Rechecking exact examples.", flush=True)
     print(run_child([str(Path(__file__).resolve()), "--worker"],
                     "smoke.log" if args.mode == "full" else None))

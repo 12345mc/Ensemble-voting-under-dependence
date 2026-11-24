@@ -19,14 +19,15 @@ Linux / macOS:
 FRESH VERIFICATION
 Smoke mode reruns Part I-II checks, enumerates K=3/5 rules, and verifies all
 rational inner-LP certificates for the triangle and star examples. It also runs
-independent Fraction checks of 162 saved rule certificates, 175 batch values,
-and 120 widths. It does not trust saved 'passed' flags in place of recomputation.
+independent rational checks of the saved rule, batch and width certificates,
+including four-pair batches, the spread scenario, and the dependence-path knots.
 
 FULL REGENERATION
   python submission/reproduce.py --mode full
 Use the virtual environment's Python above if it has not been activated.
-This runs Parts 1-6, independent validation, and the separate fixed-rule query
-extension. Each worker has a fresh process to avoid conflicting module names.
+This runs Parts 1-6, independent validation, the fixed-rule query extension,
+and the extended budget and dependence-path experiments in pipeline.py.
+Each worker runs in a fresh process.
 Results are regenerated in task_b2/. Logs go to submission/reproduction_logs/.
 All inputs are included synthetic moment scenarios; no remote dataset is needed.
 Runtime may be several minutes. Timings and floating rounding can vary.
@@ -42,9 +43,11 @@ No pandas, local machine paths, or runpy-based module reuse are required.
 MATHEMATICAL SCOPE
 Weighting search is exhaustive only for K=3 and K=5. Strict-majority ties receive
 zero guaranteed credit. Exact certificates refer to specified rational inputs.
-All 175 batch values and 120 widths for the main Part 6 vector have exact
-certificates; broader numerical experiments retain tolerances. The 163/200 value is
-conditional on product responses, not an ex-ante adversarial query improvement.
+For the main Part 6 vector, the best guarantee under product responses is
+163/200 at budgets three and four. For the spread vector, all 120 three-pair
+batches give 9/10. Along the main triangle's linear path from product to upper
+Frechet moments the guarantee is max(4/5, (163 - 93*lambda)/200). The three
+certified knots are 0, 1/31 and 1; interpolation covers the intervening values.
 Prose uses one-based labels; raw Python pair keys use zero-based indices.
 Synthetic oracle experiments do not establish finite-sample coverage or real-data
 predictive performance.

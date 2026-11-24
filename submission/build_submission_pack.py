@@ -161,6 +161,11 @@ def build_presentation():
             ("Of 120 three-pair batches, only {(3,4),(3,5),(4,5)} improves the conditional weighted guarantee: 163/200 &gt; 4/5, with (0,0,1/3,1/3,1/3).", formula),
             ("The batch minimizing worst-case majority width is {(1,2),(1,3),(1,4)}: residual width 7/15, versus 1/2 for the triangle.", body),
             ("Exact certificates cover all 175 batches of sizes 1–3 and all 120 three-pair widths. Three is the smallest improving budget for these responses. This retrospective benchmark is not an adaptive query policy.", small)]),
+        ("Budget and dependence sensitivity", [
+            ("Four pairs: 7 of 210 batches improve. Each adds one pair to the top triangle. The best guarantee remains 163/200.", body),
+            ("For p=(11/20,13/20,7/10,4/5,9/10), all 120 three-pair product-response batches give 9/10. They tie for reweighting, so no strict conflict with width minimization occurs.", small),
+            ("Original p, top triangle only: q<sub>ij</sub>(lambda)=(1-lambda)p<sub>i</sub>p<sub>j</sub>+lambda min(p<sub>i</sub>,p<sub>j</sub>).<br/>V(lambda)=max{4/5,(163-93 lambda)/200}, for 0 &lt;= lambda &lt;= 1.", formula),
+            ("Strict gain ends at lambda=1/31. A majority polynomial gives the lower bound. Common laws at 0, 1/31, and 1 cap all 81 rules. Linear interpolation proves the upper bound throughout both intervals.", small)]),
         ("What the evidence supports", [
             ("Independence and arbitrary dependence give different guarantees. More accurate models need not improve fixed majority's worst case.", body),
             ("Pair information can narrow an interval without identifying majority accuracy.", body),
@@ -230,7 +235,7 @@ def build_notebook(execute=True):
           "if ROOT is None:\n    raise RuntimeError('Extract the complete ZIP and run from its root.')\n"
           "print('Python:', sys.version.split()[0])\nprint('Found the packaged experiment source in task_b2/.')"),
         m("## Fresh verification\n\nRecompute Part I–II checks, complete K=3/5 rule counts, "
-          "and all rational inner certificates for the triangle and star examples. "
+          "and the rational certificates for the triangle, star, and query experiments. "
           "This smoke run does not regenerate every experiment."),
         c("def rerun(mode):\n"
           "    result = subprocess.run([sys.executable, '-B', str(ROOT/'submission/reproduce.py'), "
@@ -266,8 +271,49 @@ def build_notebook(execute=True):
           "tri=json.loads((p6/'top_triangle_certificate.json').read_text(encoding='utf-8'))\n"
           "print('Triangle:', tri['exact_guarantee'], '; weights:', ','.join(tri['weights']), "
           "'; rule certificates:', tri['independent_certificate_audit']['rule_certificates'])"),
+        m("## Frozen budget and marginal-profile comparison\n\n"
+          "With the original marginals and product responses, exactly 7 of 210 four-pair batches "
+          "improve. They contain the top triangle **{(3,4),(3,5),(4,5)}** plus any one of the "
+          "seven remaining pairs. Their optimal guarantee stays **163/200**; all other "
+          "four-pair batches give **4/5**.\n\n"
+          "For the spread marginals **(11/20,13/20,7/10,4/5,9/10)**, every one of the 120 "
+          "three-pair product-response batches gives **9/10**. All batches tie for reweighting. "
+          "Every width minimizer is also reweighting-optimal, so there is no strict objective "
+          "conflict. The exact archive includes a common adverse law for each "
+          "batch and primal/dual width certificates."),
+        c("pipeline=json.loads((p6/'pipeline_exact_witnesses.json').read_text(encoding='utf-8'))\n"
+          "def one_based_batch(key):\n"
+          "    return '{' + ','.join('(' + ','.join(str(int(i)+1) for i in edge.split('-')) + ')' "
+          "for edge in key.split(';')) + '}'\n"
+          "for group in ('het_linear_b4','het_spread_b3'):\n"
+          "    info=pipeline['audit']['groups'][group]\n"
+          "    print(group, ': batches =', len(pipeline['groups'][group]['batches']))\n"
+          "    print('Exact conditional values and counts:', info['maximin_values'])\n"
+          "    print('Best conditional guarantee:', info['maximum_product_value'])\n"
+          "    print('Strict-gain batches:', [one_based_batch(key) for key in info['strict_gain_batches']])\n"
+          "    print('Minimum worst-response width:', info['minimum_width'])\n"
+          "    print('Width minimizers:', [one_based_batch(key) for key in info['width_minimizers']])\n"
+          "    print('Width and reweighting optimal sets intersect:', info['optimal_sets_intersect'])"),
+        m("## Exact dependence sensitivity\n\n"
+          "Return to **p=(3/5,13/20,7/10,3/4,4/5)** and query only the top triangle. "
+          "For **0 <= lambda <= 1**, set **q_ij(lambda)=(1-lambda)p_i p_j + lambda min(p_i,p_j)** "
+          "on those three pairs; all other pairs remain unobserved. Then\n\n"
+          "**V(lambda)=max{4/5,(163-93 lambda)/200}**.\n\n"
+          "Strict improvement holds exactly for **0 <= lambda < 1/31**. The polynomial "
+          "**-2+2(Z3+Z4+Z5)-(Z3 Z4+Z3 Z5+Z4 Z5)** lies below the three-model majority payoff "
+          "and has expectation **(163-93 lambda)/200**. Singleton 5 supplies the other lower bound. "
+          "Three compatible rational laws at **lambda=0,1/31,1** simultaneously bound all 81 rules "
+          "by **163/200,4/5,4/5**. Interpolating neighboring laws linearly preserves the prescribed "
+          "moments and gives the matching upper bound on each entire interval. Thus this is a "
+          "continuum result, not an inference from a sampled curve. It remains conditional on "
+          "the specified response path."),
+        c("path_audit=pipeline['audit']['lambda_path']\n"
+          "print('Exact response-path formula:', path_audit['formula'])\n"
+          "print('Certified knots:', path_audit['knots'])\n"
+          "print('Values at knots:', path_audit['node_values'])\n"
+          "print('Strict-gain interval:', path_audit['strict_gain_interval'])"),
         m("## Full regeneration\n\nSet `RUN_FULL=True`, or launch with `TASK_B_FULL_REPRO=1`. "
-          "Every module and both independent validation scripts run in separate processes. "
+          "Every module and the independent validation scripts run in separate processes. "
           "Results are updated; process logs go under `submission/reproduction_logs/`. "
           "Runtime may be several minutes."),
         c("RUN_FULL = os.environ.get('TASK_B_FULL_REPRO') == '1'\n"

@@ -1,25 +1,335 @@
 {
   "module": "part6_joint_design.pipeline",
   "status": "passed",
-  "elapsed_seconds": 50.47,
+  "checks": {
+    "base_175_product_and_120_width_certificates": true,
+    "extended_360_product_and_330_width_certificates": true,
+    "A_three_scenarios_30_pairs": true,
+    "B_complete_counts_and_exact_strict_gains": true,
+    "C_linear_three_pair_unique_disjoint_optima": true,
+    "C_linear_four_pair_disjoint_optimal_sets": true,
+    "C_spread_all_120_tied_no_reversal": true,
+    "D_rational_samples_and_continuous_path": true,
+    "E_every_strict_gain_has_81_exact_certificates": true,
+    "F_exact_star_37_38": true,
+    "figures_exist": true
+  },
+  "base_certificate_audit": {
+    "verified": true,
+    "product_batch_certificates": 175,
+    "counts_by_batch_size": {
+      "1": 10,
+      "2": 45,
+      "3": 120
+    },
+    "width_certificates": 120,
+    "strict_gain_batches": [
+      "2-3;2-4;3-4"
+    ],
+    "exact_triangle_guarantee": "163/200",
+    "minimum_width": "7/15",
+    "width_minimizers": [
+      "0-1;0-2;0-3"
+    ],
+    "triangle_width": "1/2"
+  },
+  "extended_certificate_audit": {
+    "verified": true,
+    "groups": {
+      "het_linear_b4": {
+        "verified": true,
+        "product_batch_certificates": 210,
+        "width_certificates": 210,
+        "maximin_values": {
+          "163/200": 7,
+          "4/5": 203
+        },
+        "maximum_product_value": "163/200",
+        "strict_gain_batches": [
+          "0-1;2-3;2-4;3-4",
+          "0-2;2-3;2-4;3-4",
+          "0-3;2-3;2-4;3-4",
+          "0-4;2-3;2-4;3-4",
+          "1-2;2-3;2-4;3-4",
+          "1-3;2-3;2-4;3-4",
+          "1-4;2-3;2-4;3-4"
+        ],
+        "optimal_reweight_batches": [
+          "0-1;2-3;2-4;3-4",
+          "0-2;2-3;2-4;3-4",
+          "0-3;2-3;2-4;3-4",
+          "0-4;2-3;2-4;3-4",
+          "1-2;2-3;2-4;3-4",
+          "1-3;2-3;2-4;3-4",
+          "1-4;2-3;2-4;3-4"
+        ],
+        "minimum_width": "13/30",
+        "width_minimizers": [
+          "0-1;0-2;0-3;0-4"
+        ],
+        "optimal_sets_intersect": false
+      },
+      "het_spread_b3": {
+        "verified": true,
+        "product_batch_certificates": 120,
+        "width_certificates": 120,
+        "maximin_values": {
+          "9/10": 120
+        },
+        "maximum_product_value": "9/10",
+        "strict_gain_batches": [],
+        "optimal_reweight_batches": [
+          "0-1;0-2;0-3",
+          "0-1;0-2;0-4",
+          "0-1;0-2;1-2",
+          "0-1;0-2;1-3",
+          "0-1;0-2;1-4",
+          "0-1;0-2;2-3",
+          "0-1;0-2;2-4",
+          "0-1;0-2;3-4",
+          "0-1;0-3;0-4",
+          "0-1;0-3;1-2",
+          "0-1;0-3;1-3",
+          "0-1;0-3;1-4",
+          "0-1;0-3;2-3",
+          "0-1;0-3;2-4",
+          "0-1;0-3;3-4",
+          "0-1;0-4;1-2",
+          "0-1;0-4;1-3",
+          "0-1;0-4;1-4",
+          "0-1;0-4;2-3",
+          "0-1;0-4;2-4",
+          "0-1;0-4;3-4",
+          "0-1;1-2;1-3",
+          "0-1;1-2;1-4",
+          "0-1;1-2;2-3",
+          "0-1;1-2;2-4",
+          "0-1;1-2;3-4",
+          "0-1;1-3;1-4",
+          "0-1;1-3;2-3",
+          "0-1;1-3;2-4",
+          "0-1;1-3;3-4",
+          "0-1;1-4;2-3",
+          "0-1;1-4;2-4",
+          "0-1;1-4;3-4",
+          "0-1;2-3;2-4",
+          "0-1;2-3;3-4",
+          "0-1;2-4;3-4",
+          "0-2;0-3;0-4",
+          "0-2;0-3;1-2",
+          "0-2;0-3;1-3",
+          "0-2;0-3;1-4",
+          "0-2;0-3;2-3",
+          "0-2;0-3;2-4",
+          "0-2;0-3;3-4",
+          "0-2;0-4;1-2",
+          "0-2;0-4;1-3",
+          "0-2;0-4;1-4",
+          "0-2;0-4;2-3",
+          "0-2;0-4;2-4",
+          "0-2;0-4;3-4",
+          "0-2;1-2;1-3",
+          "0-2;1-2;1-4",
+          "0-2;1-2;2-3",
+          "0-2;1-2;2-4",
+          "0-2;1-2;3-4",
+          "0-2;1-3;1-4",
+          "0-2;1-3;2-3",
+          "0-2;1-3;2-4",
+          "0-2;1-3;3-4",
+          "0-2;1-4;2-3",
+          "0-2;1-4;2-4",
+          "0-2;1-4;3-4",
+          "0-2;2-3;2-4",
+          "0-2;2-3;3-4",
+          "0-2;2-4;3-4",
+          "0-3;0-4;1-2",
+          "0-3;0-4;1-3",
+          "0-3;0-4;1-4",
+          "0-3;0-4;2-3",
+          "0-3;0-4;2-4",
+          "0-3;0-4;3-4",
+          "0-3;1-2;1-3",
+          "0-3;1-2;1-4",
+          "0-3;1-2;2-3",
+          "0-3;1-2;2-4",
+          "0-3;1-2;3-4",
+          "0-3;1-3;1-4",
+          "0-3;1-3;2-3",
+          "0-3;1-3;2-4",
+          "0-3;1-3;3-4",
+          "0-3;1-4;2-3",
+          "0-3;1-4;2-4",
+          "0-3;1-4;3-4",
+          "0-3;2-3;2-4",
+          "0-3;2-3;3-4",
+          "0-3;2-4;3-4",
+          "0-4;1-2;1-3",
+          "0-4;1-2;1-4",
+          "0-4;1-2;2-3",
+          "0-4;1-2;2-4",
+          "0-4;1-2;3-4",
+          "0-4;1-3;1-4",
+          "0-4;1-3;2-3",
+          "0-4;1-3;2-4",
+          "0-4;1-3;3-4",
+          "0-4;1-4;2-3",
+          "0-4;1-4;2-4",
+          "0-4;1-4;3-4",
+          "0-4;2-3;2-4",
+          "0-4;2-3;3-4",
+          "0-4;2-4;3-4",
+          "1-2;1-3;1-4",
+          "1-2;1-3;2-3",
+          "1-2;1-3;2-4",
+          "1-2;1-3;3-4",
+          "1-2;1-4;2-3",
+          "1-2;1-4;2-4",
+          "1-2;1-4;3-4",
+          "1-2;2-3;2-4",
+          "1-2;2-3;3-4",
+          "1-2;2-4;3-4",
+          "1-3;1-4;2-3",
+          "1-3;1-4;2-4",
+          "1-3;1-4;3-4",
+          "1-3;2-3;2-4",
+          "1-3;2-3;3-4",
+          "1-3;2-4;3-4",
+          "1-4;2-3;2-4",
+          "1-4;2-3;3-4",
+          "1-4;2-4;3-4",
+          "2-3;2-4;3-4"
+        ],
+        "minimum_width": "23/60",
+        "width_minimizers": [
+          "0-1;0-2;1-2"
+        ],
+        "optimal_sets_intersect": true
+      },
+      "het_linear_b1": {
+        "verified": true,
+        "product_batch_certificates": 10,
+        "width_certificates": 0,
+        "maximin_values": {
+          "4/5": 10
+        },
+        "maximum_product_value": "4/5",
+        "strict_gain_batches": [],
+        "optimal_reweight_batches": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "0-4",
+          "1-2",
+          "1-3",
+          "1-4",
+          "2-3",
+          "2-4",
+          "3-4"
+        ],
+        "minimum_width": null,
+        "width_minimizers": [],
+        "optimal_sets_intersect": null
+      },
+      "het_spread_b1": {
+        "verified": true,
+        "product_batch_certificates": 10,
+        "width_certificates": 0,
+        "maximin_values": {
+          "9/10": 10
+        },
+        "maximum_product_value": "9/10",
+        "strict_gain_batches": [],
+        "optimal_reweight_batches": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "0-4",
+          "1-2",
+          "1-3",
+          "1-4",
+          "2-3",
+          "2-4",
+          "3-4"
+        ],
+        "minimum_width": null,
+        "width_minimizers": [],
+        "optimal_sets_intersect": null
+      },
+      "near_equal_b1": {
+        "verified": true,
+        "product_batch_certificates": 10,
+        "width_certificates": 0,
+        "maximin_values": {
+          "19/25": 10
+        },
+        "maximum_product_value": "19/25",
+        "strict_gain_batches": [],
+        "optimal_reweight_batches": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "0-4",
+          "1-2",
+          "1-3",
+          "1-4",
+          "2-3",
+          "2-4",
+          "3-4"
+        ],
+        "minimum_width": null,
+        "width_minimizers": [],
+        "optimal_sets_intersect": null
+      }
+    },
+    "product_batch_certificates": 360,
+    "width_certificates": 330,
+    "common_uniform_adversaries": 3,
+    "lambda_path": {
+      "verified": true,
+      "formula": "max(4/5, (163-93*lambda)/200)",
+      "knots": [
+        "0",
+        "1/31",
+        "1"
+      ],
+      "node_values": [
+        "163/200",
+        "4/5",
+        "4/5"
+      ],
+      "interpolation_segments": 2,
+      "strict_gain_interval": "0 <= lambda < 1/31"
+    },
+    "scope": "Exact fixed-vector conditional product-response optima and worst-answer widths; lambda interpolation covers [0,1]. No global adaptive-query optimality claim."
+  },
   "stage_A": {
     "het_linear": {
       "best_single": "4/5",
+      "n_pairs": 10,
       "all_adv_nonpositive": true,
       "all_product_nonpositive": true,
-      "vwq_widths_vary": false
+      "vwq_widths_vary": false,
+      "accuracy_evidence": "independent exact common-law upper bounds and singleton lower bounds",
+      "oracle_scope": "Worst-answer min_q max_rule min_law after observing one exact pair moment; product-response value conditions on q_ij=p_i*p_j."
     },
     "het_spread": {
       "best_single": "9/10",
+      "n_pairs": 10,
       "all_adv_nonpositive": true,
       "all_product_nonpositive": true,
-      "vwq_widths_vary": false
+      "vwq_widths_vary": false,
+      "accuracy_evidence": "independent exact common-law upper bounds and singleton lower bounds",
+      "oracle_scope": "Worst-answer min_q max_rule min_law after observing one exact pair moment; product-response value conditions on q_ij=p_i*p_j."
     },
     "near_equal": {
       "best_single": "19/25",
+      "n_pairs": 10,
       "all_adv_nonpositive": true,
       "all_product_nonpositive": true,
-      "vwq_widths_vary": false
+      "vwq_widths_vary": false,
+      "accuracy_evidence": "independent exact common-law upper bounds and singleton lower bounds",
+      "oracle_scope": "Worst-answer min_q max_rule min_law after observing one exact pair moment; product-response value conditions on q_ij=p_i*p_j."
     }
   },
   "stage_B": [
@@ -29,9 +339,22 @@
       "n_batches": 10,
       "n_with_strict_gain": 0,
       "best_gain": 0.0,
-      "best_batch": "2-4",
-      "best_batch_vwq_width": 0.4999999999999998,
-      "seconds": 0.3
+      "best_gain_exact": "0",
+      "best_batch": "0-1",
+      "best_batch_vwq_width": 0.5,
+      "optimal_reweight_batches": [
+        "0-1",
+        "0-2",
+        "0-3",
+        "0-4",
+        "1-2",
+        "1-3",
+        "1-4",
+        "2-3",
+        "2-4",
+        "3-4"
+      ],
+      "representative_convention": "lexicographically first exact optimum"
     },
     {
       "scenario": "het_linear",
@@ -39,29 +362,91 @@
       "n_batches": 45,
       "n_with_strict_gain": 0,
       "best_gain": 0.0,
+      "best_gain_exact": "0",
       "best_batch": "0-1;0-2",
       "best_batch_vwq_width": 0.4875,
-      "seconds": 1.36
+      "optimal_reweight_batches": [
+        "0-1;0-2",
+        "0-1;0-3",
+        "0-1;0-4",
+        "0-1;1-2",
+        "0-1;1-3",
+        "0-1;1-4",
+        "0-1;2-3",
+        "0-1;2-4",
+        "0-1;3-4",
+        "0-2;0-3",
+        "0-2;0-4",
+        "0-2;1-2",
+        "0-2;1-3",
+        "0-2;1-4",
+        "0-2;2-3",
+        "0-2;2-4",
+        "0-2;3-4",
+        "0-3;0-4",
+        "0-3;1-2",
+        "0-3;1-3",
+        "0-3;1-4",
+        "0-3;2-3",
+        "0-3;2-4",
+        "0-3;3-4",
+        "0-4;1-2",
+        "0-4;1-3",
+        "0-4;1-4",
+        "0-4;2-3",
+        "0-4;2-4",
+        "0-4;3-4",
+        "1-2;1-3",
+        "1-2;1-4",
+        "1-2;2-3",
+        "1-2;2-4",
+        "1-2;3-4",
+        "1-3;1-4",
+        "1-3;2-3",
+        "1-3;2-4",
+        "1-3;3-4",
+        "1-4;2-3",
+        "1-4;2-4",
+        "1-4;3-4",
+        "2-3;2-4",
+        "2-3;3-4",
+        "2-4;3-4"
+      ],
+      "representative_convention": "lexicographically first exact optimum"
     },
     {
       "scenario": "het_linear",
       "budget": 3,
       "n_batches": 120,
       "n_with_strict_gain": 1,
-      "best_gain": 0.014999999999999902,
+      "best_gain": 0.015,
+      "best_gain_exact": "3/200",
       "best_batch": "2-3;2-4;3-4",
       "best_batch_vwq_width": 0.5,
-      "seconds": 3.68
+      "optimal_reweight_batches": [
+        "2-3;2-4;3-4"
+      ],
+      "representative_convention": "lexicographically first exact optimum"
     },
     {
       "scenario": "het_linear",
       "budget": 4,
       "n_batches": 210,
       "n_with_strict_gain": 7,
-      "best_gain": 0.014999999999999902,
-      "best_batch": "0-4;2-3;2-4;3-4",
-      "best_batch_vwq_width": 0.49999999999999967,
-      "seconds": 6.55
+      "best_gain": 0.015,
+      "best_gain_exact": "3/200",
+      "best_batch": "0-1;2-3;2-4;3-4",
+      "best_batch_vwq_width": 0.5,
+      "optimal_reweight_batches": [
+        "0-1;2-3;2-4;3-4",
+        "0-2;2-3;2-4;3-4",
+        "0-3;2-3;2-4;3-4",
+        "0-4;2-3;2-4;3-4",
+        "1-2;2-3;2-4;3-4",
+        "1-3;2-3;2-4;3-4",
+        "1-4;2-3;2-4;3-4"
+      ],
+      "representative_convention": "lexicographically first exact optimum"
     }
   ],
   "stage_C": {
@@ -70,67 +455,281 @@
       "budget": 3,
       "best_vwq": "0-1;0-2;0-3",
       "best_reweight": "2-3;2-4;3-4",
+      "best_vwq_batches": [
+        "0-1;0-2;0-3"
+      ],
+      "best_reweight_batches": [
+        "2-3;2-4;3-4"
+      ],
+      "optimal_set_intersection": [],
+      "optimal_sets_intersect": false,
       "ranking_reversal": true,
-      "best_gain": 0.014999999999999902,
-      "n_strict_gain": 1
+      "reversal_definition": "disjoint exact argmin-width and argmax-reweight batch sets",
+      "minimum_width_exact": "7/15",
+      "best_gain": 0.015,
+      "n_strict_gain": 1,
+      "rank_convention": "competition ranks; equal rational values have equal rank"
     },
     "het_linear_b4": {
       "scenario": "het_linear",
       "budget": 4,
       "best_vwq": "0-1;0-2;0-3;0-4",
-      "best_reweight": "0-2;2-3;2-4;3-4",
+      "best_reweight": "0-1;2-3;2-4;3-4",
+      "best_vwq_batches": [
+        "0-1;0-2;0-3;0-4"
+      ],
+      "best_reweight_batches": [
+        "0-1;2-3;2-4;3-4",
+        "0-2;2-3;2-4;3-4",
+        "0-3;2-3;2-4;3-4",
+        "0-4;2-3;2-4;3-4",
+        "1-2;2-3;2-4;3-4",
+        "1-3;2-3;2-4;3-4",
+        "1-4;2-3;2-4;3-4"
+      ],
+      "optimal_set_intersection": [],
+      "optimal_sets_intersect": false,
       "ranking_reversal": true,
-      "best_gain": 0.015000000000000013,
-      "n_strict_gain": 7
+      "reversal_definition": "disjoint exact argmin-width and argmax-reweight batch sets",
+      "minimum_width_exact": "13/30",
+      "best_gain": 0.015,
+      "n_strict_gain": 7,
+      "rank_convention": "competition ranks; equal rational values have equal rank"
     },
     "het_spread_b3": {
       "scenario": "het_spread",
       "budget": 3,
       "best_vwq": "0-1;0-2;1-2",
       "best_reweight": "0-1;0-2;0-3",
-      "ranking_reversal": true,
-      "best_gain": 1.1102230246251565e-16,
-      "n_strict_gain": 0
+      "best_vwq_batches": [
+        "0-1;0-2;1-2"
+      ],
+      "best_reweight_batches": [
+        "0-1;0-2;0-3",
+        "0-1;0-2;0-4",
+        "0-1;0-2;1-2",
+        "0-1;0-2;1-3",
+        "0-1;0-2;1-4",
+        "0-1;0-2;2-3",
+        "0-1;0-2;2-4",
+        "0-1;0-2;3-4",
+        "0-1;0-3;0-4",
+        "0-1;0-3;1-2",
+        "0-1;0-3;1-3",
+        "0-1;0-3;1-4",
+        "0-1;0-3;2-3",
+        "0-1;0-3;2-4",
+        "0-1;0-3;3-4",
+        "0-1;0-4;1-2",
+        "0-1;0-4;1-3",
+        "0-1;0-4;1-4",
+        "0-1;0-4;2-3",
+        "0-1;0-4;2-4",
+        "0-1;0-4;3-4",
+        "0-1;1-2;1-3",
+        "0-1;1-2;1-4",
+        "0-1;1-2;2-3",
+        "0-1;1-2;2-4",
+        "0-1;1-2;3-4",
+        "0-1;1-3;1-4",
+        "0-1;1-3;2-3",
+        "0-1;1-3;2-4",
+        "0-1;1-3;3-4",
+        "0-1;1-4;2-3",
+        "0-1;1-4;2-4",
+        "0-1;1-4;3-4",
+        "0-1;2-3;2-4",
+        "0-1;2-3;3-4",
+        "0-1;2-4;3-4",
+        "0-2;0-3;0-4",
+        "0-2;0-3;1-2",
+        "0-2;0-3;1-3",
+        "0-2;0-3;1-4",
+        "0-2;0-3;2-3",
+        "0-2;0-3;2-4",
+        "0-2;0-3;3-4",
+        "0-2;0-4;1-2",
+        "0-2;0-4;1-3",
+        "0-2;0-4;1-4",
+        "0-2;0-4;2-3",
+        "0-2;0-4;2-4",
+        "0-2;0-4;3-4",
+        "0-2;1-2;1-3",
+        "0-2;1-2;1-4",
+        "0-2;1-2;2-3",
+        "0-2;1-2;2-4",
+        "0-2;1-2;3-4",
+        "0-2;1-3;1-4",
+        "0-2;1-3;2-3",
+        "0-2;1-3;2-4",
+        "0-2;1-3;3-4",
+        "0-2;1-4;2-3",
+        "0-2;1-4;2-4",
+        "0-2;1-4;3-4",
+        "0-2;2-3;2-4",
+        "0-2;2-3;3-4",
+        "0-2;2-4;3-4",
+        "0-3;0-4;1-2",
+        "0-3;0-4;1-3",
+        "0-3;0-4;1-4",
+        "0-3;0-4;2-3",
+        "0-3;0-4;2-4",
+        "0-3;0-4;3-4",
+        "0-3;1-2;1-3",
+        "0-3;1-2;1-4",
+        "0-3;1-2;2-3",
+        "0-3;1-2;2-4",
+        "0-3;1-2;3-4",
+        "0-3;1-3;1-4",
+        "0-3;1-3;2-3",
+        "0-3;1-3;2-4",
+        "0-3;1-3;3-4",
+        "0-3;1-4;2-3",
+        "0-3;1-4;2-4",
+        "0-3;1-4;3-4",
+        "0-3;2-3;2-4",
+        "0-3;2-3;3-4",
+        "0-3;2-4;3-4",
+        "0-4;1-2;1-3",
+        "0-4;1-2;1-4",
+        "0-4;1-2;2-3",
+        "0-4;1-2;2-4",
+        "0-4;1-2;3-4",
+        "0-4;1-3;1-4",
+        "0-4;1-3;2-3",
+        "0-4;1-3;2-4",
+        "0-4;1-3;3-4",
+        "0-4;1-4;2-3",
+        "0-4;1-4;2-4",
+        "0-4;1-4;3-4",
+        "0-4;2-3;2-4",
+        "0-4;2-3;3-4",
+        "0-4;2-4;3-4",
+        "1-2;1-3;1-4",
+        "1-2;1-3;2-3",
+        "1-2;1-3;2-4",
+        "1-2;1-3;3-4",
+        "1-2;1-4;2-3",
+        "1-2;1-4;2-4",
+        "1-2;1-4;3-4",
+        "1-2;2-3;2-4",
+        "1-2;2-3;3-4",
+        "1-2;2-4;3-4",
+        "1-3;1-4;2-3",
+        "1-3;1-4;2-4",
+        "1-3;1-4;3-4",
+        "1-3;2-3;2-4",
+        "1-3;2-3;3-4",
+        "1-3;2-4;3-4",
+        "1-4;2-3;2-4",
+        "1-4;2-3;3-4",
+        "1-4;2-4;3-4",
+        "2-3;2-4;3-4"
+      ],
+      "optimal_set_intersection": [
+        "0-1;0-2;1-2"
+      ],
+      "optimal_sets_intersect": true,
+      "ranking_reversal": false,
+      "reversal_definition": "disjoint exact argmin-width and argmax-reweight batch sets",
+      "minimum_width_exact": "23/60",
+      "best_gain": 0.0,
+      "n_strict_gain": 0,
+      "rank_convention": "competition ranks; equal rational values have equal rank"
     }
   },
-  "stage_D_endpoints": {
-    "indep": {
-      "lambda": "0",
-      "moments": {
-        "2-3": "21/40",
-        "2-4": "14/25",
-        "3-4": "3/5"
-      },
-      "exact_guarantee": "163/200",
-      "guarantee": 0.815,
-      "weights": [
+  "stage_D": {
+    "n_sample_points": 12,
+    "all_81_rule_certificates_verified": true,
+    "continuous_path_certificate": {
+      "verified": true,
+      "formula": "max(4/5, (163-93*lambda)/200)",
+      "knots": [
         "0",
-        "0",
-        "1/3",
-        "1/3",
-        "1/3"
-      ],
-      "all_certified": true,
-      "best_single": "4/5"
-    },
-    "comonotone": {
-      "lambda": "1",
-      "moments": {
-        "2-3": "7/10",
-        "2-4": "7/10",
-        "3-4": "3/4"
-      },
-      "exact_guarantee": "4/5",
-      "guarantee": 0.8,
-      "weights": [
-        "0",
-        "0",
-        "0",
-        "0",
+        "1/31",
         "1"
       ],
-      "all_certified": true,
-      "best_single": "4/5"
+      "node_values": [
+        "163/200",
+        "4/5",
+        "4/5"
+      ],
+      "interpolation_segments": 2,
+      "strict_gain_interval": "0 <= lambda < 1/31"
+    },
+    "knots": {
+      "indep": {
+        "lambda": "0",
+        "moments": {
+          "2-3": "21/40",
+          "2-4": "14/25",
+          "3-4": "3/5"
+        },
+        "exact_guarantee": "163/200",
+        "guarantee": 0.815,
+        "weights": [
+          "0",
+          "0",
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "all_certified": true,
+        "best_single": "4/5",
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
+      },
+      "transition": {
+        "lambda": "1/31",
+        "moments": {
+          "2-3": "329/620",
+          "2-4": "35/62",
+          "3-4": "75/124"
+        },
+        "exact_guarantee": "4/5",
+        "guarantee": 0.8,
+        "weights": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "all_certified": true,
+        "best_single": "4/5",
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "4/5"
+        }
+      },
+      "comonotone": {
+        "lambda": "1",
+        "moments": {
+          "2-3": "7/10",
+          "2-4": "7/10",
+          "3-4": "3/4"
+        },
+        "exact_guarantee": "4/5",
+        "guarantee": 0.8,
+        "weights": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "all_certified": true,
+        "best_single": "4/5",
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "4/5"
+        }
+      }
     }
   },
   "stage_E": {
@@ -155,10 +754,15 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       }
     ],
-    "b4_preview": [
+    "b4": [
       {
         "batch": "0-1;2-3;2-4;3-4",
         "moments": {
@@ -178,7 +782,12 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       },
       {
         "batch": "0-2;2-3;2-4;3-4",
@@ -189,7 +798,7 @@
           "3-4": "3/5"
         },
         "exact_guarantee": "163/200",
-        "guarantee": 0.8150000000000001,
+        "guarantee": 0.815,
         "best_single": "4/5",
         "weights": [
           "0",
@@ -199,7 +808,12 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       },
       {
         "batch": "0-3;2-3;2-4;3-4",
@@ -220,7 +834,12 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       },
       {
         "batch": "0-4;2-3;2-4;3-4",
@@ -241,7 +860,12 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       },
       {
         "batch": "1-2;2-3;2-4;3-4",
@@ -252,7 +876,7 @@
           "3-4": "3/5"
         },
         "exact_guarantee": "163/200",
-        "guarantee": 0.8150000000000001,
+        "guarantee": 0.815,
         "best_single": "4/5",
         "weights": [
           "0",
@@ -262,7 +886,12 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       },
       {
         "batch": "1-3;2-3;2-4;3-4",
@@ -283,7 +912,12 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       },
       {
         "batch": "1-4;2-3;2-4;3-4",
@@ -304,13 +938,18 @@
           "1/3"
         ],
         "all_certified": true,
-        "strict_gain": true
+        "strict_gain": true,
+        "independent_certificate_audit": {
+          "verified": true,
+          "rule_certificates": 81,
+          "exact_guarantee": "163/200"
+        }
       }
     ]
   },
   "stage_F": {
-    "guarantee": 0.9736842105263154,
-    "abs_error": 4.440892098500626e-16,
+    "guarantee": 0.9736842105263158,
+    "exact_guarantee": "37/38",
     "matches_37_38": true,
     "weights": [
       "1/7",
@@ -318,6 +957,12 @@
       "3/7",
       "1/7",
       "1/7"
-    ]
-  }
+    ],
+    "independent_certificate_audit": {
+      "verified": true,
+      "rule_certificates": 81,
+      "exact_guarantee": "37/38"
+    }
+  },
+  "evidence_scope": "Exact population moments for specified synthetic vectors. Conditional product-response design and worst-answer width are distinct objectives. No training data, finite-sample or globally optimal adaptive-policy claim. Single/two-pair widths are numerical illustrations."
 }

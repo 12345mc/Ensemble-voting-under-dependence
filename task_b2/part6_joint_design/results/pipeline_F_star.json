@@ -1,6 +1,6 @@
 {
-  "guarantee": 0.9736842105263154,
-  "abs_error": 4.440892098500626e-16,
+  "guarantee": 0.9736842105263158,
+  "exact_guarantee": "37/38",
   "matches_37_38": true,
   "weights": [
     "1/7",
@@ -8,5 +8,10 @@
     "3/7",
     "1/7",
     "1/7"
-  ]
+  ],
+  "independent_certificate_audit": {
+    "verified": true,
+    "rule_certificates": 81,
+    "exact_guarantee": "37/38"
+  }
 }
