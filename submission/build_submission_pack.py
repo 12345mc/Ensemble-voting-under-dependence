@@ -1,902 +1,359 @@
-"""Build Canvas submission pack for GroupID=09, Task B Project 2.
+"""Build Group 09's self-contained submission from the official LaTeX report.
 
-Produces under submission/dist/:
-  report_09_taskB-project2.pdf
-  presentation_09_taskB-project2.pdf
-  project_09_taskB-project2.ipynb
-  requirements_09_taskB-project2.txt
-  09_taskB-project2.zip
+Run: python submission/build_submission_pack.py
+Experiments use submission/reproduce.py and do not require LaTeX.
 """
-
 from __future__ import annotations
-
-import csv
+import argparse
+import hashlib
 import json
-import zipfile
+import os
+import re
 from pathlib import Path
-
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
-from reportlab.lib.pagesizes import A4, landscape
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import cm, mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (
-    SimpleDocTemplate,
-    Paragraph,
-    Spacer,
-    PageBreak,
-    Table,
-    TableStyle,
-    ListFlowable,
-    ListItem,
-    KeepTogether,
-    Image,
-)
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = Path(__file__).resolve().parent / "dist"
-DIST.mkdir(parents=True, exist_ok=True)
-
-pdfmetrics.registerFont(TTFont("Times", "C:/Windows/Fonts/times.ttf"))
-pdfmetrics.registerFont(TTFont("TimesB", "C:/Windows/Fonts/timesbd.ttf"))
-pdfmetrics.registerFont(TTFont("TimesI", "C:/Windows/Fonts/timesi.ttf"))
-pdfmetrics.registerFont(TTFont("Hei", "C:/Windows/Fonts/simhei.ttf"))
-pdfmetrics.registerFont(TTFont("Song", "C:/Windows/Fonts/simsun.ttc", subfontIndex=0))
-
-INK = colors.HexColor("#1a1a1a")
-MUTED = colors.HexColor("#444444")
-RULE = colors.HexColor("#222222")
+SUBMISSION = ROOT / "submission"
+DIST = SUBMISSION / "dist"
+STEM = "09_taskB-project2"
+MODULES = ("part1", "part2", "part3", "part4", "part5", "part5_validation",
+           "research_extension", "part6_joint_design")
 
 
-def styles_report():
-    return {
-        "title": ParagraphStyle(
-            "title", fontName="TimesB", fontSize=16, leading=20, alignment=TA_CENTER, spaceAfter=6, textColor=INK
-        ),
-        "authors": ParagraphStyle(
-            "authors", fontName="Times", fontSize=10, leading=13, alignment=TA_CENTER, spaceAfter=10, textColor=MUTED
-        ),
-        "h1": ParagraphStyle(
-            "h1", fontName="TimesB", fontSize=11, leading=14, spaceBefore=10, spaceAfter=4, textColor=INK
-        ),
-        "h2": ParagraphStyle(
-            "h2", fontName="TimesB", fontSize=10, leading=13, spaceBefore=7, spaceAfter=3, textColor=INK
-        ),
-        "body": ParagraphStyle(
-            "body", fontName="Times", fontSize=10, leading=13.2, alignment=TA_JUSTIFY, spaceAfter=6, textColor=INK
-        ),
-        "abstract": ParagraphStyle(
-            "abstract", fontName="Times", fontSize=9.5, leading=12.2, alignment=TA_JUSTIFY, spaceAfter=7, textColor=INK
-        ),
-        "small": ParagraphStyle(
-            "small", fontName="Times", fontSize=8.8, leading=11.2, alignment=TA_JUSTIFY, spaceAfter=4, textColor=INK
-        ),
-        "caption": ParagraphStyle(
-            "caption", fontName="TimesI", fontSize=8.5, leading=10.5, alignment=TA_CENTER, spaceBefore=3, spaceAfter=8
-        ),
-        "bullet": ParagraphStyle(
-            "bullet", fontName="Times", fontSize=9.5, leading=12, textColor=INK
-        ),
-        "cn": ParagraphStyle(
-            "cn", fontName="Song", fontSize=9, leading=12, alignment=TA_JUSTIFY, spaceAfter=4, textColor=INK
-        ),
-    }
+def main_text_page_count(reader):
+    """Recognize References with optional NeurIPS review-mode line numbers."""
+    heading = re.compile(r"^\s*(?:\d+\s*)?References(?:\s*\d+)?\s*$")
+    for index, page in enumerate(reader.pages):
+        lines = [line.strip() for line in page.extract_text().splitlines() if line.strip()]
+        position = next((i for i, line in enumerate(lines) if heading.fullmatch(line)), None)
+        if position is not None:
+            preceding = [line for line in lines[:position] if not line.isdigit()]
+            return index + bool(preceding)
+    raise RuntimeError("Cannot locate the References heading to check the main-text page limit")
 
 
-def load_csv(path: Path):
-    with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def build_report(engine="auto", command=None):
+    """Compile from submission/ into a fresh temporary directory.
 
-
-def make_table(data, col_widths=None):
-    t = Table(data, colWidths=col_widths, hAlign="CENTER")
-    t.setStyle(
-        TableStyle(
-            [
-                ("FONTNAME", (0, 0), (-1, 0), "TimesB"),
-                ("FONTNAME", (0, 1), (-1, -1), "Times"),
-                ("FONTSIZE", (0, 0), (-1, -1), 8),
-                ("LEADING", (0, 0), (-1, -1), 10),
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eeeeee")),
-                ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#888888")),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 3),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-                ("TOPPADDING", (0, 0), (-1, -1), 2),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-            ]
-        )
-    )
-    return t
-
-
-def fig(rel: str, width=16.5 * cm):
-    path = ROOT / rel
-    if not path.exists():
-        return Paragraph(f"[missing figure: {rel}]", styles_report()["small"])
-    try:
-        from PIL import Image as PILImage
-
-        w_px, h_px = PILImage.open(path).size
-        height = width * (h_px / float(w_px))
-    except Exception:
-        height = width * 0.42
-    return Image(str(path), width=width, height=height)
-
-
-def build_report():
-    s = styles_report()
-    story = []
-    story.append(Paragraph("Ensemble Voting Beyond Independence", s["title"]))
-    story.append(
-        Paragraph(
-            "DSAA2011 Fall 2026 · Task B Project 2 · Group 09<br/>"
-            "Robust majority / weighted voting under dependence uncertainty",
-            s["authors"],
-        )
-    )
-    story.append(Paragraph("<b>Abstract</b>", s["h1"]))
-    story.append(
-        Paragraph(
-            "We study voting ensembles when each classifier has a known accuracy but the joint "
-            "dependence among their correctness indicators is uncertain. Under independence, "
-            "majority accuracy increases with the number of equally strong models. Without "
-            "independence, and with only marginal accuracies known, the sharp worst-case "
-            "majority accuracy is governed by a moment problem on binary joints: in the "
-            "equal-accuracy case the bound is attained by low-support couplings and typically "
-            "worsens as more models are added; for unequal margins the same value is computed "
-            "by a linear program. Pairwise correlations further constrain but do not determine "
-            "majority accuracy for K=3. As an extension, we optimize non-negative voting "
-            "weights against an adversary over joints with fixed moments. With margins alone, "
-            "the maximin value equals the best singleton accuracy. With additional pair "
-            "moments, certified constructions can strictly beat both the singleton and the "
-            "best odd equal-weight subset—for example a K=5 star-weight rule achieving 37/38 "
-            "versus 18/19. A new Part 6 studies the interaction of pair-moment queries with "
-            "post-query weight redesign: single pairs do not lift maximin above the singleton, "
-            "yet among three-pair batches the query that best shrinks majority width is not the "
-            "unique batch that raises redesignable maximin (certified top-triangle gain 163/200 "
-            "versus singleton 4/5).",
-            s["abstract"],
-        )
-    )
-
-    story.append(Paragraph("1. Problem setup", s["h1"]))
-    story.append(
-        Paragraph(
-            "Let K be odd. For a random binary classification example (X,Y) and fixed "
-            "classifiers f1,...,fK, define Zi=1{fi(X)=Y} with marginal accuracy "
-            "P(Zi=1)=pi ∈ (0,1). The unweighted majority vote is correct when at least "
-            "(K+1)/2 of the Zi equal one:",
-            s["body"],
-        )
-    )
-    story.append(Paragraph("A = P(Z1 + ··· + ZK ≥ (K+1)/2).", s["body"]))
-    story.append(
-        Paragraph(
-            "The course asks how A changes (i) under independence, (ii) under arbitrary "
-            "dependence consistent with the margins, and (iii) when pairwise correlations are "
-            "also known. We additionally study weighted rules w·Z ≥ 1/2 when the dependence "
-            "is chosen adversarially. Write A-(p)=inf A over joints on {0,1}^K with the "
-            "prescribed margins. Pairwise correlations ρij=Corr(Zi,Zj) induce pair moments "
-            "qij=P(Zi=Zj=1).",
-            s["body"],
-        )
-    )
-
-    story.append(Paragraph("2. Independent ensembles", s["h1"]))
-    story.append(
-        Paragraph(
-            "If the Zi are independent Bern(pi), A is a Poisson-binomial tail. When pi=p for "
-            "all i, A is a binomial CDF complement and is strictly increasing in odd K for "
-            "every p∈(1/2,1). Our Part 1 module verifies exact recurrences and binary "
-            "enumeration against closed forms on thousands of instances (verification status: "
-            "passed; max absolute error &lt; 2×10^-16). Under independence, ensembles of "
-            "individually weak but better-than-chance models improve with size (Figure 1).",
-            s["body"],
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part1/results/independent_baseline.png"),
-                Paragraph("Figure 1. Independent majority accuracy versus ensemble size.", s["caption"]),
-            ]
-        )
-    )
-    story.append(Spacer(1, 0.35 * cm))
-
-    story.append(Paragraph("3. Worst-case dependence with known margins", s["h1"]))
-    story.append(Paragraph("3.1 Equal accuracies", s["h2"]))
-    story.append(
-        Paragraph(
-            "Remove independence completely and retain only pi=p. The sharp lower bound "
-            "A-(p,...,p) admits a constructive characterization: an adversary concentrates as "
-            "much mass as Frechet margins allow on configurations with fewer than (K+1)/2 "
-            "successes. The bound is attained. Comparing with independence for p=0.6 "
-            "(Table 1, Figure 2) shows a qualitative reversal: independent A increases with K "
-            "while the sharp worst-case A- decreases toward a positive limit near 0.2. "
-            "Therefore adding more individually good models does not necessarily improve the "
-            "worst-case ensemble.",
-            s["body"],
-        )
-    )
-    eq = load_csv(ROOT / "task_b2/part2/results/equal_accuracy_comparison.csv")
-    rows = [["K", "Independent A", "Sharp worst A-"]]
-    for r in eq:
-        if r["p"] == "0.6" and int(r["K"]) in (1, 3, 5, 9, 15, 31, 51):
-            rows.append(
-                [
-                    r["K"],
-                    f"{float(r['independent_accuracy']):.4f}",
-                    f"{float(r['sharp_worst_accuracy']):.4f}",
-                ]
-            )
-    story.append(
-        KeepTogether(
-            [
-                make_table(rows, [2.5 * cm, 5 * cm, 5 * cm]),
-                Paragraph("Table 1. Equal-accuracy comparison at p=0.6.", s["caption"]),
-            ]
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part2/results/worst_case_comparison.png"),
-                Paragraph(
-                    "Figure 2. Independent accuracy versus sharp worst-case bound (equal margins).",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-    story.append(Spacer(1, 0.35 * cm))
-
-    story.append(Paragraph("3.2 Unequal accuracies", s["h2"]))
-    story.append(
-        Paragraph(
-            "When the pi differ, A-(p) is the optimum of a linear program over the 2^K atoms "
-            "with fixed marginals. The program is bounded and feasible; exporting primal "
-            "supports yields attaining joints. Intuitively, the adversary still tries to place "
-            "mass just below the majority threshold while respecting each model’s success "
-            "rate. For many heterogeneous vectors the optimum coincides with max_i pi under "
-            "structural restrictions that reappear in the weighted-voting extension (Figure 3).",
-            s["body"],
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part2/results/unequal_accuracy_comparison.png", 14.8 * cm),
-                Paragraph(
-                    "Figure 3. Unequal-accuracy worst-case comparisons and attaining constructions.",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-    story.append(PageBreak())
-
-    story.append(Paragraph("4. Pairwise correlations and residual ambiguity", s["h1"]))
-    story.append(
-        Paragraph(
-            "A natural diversity measure is ρij=Corr(Zi,Zj). For the symmetric case K=3, "
-            "pi=p, ρij=ρ, the pair success probability q is an affine function of ρ inside a "
-            "Frechet interval. Optimizing A over joints consistent with (p,ρ) yields a "
-            "nontrivial interval [Amin,Amax] except at knife-edge dependence (e.g. ρ=1). "
-            "Table 2 and Figures 4–5 illustrate: correlations shrink uncertainty relative to "
-            "the margin-only problem but do not identify majority accuracy. Specifying all "
-            "one- and two-body moments still leaves freedom in higher-order interactions that "
-            "majority (a degree-K event) can feel.",
-            s["body"],
-        )
-    )
-    ex = load_csv(ROOT / "task_b2/part3/results/example_bounds.csv")
-    rows = [["Case", "p", "ρ", "Amin", "Amax"]]
-    for r in ex:
-        if r["feasible"] != "True":
-            continue
-        rows.append(
-            [
-                r["case"],
-                r["p"],
-                f"{float(r['rho']):.3f}",
-                f"{float(r['A_min']):.3f}",
-                f"{float(r['A_max']):.3f}",
-            ]
-        )
-    story.append(
-        KeepTogether(
-            [
-                make_table(rows, [4.5 * cm, 1.6 * cm, 1.8 * cm, 2 * cm, 2 * cm]),
-                Paragraph("Table 2. Feasible majority intervals for K=3 given (p,ρ).", s["caption"]),
-            ]
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part3/results/correlation_accuracy_bounds.png", 13.6 * cm),
-                Paragraph("Figure 4. Accuracy bounds as functions of correlation.", s["caption"]),
-            ]
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part3/results/correlation_feasibility.png", 12.8 * cm),
-                Paragraph("Figure 5. Feasible (p,ρ) region for exchangeable triples.", s["caption"]),
-            ]
-        )
-    )
-
-    story.append(Paragraph("5. General moment LPs and information nesting", s["h1"]))
-    story.append(
-        Paragraph(
-            "For general odd K we bound A by linear programs on the probability simplex of "
-            "{0,1}^K with prescribed moments. When all margins (and pairs) are equal, "
-            "exchangeability reduces variables to the law of the success count, enabling "
-            "larger-K computation. Nested experiments that gradually reveal pair moments "
-            "produce monotone shrinking intervals; a sparse backbone of pairs often captures "
-            "most of the reduction (Figures 6–7). Full-state and symmetry-reduced LPs agree "
-            "on shared instances.",
-            s["body"],
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part4/results/larger_K_information_bounds.png", 13.6 * cm),
-                Paragraph(
-                    "Figure 6. Information bounds for larger K under symmetry reductions.",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part4/results/unequal_information_bounds.png", 13.6 * cm),
-                Paragraph(
-                    "Figure 7. Unequal-margin information nesting with selected pair moments.",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-    story.append(PageBreak())
-
-    story.append(Paragraph("6. Robust weighted voting under uncertainty", s["h1"]))
-    story.append(
-        Paragraph(
-            "Replace majority by a non-negative weight vector w (normalized to sum one) and "
-            "declare success when w·Z ≥ 1/2, counting ties as failures. For K∈{3,5} the set of "
-            "distinct threshold rules is finite after eliminating dominated tie-patterns "
-            "(K=3: 4 rules; K=5: 81 rules / 7 permutation classes). For each rule we solve the "
-            "inner adversarial LP and store rational primal/dual certificates.",
-            s["body"],
-        )
-    )
-    story.append(
-        Paragraph(
-            "<b>Margins only.</b> The maximin guaranteed accuracy equals max_i pi. A common-U "
-            "construction shows every weighted rule is no safer than trusting the best single "
-            "model; the bound is attained. Consequently, without dependence information beyond "
-            "margins, sophisticated weighting cannot create a free lunch.",
-            s["body"],
-        )
-    )
-    star = json.loads((ROOT / "task_b2/part5/results/star_saddle_certificate.json").read_text(encoding="utf-8"))
-    story.append(
-        Paragraph(
-            f"<b>With pair moments.</b> Optimal weights can beat both the singleton and the "
-            f"best odd equal-weight subset. A certified K=5 star example with weights "
-            f"({', '.join(star['weights'])}) attains {star['value']}, while the best singleton "
-            f"and best odd equal-weight subset only guarantee 18/19. The exported joint and "
-            f"dual polynomial form a verified saddle (primal=dual).",
-            s["body"],
-        )
-    )
-    dc = load_csv(ROOT / "task_b2/part5/results/design_comparison.csv")
-    rows = [["Scenario", "Best single", "Uniform", "Best odd subset", "Optimal", "Rule"]]
-    for name in (
-        "equal70_K3_marginals",
-        "equal70_K3_pairs_lambda0",
-        "equal70_K5_marginals",
-        "equal70_K5_pairs_lambda0",
-        "constructed_star_example",
-    ):
-        r = next(x for x in dc if x["scenario"] == name)
-        rows.append(
-            [
-                name.replace("_", " "),
-                f"{float(r['best_single']):.3f}",
-                f"{float(r['uniform_lower']):.3f}",
-                f"{float(r['best_odd_subset_lower']):.3f}",
-                r["optimal_lower_exact"],
-                r["rule_type"],
-            ]
-        )
-    story.append(
-        KeepTogether(
-            [
-                make_table(rows, [4.2 * cm, 1.8 * cm, 1.7 * cm, 2.3 * cm, 1.7 * cm, 2 * cm]),
-                Paragraph("Table 3. Robust design comparison (selected scenarios).", s["caption"]),
-            ]
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part5/results/robust_design_comparison.png", 13.6 * cm),
-                Paragraph(
-                    "Figure 8. Robust weighted voting versus baselines across design scenarios.",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-
-    story.append(Paragraph("7. New extension: queries vs redesignable weights", s["h1"]))
-    story.append(
-        Paragraph(
-            "Part 5 fixes the information set then optimizes weights; the companion VWQ module "
-            "fixes majority and chooses pair queries. Part 6 studies their interaction on "
-            "p=(3/5,13/20,7/10,3/4,4/5). After any single pair—whether the oracle answers "
-            "adversarially on the Frechet interval or returns the product moment—the weighted "
-            "maximin remains the singleton value 4/5. On the related K=3 vector (3/5,7/10,4/5), "
-            "VWQ residual widths still separate the three pairs (0.2, 0.3, 0.4). Thus shrinking "
-            "majority interval width is not the same objective as lifting redesignable maximin.",
-            s["body"],
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part6_joint_design/results/single_pair_objectives.png", 15.5 * cm),
-                Paragraph(
-                    "Figure 9. Single-pair queries: VWQ widths vs product-response weighted maximin.",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-    story.append(
-        Paragraph(
-            "Among all 120 three-pair batches under product moments, exactly one batch strictly "
-            "beats the singleton: the top triangle {(2,3),(2,4),(3,4)} with certified guarantee "
-            "163/200 and weights (0,0,1/3,1/3,1/3). The VWQ-best batch is instead a star on the "
-            "weakest model, {(0,1),(0,2),(0,3)}, which does not raise weighted maximin. This is "
-            "a concrete ranking reversal between width minimization and redesignable maximin "
-            "(Figure 10). Re-solving the Part 5 star saddle still recovers 37/38.",
-            s["body"],
-        )
-    )
-    story.append(
-        KeepTogether(
-            [
-                fig("task_b2/part6_joint_design/results/batch3_objective_scatter.png", 14.5 * cm),
-                Paragraph(
-                    "Figure 10. Three-pair batches: VWQ width versus product-moment weighted maximin.",
-                    s["caption"],
-                ),
-            ]
-        )
-    )
-
-    story.append(Paragraph("8. Methodological remarks", s["h1"]))
-    story.append(
-        Paragraph(
-            "Sharp bounds are accompanied by couplings or primal LP supports; dual multipliers "
-            "certify optimality in the stated information model. Key Part 5/6 examples use "
-            "rational reconstruction. Limitations: exact LPs scale as 2^K; exhaustive weight "
-            "search covers K∈{3,5}; Part 6 product-moment batches are a structured oracle model, "
-            "not finite-sample estimates.",
-            s["body"],
-        )
-    )
-
-    story.append(Paragraph("9. Main insight", s["h1"]))
-    story.append(
-        Paragraph(
-            "Independence is optimistic; margin-only adversaries return you to the best model; "
-            "pairwise moments shrink majority intervals without eliminating ambiguity; redesignable "
-            "weights help only with enough dependence information. Part 6 sharpens this: the "
-            "pair batch that most reduces majority width need not be the batch that unlocks a "
-            "weighted free lunch—query design must state which objective it serves.",
-            s["body"],
-        )
-    )
-
-    story.append(Paragraph("10. Reproducibility", s["h1"]))
-    story.append(
-        Paragraph(
-            "Modules task_b2/part1–part5 and part6_joint_design contain code and frozen results/. "
-            "Part 5 validation re-solves LPs to machine precision; Part 6 writes verification.json "
-            "with the 163/200 triangle certificate and star regression. Reproduce via the "
-            "companion requirements file and project notebook.",
-            s["body"],
-        )
-    )
-
-    story.append(Paragraph("11. Contribution and AI-use statements", s["h1"]))
-    story.append(
-        Paragraph(
-            "<b>Contributions (Group 09).</b> Team members jointly developed the Part I–II "
-            "analysis, implemented the moment-LP pipeline (Parts 3–4), designed robust weighting "
-            "with certificates (Part 5), added the Part 6 query–reweight interaction experiments, "
-            "validated results, and prepared the submission pack. All members reviewed the final "
-            "documents.",
-            s["body"],
-        )
-    )
-    story.append(
-        Paragraph(
-            "<b>AI use.</b> Cursor / large language model assistants were used for coding "
-            "support, refactoring, PDF packaging, and drafting exposition. Mathematical claims "
-            "and tables were checked against executed experiment outputs. The team is "
-            "responsible for the submitted content.",
-            s["body"],
-        )
-    )
-
-    story.append(Paragraph("References (selected)", s["h1"]))
-    refs = [
-        "Ramachandra, V. and Natarajan, K. (2021). Tight Probability Bounds with Pairwise Independence. arXiv:2006.00516.",
-        "Hailperin, T. (1965). Best Possible Inequalities for the Probability of a Logical Function of Events. Amer. Math. Monthly.",
-        "Germain, P. et al. (2015). Risk Bounds for the Majority Vote. JMLR.",
-        "Masegosa, A. et al. (2020). Second Order PAC-Bayesian Bounds for the Weighted Majority Vote. NeurIPS.",
-        "Delage, E. and Ye, Y. (2010). Distributionally Robust Optimization Under Moment Uncertainty. Operations Research.",
-        "Freixas, J., Freixas, X., and Kurz, S. (2017). Characterization of threshold functions. arXiv:1603.00329.",
-        "Di Cecco, D. (2011). A geometric approach to optimization problems concerning exchangeable binary variables. SPL.",
-    ]
-    for r in refs:
-        story.append(Paragraph(r, s["small"]))
-
-    out = DIST / "report_09_taskB-project2.pdf"
-    doc = SimpleDocTemplate(
-        str(out),
-        pagesize=A4,
-        leftMargin=1.8 * cm,
-        rightMargin=1.8 * cm,
-        topMargin=1.6 * cm,
-        bottomMargin=1.6 * cm,
-        title="report_09_taskB-project2",
-        author="Group 09",
-    )
-    doc.build(story)
-    from pypdf import PdfReader
-
-    n = len(PdfReader(str(out)).pages)
-    print(f"Report pages: {n} -> {out}")
-    if not (6 <= n <= 8):
-        print("WARNING: report not in 6-8 pages; adjust spacing if needed.")
-    return out, n
+    Tectonic/latexmk manage reruns. Direct LaTeX engines run twice. A compiler
+    failure never copies a stale report over the previous deliverable.
+    """
+    source = SUBMISSION / "report.tex"
+    if not source.is_file():
+        raise FileNotFoundError(f"Official report source is missing: {source}")
+    if command:
+        executable = shutil.which(command) or str(Path(command).resolve())
+        if not Path(executable).is_file():
+            raise FileNotFoundError(f"LaTeX executable not found: {command}")
+        if engine == "auto":
+            engine = Path(executable).stem.lower()
+    else:
+        candidates = ("tectonic", "latexmk", "pdflatex") if engine == "auto" else (engine,)
+        found = [(name, os.environ.get(name.upper()) or shutil.which(name)) for name in candidates]
+        selected = next(((name, path) for name, path in found if path), None)
+        if selected is None:
+            raise RuntimeError("Install Tectonic or TeX for document builds, or specify "
+                               "--latex-engine and --latex-command. Experiment reruns do not need LaTeX.")
+        engine, executable = selected
+    if engine not in {"tectonic", "latexmk", "pdflatex", "xelatex", "lualatex"}:
+        raise ValueError(f"Unsupported engine {engine!r}; specify --latex-engine explicitly")
+    DIST.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="taskb_report_") as temporary:
+        output = Path(temporary).resolve()
+        if engine == "tectonic":
+            args = [executable, "--keep-logs", "--outdir", str(output), str(source)]
+            passes = 1
+        elif engine == "latexmk":
+            args = [executable, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                    "-file-line-error", f"-outdir={output}", str(source)]
+            passes = 1
+        else:
+            args = [executable, "-interaction=nonstopmode", "-halt-on-error",
+                    "-file-line-error", f"-output-directory={output}", str(source)]
+            passes = 2
+        log = []
+        for pass_number in range(1, passes + 1):
+            result = subprocess.run(args, cwd=SUBMISSION, text=True, encoding="utf-8",
+                                    errors="replace", stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, check=False)
+            log.append(f"Pass {pass_number}: {engine}\n{result.stdout}")
+            (DIST / "report_build.log").write_text("\n".join(log), encoding="utf-8")
+            if result.returncode:
+                raise RuntimeError(f"{engine} failed; see {DIST / 'report_build.log'}\n"
+                                   + result.stdout[-6000:])
+        built = output / "report.pdf"
+        if not built.is_file():
+            raise RuntimeError("Compiler did not produce a fresh report.pdf")
+        from pypdf import PdfReader
+        reader = PdfReader(built)
+        pages = len(reader.pages)
+        main_pages = main_text_page_count(reader)
+        if not 6 <= main_pages <= 8:
+            raise RuntimeError(f"Main text uses {main_pages} pages; submission requires 6–8, "
+                               "excluding references and later contribution statements")
+        destination = DIST / f"report_{STEM}.pdf"
+        shutil.copy2(built, destination)
+    print(f"Report: {main_pages} main-text pages, {pages} total, compiled with {engine}")
+    return destination, pages
 
 
 def build_presentation():
-    s_title = ParagraphStyle("st", fontName="TimesB", fontSize=22, leading=26, alignment=TA_CENTER, textColor=INK)
-    s_sub = ParagraphStyle("ss", fontName="Times", fontSize=12, leading=16, alignment=TA_CENTER, textColor=MUTED, spaceBefore=8)
-    s_h = ParagraphStyle("sh", fontName="TimesB", fontSize=16, leading=20, textColor=INK, spaceAfter=8)
-    s_b = ParagraphStyle("sb", fontName="Times", fontSize=12, leading=16, textColor=INK, spaceAfter=4)
-    pagesize = landscape(A4)
-    out = DIST / "presentation_09_taskB-project2.pdf"
-
-    def slide(story_items):
-        return story_items + [PageBreak()]
-
-    story = []
-    # 1 title
-    story += slide(
-        [
-            Spacer(1, 4 * cm),
-            Paragraph("Ensemble Voting Beyond Independence", s_title),
-            Paragraph("DSAA2011 · Task B Project 2 · Group 09", s_sub),
-            Paragraph("Majority and robust weighted voting under dependence uncertainty", s_sub),
-        ]
-    )
-    # 2 question
-    story += slide(
-        [
-            Paragraph("Research question", s_h),
-            Paragraph("If we combine many accurate classifiers, how much can dependence between their errors help or hurt majority vote?", s_b),
-            Spacer(1, 0.4 * cm),
-            Paragraph("Setup: Zi = 1{fi correct}, P(Zi=1)=pi, A = P(sum Zi ≥ (K+1)/2).", s_b),
-            Paragraph("Information ladder: independence → margins only → pairwise correlations → weighted rules.", s_b),
-        ]
-    )
-    # 3 part I
-    story += slide(
-        [
-            Paragraph("Part I — Independence vs worst-case margins", s_h),
-            Paragraph("• Independence: for equal p>1/2, majority accuracy rises with odd K.", s_b),
-            Paragraph("• Margins only: sharp A- can fall as K grows (e.g. p=0.6).", s_b),
-            Paragraph("• Insight: more good models need not improve adversarial ensemble guarantees.", s_b),
-            Paragraph("• Unequal pi handled by moment LP over 2^K joints with attaining supports.", s_b),
-        ]
-    )
-    # 4 part II
-    story += slide(
-        [
-            Paragraph("Part II — Are correlations enough?", s_h),
-            Paragraph("K=3, common (p,ρ): feasible pair moments yield an interval [Amin, Amax].", s_b),
-            Paragraph("Example: p=0.7, ρ=0 → A ∈ [0.73, 0.91]; ρ=1 collapses to A=0.7.", s_b),
-            Paragraph("Pairwise diversity helps but does not pin down majority accuracy in general.", s_b),
-        ]
-    )
-    # 5 LP
-    story += slide(
-        [
-            Paragraph("Computation — Moment LPs & symmetry", s_h),
-            Paragraph("Optimize majority probability subject to one-/two-body moments.", s_b),
-            Paragraph("Exchangeable reductions enable larger-K experiments.", s_b),
-            Paragraph("Adding pairs shrinks intervals monotonically; sparse backbones often suffice.", s_b),
-        ]
-    )
-    # 6 extension
-    story += slide(
-        [
-            Paragraph("Extension — Robust weighted voting", s_h),
-            Paragraph("Maximin over non-negative weights / threshold rules for K=3 and K=5.", s_b),
-            Paragraph("Margins only ⇒ optimal guarantee = best singleton accuracy.", s_b),
-            Paragraph("With pair info, weights can beat singleton & odd equal-weight subsets.", s_b),
-            Paragraph("Certified star example: weights (1,1,3,1,1)/7 achieve 37/38 vs 18/19.", s_b),
-        ]
-    )
-    # 7 part6
-    story += slide(
-        [
-            Paragraph("Part 6 — Queries vs redesignable weights", s_h),
-            Paragraph("Single pair query: weighted maximin stays at best singleton (adv. & product).", s_b),
-            Paragraph("But VWQ widths still separate pairs (K=3: 0.2 / 0.3 / 0.4).", s_b),
-            Paragraph("Among 120 three-pair batches: only top triangle lifts maximin (163/200 > 4/5).", s_b),
-            Paragraph("VWQ-best batch ≠ reweight-best batch → ranking reversal.", s_b),
-        ]
-    )
-    # 8 takeaway
-    story += slide(
-        [
-            Paragraph("Takeaways", s_h),
-            Paragraph("1. Independence is optimistic; adversarial dependence returns you to the best model.", s_b),
-            Paragraph("2. Correlations shrink intervals but leave residual ambiguity.", s_b),
-            Paragraph("3. Robust weighting needs information beyond margins.", s_b),
-            Paragraph("4. Query design must state its objective: width ≠ maximin lift.", s_b),
-        ]
-    )
-    # 8 end
-    story += [
-        Spacer(1, 4 * cm),
-        Paragraph("Thank you", s_title),
-        Paragraph("Code & certificates: task_b2/ · Group 09", s_sub),
+    """PDF slides with portable built-in fonts and one-based model labels."""
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4, landscape
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import cm
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Image
+    from reportlab.lib.utils import ImageReader
+    ink = colors.HexColor("#19344b")
+    title = ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=28,
+                           leading=34, textColor=ink, spaceAfter=20)
+    heading = ParagraphStyle("heading", fontName="Helvetica-Bold", fontSize=24,
+                             leading=29, textColor=ink, spaceAfter=22)
+    body = ParagraphStyle("body", fontName="Helvetica", fontSize=17, leading=24,
+                          spaceAfter=15, textColor=colors.HexColor("#26333b"))
+    formula = ParagraphStyle("formula", parent=body, fontName="Helvetica-Bold",
+                             textColor=colors.HexColor("#1e6b68"), spaceAfter=18)
+    small = ParagraphStyle("small", parent=body, fontSize=12, leading=17,
+                           textColor=colors.HexColor("#576672"))
+    slides = [
+        ("Ensemble Voting Beyond Independence", [
+            ("DSAA2011 / Task B Project 2 / Group 09", body),
+            ("Sharp majority bounds, robust weights, and the value of pair information", body),
+            ("Binary correctness indicators. Model labels start at 1.", small)]),
+        ("What supports a voting guarantee?", [
+            ("Z<sub>i</sub> = 1 when model i is correct, with P(Z<sub>i</sub> = 1) = p<sub>i</sub>.", body),
+            ("For odd K, majority succeeds when S = sum Z<sub>i</sub> &gt; K/2.", formula),
+            ("Independence specifies a joint law. Marginals and pair moments usually leave many compatible joint laws.", body),
+            ("We first bound a fixed rule, then optimize nonnegative weights, and finally examine queries.", body)]),
+        ("Part I: two couplings, different guarantees", [
+            ("Independence, K = 2m - 1: A<sub>K+2</sub> - A<sub>K</sub> = C(2m-1,m-1)[p(1-p)]<super>m</super>(2p-1).", formula),
+            ("Proof idea: condition on the old vote being one vote from the threshold. With p &gt; 1/2, gains exceed losses.", body),
+            ("Margins only, common p: L = max(0, [Kp - (m-1)]/[K-m+1]).", formula),
+            ("S &lt;= (m-1) + (K-m+1)1{S &gt;= m} gives the lower bound. Mixing uniform subsets of size m-1 with the all-correct state attains its positive branch.", small)]),
+        ("Part II: one free triple moment", [
+            ("For K=3 with common p and pair moment q, set t = P(111). Symmetrization preserves constraints and the objective.", body),
+            ("P(111)=t, each P(110)=q-t, each P(100)=p-2q+t, P(000)=1-3p+3q-t.", formula),
+            ("Nonnegative masses give max(0,2q-p) &lt;= t &lt;= min(q,1-3p+3q). Majority accuracy is 3q-2t. Both sharp endpoints are attained.", body),
+            ("p=0.7, q=0.49 give [0.73,0.91]. Zero pairwise correlation does not imply mutual independence.", small)]),
+        ("LPs extend the calculation beyond symmetry", [
+            ("One variable for each of the 2<super>K</super> binary states. Constraints enforce normalization, marginals, and observed pair moments.", body),
+            ("Minimize or maximize the fixed voting payoff over compatible joint laws.", formula),
+            ("A primal distribution attains a bound. A feasible dual solution with the same value certifies optimality.", body),
+            ("Exchangeable reduction requires symmetric constraints and payoff. Numerical residual checks and exact rational certificates are reported separately.", small)]),
+        ("Robust weights need dependence information", [
+            ("w<sub>i</sub> &gt;= 0, sum w<sub>i</sub> = 1. A state wins exactly when w<super>T</super>z &gt; 1/2. Ties receive zero guaranteed credit.", body),
+            ("Maximize the minimum compatible-law accuracy. Complete rule enumeration covers K=3 and K=5.", body),
+            ("Margins alone: optimal guarantee = p* = max p<sub>i</sub>.", formula),
+            ("Proof: Z<sub>i</sub>=1{U&lt;p<sub>i</sub>} is one common adverse law. Every allowed rule fails when U &gt;= p*. The best singleton attains p*.", small),
+            ("With specified pair information, star weights (1,1,3,1,1)/7 attain 37/38, versus 18/19 for the best odd equal-weight subset.", small)]),
+        ("Queries: a sharp adversarial boundary", [
+            ("Any single feasible pair response still gives weighted maximin p*, for every K.", formula),
+            ("Proof idea: put the queried intersection inside an event C of mass p*. Put all other correct events inside C. Outside C, at most one queried model is correct. A non-dictatorial strict majority fails there.", body),
+            ("Even arbitrarily many adaptive queries cannot improve the ex-ante worst-case value from marginals alone: the common-U law remains an adversarial oracle.", body),
+            ("Improvement for a particular response is a conditional result, not an ex-ante worst-case improvement.", small)]),
+        ("A conditional batch comparison", [
+            ("p=(3/5,13/20,7/10,3/4,4/5). The synthetic oracle returns q<sub>ij</sub>=p<sub>i</sub>p<sub>j</sub> only for queried pairs.", body),
+            ("Of 120 three-pair batches, only {(3,4),(3,5),(4,5)} improves the conditional weighted guarantee: 163/200 &gt; 4/5, with (0,0,1/3,1/3,1/3).", formula),
+            ("The batch minimizing worst-case majority width is {(1,2),(1,3),(1,4)}: residual width 7/15, versus 1/2 for the triangle.", body),
+            ("Exact certificates cover all 175 batches of sizes 1–3 and all 120 three-pair widths. Three is the smallest improving budget for these responses. This retrospective benchmark is not an adaptive query policy.", small)]),
+        ("What the evidence supports", [
+            ("Independence and arbitrary dependence give different guarantees. More accurate models need not improve fixed majority's worst case.", body),
+            ("Pair information can narrow an interval without identifying majority accuracy.", body),
+            ("Weights can help for informative compatible moments. Worst-case query guarantees and conditional improvements are different quantities.", body),
+            ("Inputs are synthetic moment scenarios. Small-K enumeration does not establish scalability or finite-sample coverage.", small)]),
+        ("Reproduce the claims", [
+            ("python submission/reproduce.py --mode smoke", formula),
+            ("Smoke mode recomputes course checks and the exact triangle and star optimizations. Full mode regenerates every module in separate processes.", body),
+            ("The ZIP contains the notebook, pinned requirements, source, frozen results, and reproduction instructions. Experiments need Python 3.12, not LaTeX.", body),
+            ("Selected sources: Hailperin (1965); Ramachandra and Natarajan (2021); Germain et al. (2015); Masegosa et al. (2020). Full references appear in the report.", small)]),
     ]
+    slides.insert(3, ("Part I: the effect of dependence", [
+        ("task_b2/part2/results/worst_case_comparison.png", None),
+        ("For p &gt; 1/2, independent majority improves with odd K. Its sharp marginal-only guarantee can decrease.", small)]))
+    slides.insert(5, ("Part II: accuracy remains partially identified", [
+        ("task_b2/part3/results/correlation_accuracy_bounds.png", None),
+        ("Compatible pair moments narrow the interval. Pairwise independence still leaves a range of majority accuracies.", small)]))
+    story = []
+    for index, (name, contents) in enumerate(slides):
+        if index:
+            story.append(PageBreak())
+        story.append(Paragraph(name, title if index == 0 else heading))
+        if index == 0:
+            story.append(Spacer(1, 1.2 * cm))
+        for text, style in contents:
+            if style is None:
+                image_path = ROOT / text
+                image_width, image_height = ImageReader(str(image_path)).getSize()
+                scale = min(24 * cm / image_width, 11.5 * cm / image_height)
+                story.append(Image(str(image_path), width=image_width * scale, height=image_height * scale))
+                story.append(Spacer(1, 0.25 * cm))
+            else:
+                story.append(Paragraph(text, style))
+    destination = DIST / f"presentation_{STEM}.pdf"
+    DIST.mkdir(parents=True, exist_ok=True)
+    width, height = landscape(A4)
 
-    doc = SimpleDocTemplate(
-        str(out),
-        pagesize=pagesize,
-        leftMargin=2 * cm,
-        rightMargin=2 * cm,
-        topMargin=1.8 * cm,
-        bottomMargin=1.5 * cm,
-        title="presentation_09_taskB-project2",
-    )
-    doc.build(story)
-    print(f"Presentation -> {out}")
-    return out
+    def footer(canvas, document):
+        canvas.setFont("Helvetica", 9)
+        canvas.setFillColor(colors.HexColor("#576672"))
+        canvas.drawString(2 * cm, 0.8 * cm, "Group 09 / Task B Project 2")
+        canvas.drawRightString(width - 2 * cm, 0.8 * cm, str(document.page))
+
+    SimpleDocTemplate(str(destination), pagesize=(width, height), leftMargin=2 * cm,
+                      rightMargin=2 * cm, topMargin=1.5 * cm, bottomMargin=1.5 * cm,
+                      title="Ensemble Voting Beyond Independence", author="Group 09").build(
+                          story, onFirstPage=footer, onLaterPages=footer)
+    from pypdf import PdfReader
+    count = len(PdfReader(destination).pages)
+    if count != len(slides):
+        raise RuntimeError(f"Slide overflow: expected {len(slides)} pages, generated {count}")
+    print(f"Slides: {count} pages")
+    return destination
 
 
-def build_notebook():
-    nb = {
-        "nbformat": 4,
-        "nbformat_minor": 5,
-        "metadata": {
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-            "language_info": {"name": "python", "pygments_lexer": "ipython3"},
-        },
-        "cells": [
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": [
-                    "# DSAA2011 Task B Project 2 · Group 09\n",
-                    "\n",
-                    "Ensemble voting under dependence uncertainty.\n",
-                    "\n",
-                    "This notebook is the course submission entrypoint. It summarizes Parts 1–5 and\n",
-                    "re-runs the key verification hooks from the repository modules under `task_b2/`.\n",
-                    "\n",
-                    "**Run from the repository root** (folder containing `task_b2/`).\n",
-                ],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "from pathlib import Path\n",
-                    "import json, sys\n",
-                    "ROOT = Path.cwd()\n",
-                    "if not (ROOT / 'task_b2').exists():\n",
-                    "    # allow opening notebook from submission/dist\n",
-                    "    cand = ROOT.parent.parent if (ROOT.parent.parent / 'task_b2').exists() else ROOT\n",
-                    "    ROOT = cand\n",
-                    "print('ROOT =', ROOT)\n",
-                    "sys.path[:0] = [str(ROOT / 'task_b2' / p) for p in ('part1','part2','part3','part4','part5')]\n",
-                ],
-            },
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": ["## 1. Load saved verification summaries\n"],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "parts = ['part1','part2','part3','part4','part5']\n",
-                    "for p in parts:\n",
-                    "    vp = ROOT / 'task_b2' / p / 'results' / 'verification.json'\n",
-                    "    data = json.loads(vp.read_text(encoding='utf-8'))\n",
-                    "    print(p, '->', data.get('status', data) if isinstance(data, dict) else data)\n",
-                ],
-            },
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": [
-                    "## 2. Part I highlight — equal-accuracy independent vs sharp worst case\n"
-                ],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "import pandas as pd\n",
-                    "eq = pd.read_csv(ROOT/'task_b2'/'part2'/'results'/'equal_accuracy_comparison.csv')\n",
-                    "print(eq[eq.p==0.6][['K','independent_accuracy','sharp_worst_accuracy']].head(10))\n",
-                ],
-            },
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": ["## 3. Part II highlight — K=3 correlation intervals\n"],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "ex = pd.read_csv(ROOT/'task_b2'/'part3'/'results'/'example_bounds.csv')\n",
-                    "print(ex[ex.feasible==True][['case','p','rho','A_min','A_max']])\n",
-                ],
-            },
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": [
-                    "## 4. Part 5 — robust weighted voting design table & star certificate\n"
-                ],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "dc = pd.read_csv(ROOT/'task_b2'/'part5'/'results'/'design_comparison.csv')\n",
-                    "cols = ['scenario','best_single','uniform_lower','best_odd_subset_lower','optimal_lower_exact','rule_type']\n",
-                    "print(dc[cols].to_string(index=False))\n",
-                    "star = json.loads((ROOT/'task_b2'/'part5'/'results'/'star_saddle_certificate.json').read_text(encoding='utf-8'))\n",
-                    "print('Star certificate value', star['value'], 'weights', star['weights'])\n",
-                ],
-            },
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": [
-                    "## 5. Part 6 — joint query / reweight interaction\n",
-                    "\n",
-                    "Single-pair insufficiency, 3-pair ranking reversal, and certified top-triangle gain `163/200`.\n",
-                ],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "import json\n",
-                    "p6 = ROOT/'task_b2'/'part6_joint_design'/'results'\n",
-                    "print(json.loads((p6/'verification.json').read_text(encoding='utf-8'))['status'])\n",
-                    "print('batch3', json.loads((p6/'batch3_summary.json').read_text(encoding='utf-8')))\n",
-                    "print('triangle', json.loads((p6/'top_triangle_certificate.json').read_text(encoding='utf-8')))\n",
-                    "print('star', json.loads((p6/'star_rerun.json').read_text(encoding='utf-8')))\n",
-                ],
-            },
-            {
-                "cell_type": "markdown",
-                "metadata": {},
-                "source": [
-                    "## 6. Optional full re-run (slower)\n",
-                    "\n",
-                    "Uncomment to regenerate Part 5 / Part 6 experiments from scratch.\n",
-                ],
-            },
-            {
-                "cell_type": "code",
-                "metadata": {},
-                "execution_count": None,
-                "outputs": [],
-                "source": [
-                    "# import runpy\n",
-                    "# runpy.run_path(str(ROOT/'task_b2'/'part5'/'run_experiments.py'), run_name='__main__')\n",
-                    "# runpy.run_path(str(ROOT/'task_b2'/'part6_joint_design'/'run_experiments.py'), run_name='__main__')\n",
-                    "print('Skipped by default. Saved results already verified.')\n",
-                ],
-            },
-        ],
-    }
-    out = DIST / "project_09_taskB-project2.ipynb"
-    out.write_text(json.dumps(nb, indent=1), encoding="utf-8")
-    print(f"Notebook -> {out}")
-    return out
+def build_notebook(execute=True):
+    import nbformat as nbf
+    m, c = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
+    notebook = nbf.v4.new_notebook(cells=[
+        m("# Ensemble Voting Beyond Independence\n\nDSAA2011 Task B Project 2, Group 09.\n\n"
+          "Extract the **whole ZIP** and install the pinned requirements. Fresh checks run in "
+          "a separate process. Later cells explicitly label frozen tables. Experiments need no LaTeX.\n\n"
+          "Prose uses one-based model labels; raw module keys use zero-based indices."),
+        c("from pathlib import Path\nfrom fractions import Fraction\nimport csv, json, os, subprocess, sys\n"
+          "ROOT = next((p for p in (Path.cwd(), *Path.cwd().parents) "
+          "if (p/'task_b2/part1').is_dir() and (p/'submission/reproduce.py').is_file()), None)\n"
+          "if ROOT is None:\n    raise RuntimeError('Extract the complete ZIP and run from its root.')\n"
+          "print('Python:', sys.version.split()[0])\nprint('Found the packaged experiment source in task_b2/.')"),
+        m("## Fresh verification\n\nRecompute Part I–II checks, complete K=3/5 rule counts, "
+          "and all rational inner certificates for the triangle and star examples. "
+          "This smoke run does not regenerate every experiment."),
+        c("def rerun(mode):\n"
+          "    result = subprocess.run([sys.executable, '-B', str(ROOT/'submission/reproduce.py'), "
+          "'--mode', mode], cwd=ROOT, text=True, encoding='utf-8', errors='replace', "
+          "stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\n"
+          "    print(result.stdout)\n    result.check_returncode()\nrerun('smoke')"),
+        m("## Frozen course results\n\nFull mode below regenerates these supplied tables."),
+        c("def table(relative):\n"
+          "    with (ROOT/relative).open(encoding='utf-8', newline='') as stream:\n"
+          "        return list(csv.DictReader(stream))\n"
+          "for row in table('task_b2/part2/results/equal_accuracy_comparison.csv'):\n"
+          "    if float(row['p']) == 0.6:\n"
+          "        print({key:row[key] for key in ('K','independent_accuracy','sharp_worst_accuracy')})\n"
+          "print('K=3 examples:')\n"
+          "for row in table('task_b2/part3/results/example_bounds.csv'):\n"
+          "    print({key:row[key] for key in ('case','p','rho','A_min','A_max')})"),
+        m("## Frozen weighted and query results\n\nThe triangle value 163/200 conditions on "
+          "specified product responses. It does not improve the ex-ante worst-case query value. "
+          "Exact certificates establish all 175 conditional batch values and all 120 three-pair widths."),
+        c("for row in table('task_b2/part5/results/design_comparison.csv'):\n"
+          "    if row['scenario'] in ('equal70_K5_marginals','constructed_star_example'):\n"
+          "        print({key:row[key] for key in ('scenario','best_single','best_odd_subset_lower','optimal_lower_exact')})\n"
+          "p6=ROOT/'task_b2/part6_joint_design/results'\n"
+          "bundle=json.loads((p6/'batch_certificates.json').read_text(encoding='utf-8'))\n"
+          "audit=json.loads((p6/'verification.json').read_text(encoding='utf-8'))['batch_certificate_audit']\n"
+          "print('Batch size | count | best conditional guarantee')\n"
+          "for size in (1,2,3):\n"
+          "    rows=[r for r in bundle['batches'] if len(r['batch'].split(';'))==size]\n"
+          "    print(size, '|', len(rows), '|', str(max(Fraction(r['maximin_product']) for r in rows)))\n"
+          "print('Exactly verified widths:', audit['width_certificates'])\n"
+          "print('Width minimizer (1-based): {(1,2),(1,3),(1,4)}; width =', audit['minimum_width'])\n"
+          "print('Gain batch (1-based): {(3,4),(3,5),(4,5)}; width =', audit['triangle_width'])\n"
+          "tri=json.loads((p6/'top_triangle_certificate.json').read_text(encoding='utf-8'))\n"
+          "print('Triangle:', tri['exact_guarantee'], '; weights:', ','.join(tri['weights']), "
+          "'; rule certificates:', tri['independent_certificate_audit']['rule_certificates'])"),
+        m("## Full regeneration\n\nSet `RUN_FULL=True`, or launch with `TASK_B_FULL_REPRO=1`. "
+          "Every module and both independent validation scripts run in separate processes. "
+          "Results are updated; process logs go under `submission/reproduction_logs/`. "
+          "Runtime may be several minutes."),
+        c("RUN_FULL = os.environ.get('TASK_B_FULL_REPRO') == '1'\n"
+          "if RUN_FULL:\n    rerun('full')\n"
+          "else:\n    print('Full regeneration not requested. Fresh smoke verification ran above.')"),
+    ])
+    notebook.metadata.kernelspec = {"display_name": "Python 3", "language": "python", "name": "python3"}
+    notebook.metadata.language_info = {"name": "python", "version": sys.version.split()[0]}
+    if execute:
+        from jupyter_client import KernelManager
+        from nbclient import NotebookClient
+        manager = KernelManager(kernel_name="python3")
+        manager.kernel_spec.argv = [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"]
+        NotebookClient(notebook, timeout=1800, km=manager,
+                       resources={"metadata": {"path": str(ROOT)}}).execute()
+    nbf.validate(notebook)
+    destination = DIST / f"project_{STEM}.ipynb"
+    DIST.mkdir(parents=True, exist_ok=True)
+    nbf.write(notebook, destination)
+    print(f"Notebook: {'executed' if execute else 'not executed'}")
+    return destination
 
 
 def build_requirements():
-    req = """# DSAA2011 Group 09 · Task B Project 2
-python>=3.10
-numpy>=1.24
-pandas>=2.0
-scipy>=1.10
-matplotlib>=3.7
-pulp>=2.7
-reportlab>=4.0
-pypdf>=4.0
-jupyter>=1.0
-ipykernel>=6.0
-"""
-    # Prefer merging part5 requirements if present
-    p5 = ROOT / "task_b2" / "part5" / "requirements.txt"
-    if p5.exists():
-        req = p5.read_text(encoding="utf-8") + "\nreportlab>=4.0\npypdf>=4.0\n"
-    out = DIST / "requirements_09_taskB-project2.txt"
-    out.write_text(req, encoding="utf-8")
-    print(f"Requirements -> {out}")
-    return out
+    requirements = (ROOT / "task_b2/part5/requirements.txt").read_text(encoding="utf-8")
+    requirements += ("\n# Document-build extras; experiment reruns do not need LaTeX.\n"
+                     "reportlab==4.4.9\npypdf==6.21.4\ncharset-normalizer==3.5.3\n")
+    destination = DIST / f"requirements_{STEM}.txt"
+    destination.write_text(requirements, encoding="utf-8")
+    return destination
+
+
+def archive_sources():
+    """Include source/results, never environments or caches."""
+    allowed = {".py", ".json", ".csv", ".png", ".svg", ".txt", ".bib", ".ipynb", ".md"}
+    excluded = {"__pycache__", ".jupyter_runtime", ".ipynb_checkpoints", "reproduction_logs",
+                "tmp", ".matplotlib", ".mplconfig"}
+    for module in MODULES:
+        module_root = ROOT / "task_b2" / module
+        for path in sorted(module_root.rglob("*")):
+            relative_parts = {part.lower() for part in path.relative_to(module_root).parts}
+            if path.is_file() and path.suffix in allowed and not excluded.intersection(relative_parts):
+                yield path, path.relative_to(ROOT).as_posix()
+    for path in sorted(SUBMISSION.iterdir()):
+        if path.is_file() and path.suffix in {".py", ".tex", ".sty", ".bib", ".txt", ".md"}:
+            yield path, path.relative_to(ROOT).as_posix()
 
 
 def build_zip(paths):
-    zpath = DIST / "09_taskB-project2.zip"
-    with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for p in paths:
-            zf.write(p, arcname=p.name)
-    print(f"ZIP -> {zpath}")
-    return zpath
+    destination = DIST / f"{STEM}.zip"
+    sources = [(path, path.name) for path in paths] + list(archive_sources())
+    names = [name for _, name in sources]
+    if len(names) != len(set(names)):
+        raise RuntimeError("Duplicate archive entries")
+    manifest = {name: hashlib.sha256(path.read_bytes()).hexdigest() for path, name in sources}
+    with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for path, name in sources:
+            archive.write(path, arcname=name)
+        archive.writestr("MANIFEST_SHA256.json", json.dumps(manifest, indent=2) + "\n")
+    with zipfile.ZipFile(destination) as archive:
+        if bad := archive.testzip():
+            raise RuntimeError(f"Corrupt archive member: {bad}")
+        required = {"submission/reproduce.py", "submission/report.tex", "task_b2/part5/search_example.json",
+                    "task_b2/part4/ensemble_lp.py", "task_b2/research_extension/pair_query.py"}
+        if missing := sorted(required - set(archive.namelist())):
+            raise RuntimeError(f"Archive incomplete: {missing}")
+    print(f"ZIP: {len(sources)} files plus SHA-256 manifest")
+    return destination
 
 
 def main():
-    report, n = build_report()
-    # If report outside 6-8, try slight density tweak by rebuilding with smaller fonts is complex;
-    # for now assert and warn.
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--latex-engine", default="auto",
+                        choices=("auto", "tectonic", "latexmk", "pdflatex", "xelatex", "lualatex"))
+    parser.add_argument("--latex-command", help="Full path to the chosen engine executable")
+    parser.add_argument("--skip-notebook-execution", action="store_true",
+                        help="Build an unexecuted notebook (development only)")
+    args = parser.parse_args()
+    DIST.mkdir(parents=True, exist_ok=True)
+    report, _ = build_report(args.latex_engine, args.latex_command)
     slides = build_presentation()
-    nb = build_notebook()
-    req = build_requirements()
-    # Also copy a short README into dist for humans
-    (DIST / "README_SUBMISSION.txt").write_text(
-        "Group 09 · DSAA2011 Task B Project 2 submission pack\n"
-        f"Report pages: {n}\n"
-        "Files named per course announcement.\n",
-        encoding="utf-8",
-    )
-    build_zip([report, slides, nb, req])
+    notebook = build_notebook(execute=not args.skip_notebook_execution)
+    requirements = build_requirements()
+    readme = DIST / "README_SUBMISSION.txt"
+    shutil.copy2(SUBMISSION / "README_SUBMISSION.txt", readme)
+    build_zip([report, slides, notebook, requirements, readme])
 
 
 if __name__ == "__main__":

@@ -1,12 +1,53 @@
 {
   "module": "part6_joint_design",
   "status": "passed",
+  "checks": {
+    "marginal_baseline_exactly_certified": true,
+    "all_10_single_pairs_present": true,
+    "single_pair_grid_values_match_singleton": true,
+    "single_pair_product_values_match_singleton": true,
+    "k5_single_pair_widths_tied": true,
+    "k3_width_and_grid_regression": true,
+    "all_120_three_pair_batches_present": true,
+    "unique_product_gain_batch": true,
+    "unique_width_minimizer": true,
+    "numerical_gain_matches_exact_triangle": true,
+    "disjoint_objective_minimizers": true,
+    "triangle_exact_value_and_all_81_certificates": true,
+    "star_exact_value_and_all_81_certificates": true,
+    "ranking_stable_under_1e_minus_13_perturbation": true,
+    "independent_verifier_rejects_changed_moment": true,
+    "all_175_product_batch_values_exact": true,
+    "all_120_three_pair_widths_exact": true,
+    "minimum_product_gain_cardinality_and_uniqueness_exact": true,
+    "unique_width_minimum_exact": true
+  },
   "claims": [
-    "A single pair query does not raise adversarial (nor product-response) weighted maximin above the best singleton on the heterogeneous K=5 test vector.",
-    "VWQ still distinguishes pairs by residual majority width, so width-minimization and maximin-lift are different objectives.",
-    "Among 3-pair batches under product moments, some batches (e.g. the top triangle) strictly beat the singleton; VWQ-best and reweight-best batches can differ.",
-    "Part 5 star construction still recovers 37/38 numerically after re-optimization."
+    "All tested single-pair grid minima and product-response values equal 4/5 on the specified K5 vector, within numerical tolerance.",
+    "K3 residual majority widths are 0.2, 0.3, 0.4 while the tested grid minima for reweighting are all 0.8; K5 single-pair widths are tied.",
+    "Exact certificates cover all 175 one/two/three-pair product-response values and all 120 three-pair worst-answer majority widths; the two objectives have distinct unique optimal three-pair batches.",
+    "The specified rational top triangle and P5 star have independently checked global values 163/200 and 37/38, respectively."
   ],
+  "evidence_scope": "Single-pair response grids and K3 width illustrations are numerical. Exact certificates establish product-response minimal gain cardinality three for this specified vector and uniqueness among three-pair batches. This does not establish an optimal adaptive query policy or finite-sample guarantee.",
+  "batch_certificate_audit": {
+    "verified": true,
+    "product_batch_certificates": 175,
+    "counts_by_batch_size": {
+      "1": 10,
+      "2": 45,
+      "3": 120
+    },
+    "width_certificates": 120,
+    "strict_gain_batches": [
+      "2-3;2-4;3-4"
+    ],
+    "exact_triangle_guarantee": "163/200",
+    "minimum_width": "7/15",
+    "width_minimizers": [
+      "0-1;0-2;0-3"
+    ],
+    "triangle_width": "1/2"
+  },
   "single_pair_claim": {
     "ps": [
       0.6,
@@ -15,11 +56,20 @@
       0.75,
       0.8
     ],
+    "ps_exact": [
+      "3/5",
+      "13/20",
+      "7/10",
+      "3/4",
+      "4/5"
+    ],
     "best_single": 0.8,
     "n_pairs": 10,
     "all_adv_gains_nonpositive": true,
     "all_product_gains_nonpositive": true,
-    "vwq_widths_not_all_equal": false
+    "vwq_widths_not_all_equal": false,
+    "baseline_exactly_certified": true,
+    "scope": "13-point Frechet response grids per K5 pair and product responses; numerical, not exact grid-free certificates"
   },
   "batch3_summary": {
     "ps": [
@@ -29,15 +79,34 @@
       0.75,
       0.8
     ],
+    "ps_exact": [
+      "3/5",
+      "13/20",
+      "7/10",
+      "3/4",
+      "4/5"
+    ],
     "n_batches": 120,
     "best_vwq_batch": "0-1;0-2;0-3",
     "best_vwq_width": 0.4666666666666667,
     "best_reweight_batch": "2-3;2-4;3-4",
-    "best_reweight_guarantee": 0.8150000000000001,
-    "best_reweight_gain": 0.015000000000000013,
+    "best_reweight_guarantee": 0.815,
+    "best_reweight_gain": 0.014999999999999902,
     "ranking_reversal": true,
     "n_batches_at_top_gain": 1,
-    "n_batches_with_strict_gain": 1
+    "n_batches_with_strict_gain": 1,
+    "best_vwq_batches": [
+      "0-1;0-2;0-3"
+    ],
+    "best_reweight_batches": [
+      "2-3;2-4;3-4"
+    ],
+    "rank_tolerance": 0,
+    "rank_convention": "exact Fraction comparison; exact ties share competition rank; lexical representative",
+    "scope": "Exact product-response values for all 175 one/two/three-pair batches and exact worst-answer widths for all 120 three-pair batches; no global adaptive-query claim",
+    "best_vwq_width_exact": "7/15",
+    "best_reweight_guarantee_exact": "163/200",
+    "minimum_gain_batch_size_for_product_responses": 3
   },
   "top_triangle": {
     "batch": "2-3;2-4;3-4",
@@ -53,8 +122,8 @@
       "2-4": "14/25",
       "3-4": "3/5"
     },
+    "guarantee": 0.815,
     "exact_guarantee": "163/200",
-    "best_single": "4/5",
     "weights": [
       "0",
       "0",
@@ -63,7 +132,15 @@
       "1/3"
     ],
     "all_certified": true,
-    "strict_gain": true
+    "strict_gain_over_singleton": true,
+    "best_single": 0.8,
+    "best_single_exact": "4/5",
+    "certificate_file": "top_triangle_rule_certificates.json",
+    "independent_certificate_audit": {
+      "verified": true,
+      "rule_certificates": 81,
+      "exact_guarantee": "163/200"
+    }
   },
   "star_rerun": {
     "scenario": "constructed_star_example_rerun",
@@ -78,6 +155,14 @@
       "1/7"
     ],
     "matches_37_38": true,
-    "n_pairs": 10
+    "n_pairs": 10,
+    "exact_guarantee": "37/38",
+    "all_certified": true,
+    "certificate_file": "star_rule_certificates.json",
+    "independent_certificate_audit": {
+      "verified": true,
+      "rule_certificates": 81,
+      "exact_guarantee": "37/38"
+    }
   }
 }

@@ -6,13 +6,32 @@
     0.75,
     0.8
   ],
+  "ps_exact": [
+    "3/5",
+    "13/20",
+    "7/10",
+    "3/4",
+    "4/5"
+  ],
   "n_batches": 120,
   "best_vwq_batch": "0-1;0-2;0-3",
   "best_vwq_width": 0.4666666666666667,
   "best_reweight_batch": "2-3;2-4;3-4",
-  "best_reweight_guarantee": 0.8150000000000001,
-  "best_reweight_gain": 0.015000000000000013,
+  "best_reweight_guarantee": 0.815,
+  "best_reweight_gain": 0.014999999999999902,
   "ranking_reversal": true,
   "n_batches_at_top_gain": 1,
-  "n_batches_with_strict_gain": 1
+  "n_batches_with_strict_gain": 1,
+  "best_vwq_batches": [
+    "0-1;0-2;0-3"
+  ],
+  "best_reweight_batches": [
+    "2-3;2-4;3-4"
+  ],
+  "rank_tolerance": 0,
+  "rank_convention": "exact Fraction comparison; exact ties share competition rank; lexical representative",
+  "scope": "Exact product-response values for all 175 one/two/three-pair batches and exact worst-answer widths for all 120 three-pair batches; no global adaptive-query claim",
+  "best_vwq_width_exact": "7/15",
+  "best_reweight_guarantee_exact": "163/200",
+  "minimum_gain_batch_size_for_product_responses": 3
 }

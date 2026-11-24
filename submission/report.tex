@@ -1,0 +1,58 @@
+% Compile in submission/. The style file is the unmodified NeurIPS 2026 release:
+% https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[main,nonanonymous]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../}}
+\title{Ensemble Voting under Dependence:\\Sharp Accuracy Bounds and Robust Weights}
+\author{Group 09\\DSAA2011, Fall 2026}
+% Retain the official review layout, with the correct recipient on page one.
+\makeatletter
+\renewcommand{\@noticestring}{DSAA2011 course project. Task B, Project 2.}
+\makeatother
+\begin{document}
+\maketitle
+\input{report_body}
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{ruger}
+B.~R\"uger.
+\href{https://doi.org/10.1007/BF02204362}{Das maximale Signifikanzniveau des Tests: ``Lehne $H_0$ ab, wenn $k$ unter $n$ gegebenen Tests zur Ablehnung f\"uhren''}.
+\emph{Metrika}, 25, 171--178, 1978.
+\bibitem{ramachandra}
+A.~Ramachandra and K.~Natarajan.
+\href{https://arxiv.org/abs/2006.00516v4}{Tight probability bounds with pairwise independence}.
+arXiv:2006.00516v4, 2021.
+\bibitem{hailperin}
+T.~Hailperin.
+\href{https://doi.org/10.1080/00029890.1965.11970533}{Best possible inequalities for the probability of a logical function of events}.
+\emph{American Mathematical Monthly}, 72(4), 343--359, 1965.
+\bibitem{dicecco}
+D.~Di Cecco.
+\href{https://doi.org/10.1016/j.spl.2010.11.016}{A geometric approach to a class of optimization problems concerning exchangeable binary variables}.
+\emph{Statistics \& Probability Letters}, 81(3), 411--416, 2011.
+\bibitem{freixas}
+J.~Freixas, M.~Freixas, and S.~Kurz.
+\href{https://arxiv.org/abs/1603.00329v2}{Characterization of threshold functions: state of the art, some new contributions and open problems}.
+arXiv:1603.00329v2, 2017.
+\bibitem{germain}
+P.~Germain, A.~Lacasse, F.~Laviolette, M.~Marchand, and J.-F.~Roy.
+\href{https://www.jmlr.org/papers/v16/germain15a.html}{Risk bounds for the majority vote: from a PAC-Bayesian analysis to a learning algorithm}.
+\emph{Journal of Machine Learning Research}, 16, 787--860, 2015.
+\bibitem{masegosa}
+A.~R.~Masegosa, S.~S.~Lorenzen, C.~Igel, and Y.~Seldin.
+\href{https://arxiv.org/abs/2007.13532}{Second order PAC-Bayesian bounds for the weighted majority vote}.
+\emph{Advances in Neural Information Processing Systems}, 33, 2020.
+\bibitem{delage}
+E.~Delage and Y.~Ye.
+\href{https://doi.org/10.1287/opre.1090.0741}{Distributionally robust optimization under moment uncertainty with application to data-driven problems}.
+\emph{Operations Research}, 58(3), 2010.
+\end{thebibliography}
+
+\section*{Contribution and AI-use statements}
+\paragraph{Contributions.} Group 09 will provide individual contribution statements before submission.
+\paragraph{AI use.} The project used OpenAI Codex for literature searches, mathematical exploration and proof review, implementation, verification, and manuscript editing. Cursor assisted with code, packaging, and drafting. The group is responsible for the submitted work.
+\end{document}

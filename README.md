@@ -10,7 +10,9 @@ DSAA2011 · Fall 2026 · Task B, Project 2
 
 公告第 1–3 页给出提交要求，第 6 页为 B2 原题。课程要求使用 NeurIPS 2026 模板，报告正文 6–8 页，并随 ZIP 提交报告和演示文稿 PDF。上方完整研究稿为 18 页研究版本。
 
-**Group 09 Canvas 提交包：** [`submission/dist/09_taskB-project2.zip`](submission/dist/09_taskB-project2.zip)（含 6 页报告、演示 PDF、notebook、requirements）。生成脚本：[`submission/build_submission_pack.py`](submission/build_submission_pack.py)。
+**Group 09 课程材料** · [提交 ZIP](submission/dist/09_taskB-project2.zip) · [课程报告](submission/dist/report_09_taskB-project2.pdf) · [答辩 slides](submission/dist/presentation_09_taskB-project2.pdf)。ZIP 中含实验代码、结果、Notebook、版本依赖和复现说明。
+
+[报告源文件](submission/report.tex)使用[官方 NeurIPS 2026 模板](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)的非匿名审稿格式，首页注明课程和项目编号。[构建脚本](submission/build_submission_pack.py)生成课程材料。个人贡献声明留待组员确认。
 
 | 研究问题 | 代码、Notebook 与结果 |
 | --- | --- |

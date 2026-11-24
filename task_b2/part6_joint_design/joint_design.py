@@ -36,6 +36,7 @@ from robust_weighted import (  # noqa: E402
     enumerate_rules,
     fixed_rule_bounds,
     optimize_weights,
+    rational,
     weighted_payoff,
 )
 from pair_query import MomentPolytope, accuracy_range, moment_polytope, worst_remaining_width  # noqa: E402
@@ -59,7 +60,7 @@ def grid_pair_values(pi: float, pj: float, n: int = 21) -> np.ndarray:
 
 def evaluate_response(ps, pair: tuple[int, int], q: float, rules=None, certify: bool = False):
     """Evaluate majority and optimal-weight guarantees after observing one pair moment."""
-    known = {pair: float(q)}
+    known = {pair: q}
     maj = fixed_rule_bounds(ps, majority_payoff(len(ps)), pair_moments=known, certify=certify)
     opt = optimize_weights(ps, pair_moments=known, rules=rules, certify=certify)
     if not maj["feasible"] or not opt["feasible"]:
@@ -109,7 +110,7 @@ def adversarial_query_value(ps, pair: tuple[int, int], n_grid: int = 25, rules=N
 
 
 def majority_query_width(ps, pair: tuple[int, int], epsilon: float = 0.0) -> float:
-    """Exact two-copy LP worst remaining majority width after querying `pair`."""
+    """Numerically solve the exact two-copy formulation for one query."""
     P = moment_polytope(ps, known=None)
     return float(worst_remaining_width(P, query_pairs=(pair,), epsilon=epsilon)["width"])
 
@@ -125,6 +126,34 @@ def baseline_margins_only(ps, rules=None):
         "majority_upper": maj["maximum"],
         "certified": bool(opt.get("all_lower_bounds_exactly_certified")),
     }
+
+
+RANK_TOLERANCE = 1e-9
+
+
+def rank_objective(rows, objective, rank_field, identity="batch", maximize=False, exact_field=None):
+    """Competition ranks with tolerance ties and a lexical display order.
+
+    A group contains scores within RANK_TOLERANCE of its best score, avoiding
+    chained near-equalities. Equal ranks express ties; lexical order only
+    chooses a reproducible representative and does not claim extra precision.
+    """
+    value = (lambda r: Fraction(r[exact_field])) if exact_field else (lambda r: r[objective])
+    tolerance = 0 if exact_field else RANK_TOLERANCE
+    ordered = sorted(rows, key=lambda r: (-value(r) if maximize else value(r), r[identity]))
+    result = []
+    while ordered:
+        anchor = value(ordered[0])
+        count = 1
+        while count < len(ordered) and abs(value(ordered[count]) - anchor) <= tolerance:
+            count += 1
+        group = sorted(ordered[:count], key=lambda r: r[identity])
+        rank = len(result) + 1
+        for row in group:
+            row[rank_field] = rank
+        result.extend(group)
+        ordered = ordered[count:]
+    return result
 
 
 def compare_query_objectives(ps, n_grid: int = 21):
@@ -153,13 +182,11 @@ def compare_query_objectives(ps, n_grid: int = 21):
             }
         )
     # Rankings: lower width better for VWQ; higher guarantee better for reweight.
-    by_width = sorted(rows, key=lambda r: (r["vwq_worst_width"], -r["adv_weighted_guarantee"]))
-    by_weight = sorted(rows, key=lambda r: (-r["adv_weighted_guarantee"], r["vwq_worst_width"]))
-    for rank, r in enumerate(by_width, 1):
-        r["rank_vwq"] = rank
-    for rank, r in enumerate(by_weight, 1):
-        r["rank_reweight"] = rank
-    reversal = by_width[0]["pair"] != by_weight[0]["pair"]
+    by_width = rank_objective(rows, "vwq_worst_width", "rank_vwq", identity="pair")
+    by_weight = rank_objective(rows, "adv_weighted_guarantee", "rank_reweight", identity="pair", maximize=True)
+    width_best = {r["pair"] for r in rows if r["rank_vwq"] == 1}
+    weight_best = {r["pair"] for r in rows if r["rank_reweight"] == 1}
+    reversal = width_best.isdisjoint(weight_best)
     return {
         "ps": ps,
         "baseline": base,
@@ -167,35 +194,34 @@ def compare_query_objectives(ps, n_grid: int = 21):
         "best_vwq_pair": by_width[0]["pair"],
         "best_reweight_pair": by_weight[0]["pair"],
         "ranking_reversal": reversal,
+        "rank_tolerance": RANK_TOLERANCE,
     }
 
 
 def certified_k3_single_pair_gain(ps=(0.6, 0.7, 0.8), pair=(0, 2), q=None):
-    """Exact certificate that one observed pair can lift weighted maximin above singleton.
+    """Certify a specified single-pair result; a strict gain is not assumed.
 
     For K=3 the rule class is {dictators, majority}. With q = P(Z_i=Z_j=1) fixed,
     we certify each rule's lower bound and compare to max p_k.
     """
-    ps = tuple(Fraction(str(x)) if not isinstance(x, Fraction) else x for x in ps)
-    ps_f = tuple(float(x) for x in ps)
+    ps = tuple(rational(x) for x in ps)
     i, j = pair
-    lo, hi = frechet_pair(ps_f[i], ps_f[j])
+    lo, hi = max(Fraction(0), ps[i] + ps[j] - 1), min(ps[i], ps[j])
     if q is None:
-        # Prefer an interior Frechet point that often helps majority coalitions.
-        q = Fraction(str(round((2 * lo + hi) / 3, 6)))
+        q = (2 * lo + hi) / 3
     else:
-        q = Fraction(str(q))
+        q = rational(q)
     known = {pair: q}
     rules = enumerate_rules(3)
-    opt = optimize_weights(ps_f, pair_moments={pair: float(q)}, rules=rules, certify=True)
-    maj = fixed_rule_bounds(ps_f, majority_payoff(3), pair_moments={pair: float(q)}, certify=True)
+    opt = optimize_weights(ps, pair_moments=known, rules=rules, certify=True)
+    maj = fixed_rule_bounds(ps, majority_payoff(3), pair_moments=known, certify=True)
     return {
         "ps": [str(x) for x in ps],
         "pair": list(pair),
         "q": str(q),
-        "frechet": [lo, hi],
+        "frechet": [str(lo), str(hi)],
         "best_single": str(max(ps)),
-        "majority_lower_exact": maj["lower"]["certificate"]["primal_value"] if maj.get("lower", {}).get("certificate") else None,
+        "majority_lower_exact": maj["lower"]["certificate"]["primal_value"] if maj.get("lower", {}).get("certificate", {}).get("verified") else None,
         "weighted_exact": opt.get("exact_guarantee"),
         "weights": [str(w) for w in opt["best_rule"].weights],
         "rule_id": opt["best_rule"].rule_id,
@@ -208,10 +234,12 @@ def certified_k3_single_pair_gain(ps=(0.6, 0.7, 0.8), pair=(0, 2), q=None):
 
 
 def monotone_add_model_counterexample():
-    """Adding a weak fifth model can hurt the one-pair reweighted guarantee.
+    """Legacy diagnostic name: added models cannot hurt this allowed rule class.
 
     Compare K=3 on (p0,p1,p2) querying (0,1) vs K=5 padding two weak models
-    and querying the same informative pair. Uses adversarial grid values.
+    and querying the same pair. Zero weights retain every old rule, so a
+    genuine decrease is impossible. These differing grids are only a numerical
+    diagnostic, not a counterexample to that monotonicity.
     """
     p3 = (0.72, 0.78, 0.85)
     p5 = (0.72, 0.78, 0.85, 0.55, 0.55)

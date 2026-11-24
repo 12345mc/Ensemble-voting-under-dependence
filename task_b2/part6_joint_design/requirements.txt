@@ -1,4 +1,5 @@
-numpy>=1.24
-scipy>=1.10
-matplotlib>=3.7
-pandas>=2.0
+# Python 3.12; direct numerical dependencies used by the Part 6 entrypoint.
+# The stdlib-only certificate verifiers do not need these packages.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2

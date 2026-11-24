@@ -6,9 +6,18 @@
     0.75,
     0.8
   ],
+  "ps_exact": [
+    "3/5",
+    "13/20",
+    "7/10",
+    "3/4",
+    "4/5"
+  ],
   "best_single": 0.8,
   "n_pairs": 10,
   "all_adv_gains_nonpositive": true,
   "all_product_gains_nonpositive": true,
-  "vwq_widths_not_all_equal": false
+  "vwq_widths_not_all_equal": false,
+  "baseline_exactly_certified": true,
+  "scope": "13-point Frechet response grids per K5 pair and product responses; numerical, not exact grid-free certificates"
 }

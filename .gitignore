@@ -4,3 +4,5 @@ __pycache__/
 .jupyter_runtime/
 .matplotlib/
 tmp/
+submission/dist/report_build.log
+submission/reproduction_logs/

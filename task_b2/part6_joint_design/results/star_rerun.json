@@ -11,5 +11,13 @@
     "1/7"
   ],
   "matches_37_38": true,
-  "n_pairs": 10
+  "n_pairs": 10,
+  "exact_guarantee": "37/38",
+  "all_certified": true,
+  "certificate_file": "star_rule_certificates.json",
+  "independent_certificate_audit": {
+    "verified": true,
+    "rule_certificates": 81,
+    "exact_guarantee": "37/38"
+  }
 }

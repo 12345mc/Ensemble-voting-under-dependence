@@ -1,0 +1,245 @@
+% Body only. Required packages: amsmath, amssymb, booktabs, graphicx, natbib.
+% All model indices in this manuscript are one-based.
+\begin{abstract}
+Given classifier accuracies and partial pairwise information, we study sharp ensemble guarantees under unknown higher-order dependence. We construct attaining distributions for majority bounds, derive the sharp interval for three classifiers with common marginals and correlation, and formulate the general moment LP. For strict majority with nonnegative normalized weights, marginal-only maximin accuracy equals the best individual's. Tie-free reduction gives 4 and 81 rules for three and five models. A five-model certificate attains $37/38$, exceeding the best odd equal-weight subset's $18/19$. Finally, a single observed pair cannot improve weighted maximin accuracy; specified three-pair product responses give a $1.5$ percentage-point gain. Exact constructions and rational certificates support these population-moment guarantees.
+\end{abstract}
+
+\section{Problem, information, and independent baseline}
+Let $K=2n+1$, $m=(K+1)/2$, and let $f_1,\ldots,f_K$ be fixed binary classifiers. On the same random example $(X,Y)$, define
+\begin{equation}
+ Z_i=\mathbf 1\{f_i(X)=Y\},\qquad p_i=\Pr(Z_i=1),\qquad
+ S=\sum_i Z_i,\qquad A=\Pr(S\ge m).
+ \label{eq:setup}
+\end{equation}
+Inputs are population marginals $p_i\in[0,1]$ and available pair moments $q_{ij}=\mathbb E[Z_iZ_j]$. A rule is chosen before observing the test example and must satisfy its guarantee under every compatible joint law. Mutual independence identifies that law; pair moments generally do not. Every binary joint is realizable by taking $X=Z$, $Y=1$, and $f_i(X)=X_i$.
+
+Our main objective is sharp identification and robust design, not estimation of moments from finite data. Linear constraints on joint probabilities make moment LPs natural here~\cite{hailperin,ramachandra}; symmetry connects them to exchangeable binary variables~\cite{dicecco}. Weighted-voting and threshold-function theory provide the rule representation~\cite{freixas}. Second-order PAC-Bayesian bounds~\cite{germain,masegosa} and moment-based distributionally robust optimization~\cite{delage} address related questions; we do not claim these general tools as new.
+
+\paragraph{Independent baseline.}
+For independent indicators, $S$ has a Poisson-binomial law. If every $p_i=p$, then
+\begin{align}
+ A_K^{\rm ind}(p)&=\sum_{s=n+1}^{2n+1}\binom{2n+1}{s}p^s(1-p)^{2n+1-s},\label{eq:binomial}\\
+ A_{K+2}^{\rm ind}(p)-A_K^{\rm ind}(p)
+ &=\binom{2n+1}{n}[p(1-p)]^{n+1}(2p-1).\label{eq:increment}
+\end{align}
+To prove the increment, append two mutually independent Bernoulli$(p)$ indicators, independent of the original ones. A loss becomes a win only when $S=n$ and both additions succeed; a win becomes a loss only when $S=n+1$ and both fail. Subtracting their probabilities gives~\eqref{eq:increment}. Thus accuracy strictly increases for $1/2<p<1$, strictly decreases for $0<p<1/2$, and is constant at $p=0,1/2,1$. For fixed $p>1/2$, Chebyshev's inequality gives
+\begin{equation}
+ 1-A_K^{\rm ind}(p)\le
+ \min\!\left\{1,\frac{p(1-p)}{K(p-1/2)^2}\right\}\longrightarrow0.
+ \label{eq:chebyshev}
+\end{equation}
+For $p<1/2$, complementing correctness gives limit zero. Independent training does not imply independence of these correctness indicators on the same example.
+
+\section{Sharp bounds with marginal information}
+Write $A_-(\mathbf p)$ and $A_+(\mathbf p)$ for the minimum and maximum of $A$ over compatible joints. The feasible set is a nonempty compact probability polytope, so both extrema are attained.
+
+\paragraph{Equal marginals.}
+For every odd $K$ and $p\in[0,1]$,
+\begin{equation}
+ A_-(p,\ldots,p)=L_K(p):=
+ \max\!\left\{0,\frac{Kp-m+1}{K-m+1}\right\}.
+ \label{eq:equal}
+\end{equation}
+Indeed, $S\le(m-1)+(K-m+1)\mathbf 1\{S\ge m\}$ pointwise. Taking expectations proves the bound. If $Kp>m-1$, set $\alpha=(Kp-m+1)/(K-m+1)$: with probability $\alpha$ all models succeed, and otherwise choose a uniformly random set of $m-1$ successes. Every marginal is $\alpha+(1-\alpha)(m-1)/K=p$, and accuracy is exactly $\alpha$. If $Kp\le m-1$, choose $S$ between $\lfloor Kp\rfloor$ and $\lceil Kp\rceil$ with mean $Kp$, then choose a uniform subset of that size. Majority always fails. This also covers integral and boundary cases.
+
+For $1/2<p<1$, $L_K(p)=2p-1+2(1-p)/(K+1)$ decreases to $2p-1$, whereas independence yields limit one (Figure~\ref{fig:marginal-trends}). This is not merely a comparison of unrelated worst-case laws: in a fixed five-model law, put probability $1/2$ on all successes and otherwise choose two successes uniformly. Every $p_i=.7$; the first three models have majority accuracy $.65$, while all five have accuracy $.5$.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\linewidth]{task_b2/part2/results/worst_case_comparison.png}
+ \caption{Independent accuracy and the sharp marginal-only guarantee have opposite trends with ensemble size. Left: $p=.7$ and odd $K$. Right: the sharp bound~\eqref{eq:equal} as a function of $p$. Lines connect computed values; no sampling is involved.}
+ \label{fig:marginal-trends}
+\end{figure}
+
+\paragraph{Unequal marginals and attainability.}
+Sort $p_{(1)}\ge\cdots\ge p_{(K)}$ and put $P_j=\sum_{i=1}^j p_{(i)}$. The classical sharp marginal bound~\cite{ruger,ramachandra} and its complementary upper bound are
+\begin{equation}
+ A_-(\mathbf p)=\alpha:=\max\!\left\{0,\max_{m\le j\le K}
+ \frac{P_j-m+1}{j-m+1}\right\},\qquad
+ A_+(\mathbf p)=1-A_-(\mathbf 1-\mathbf p).
+ \label{eq:unequal}
+\end{equation}
+For any subset $J$ of size $j\ge m$,
+$\sum_{i\in J}Z_i\le m-1+(j-m+1)\mathbf 1\{S\ge m\}$.
+Taking expectations and selecting the largest marginals proves the lower bound. We supply its construction, rather than relying on numerical optimality alone.
+
+First, for any $v\in[0,1]^K$, there is a binary vector with these marginals whose total is always $\lfloor\mu\rfloor$ or $\lceil\mu\rceil$, where $\mu=\sum_i v_i$. Concatenate half-open intervals of lengths $v_i$ on $[0,\mu)$; count points of the randomly shifted lattice $U+\mathbb Z$, $U\sim\mathrm{Unif}[0,1)$, in each interval. Each count is binary, has mean $v_i$, and the total has the required two possible values. Partitioning $[0,1)$ at interval-endpoint fractional parts gives a finite joint law.
+
+For $0<\alpha<1$, define
+\begin{equation}
+ v_i^+=\frac{\min(p_i,\alpha)}{\alpha},\qquad
+ v_i^-=\frac{(p_i-\alpha)_+}{1-\alpha},\qquad
+ p_i=\alpha v_i^++(1-\alpha)v_i^- .
+ \label{eq:split}
+\end{equation}
+Here $(a)_+=\max(a,0)$. If $J=\{i:p_i>\alpha\}$ has $j\ge m$ elements, the definition of $\alpha$ gives
+$\sum_{i\in J}p_i\le m-1+(j-m+1)\alpha$, hence $\sum_i v_i^-\le m-1$; if $j<m$, this is immediate. The lattice construction therefore makes the minus branch always lose. At a maximizing index $j_*$ in~\eqref{eq:unequal}, $p_{(j_*)}\ge\alpha$: for $j_*=m$ use $P_m-(m-1)\le p_{(m)}$; otherwise comparing the ratios at $j_*-1$ and $j_*$ gives
+$(\alpha-p_{(j_*)})/(j_*-m)\le0$.
+Thus at least $m$ coordinates of $v^+$ equal one, making the plus branch always win. Mixing the branches with probabilities $\alpha,1-\alpha$ attains the bound. If $\alpha=0$, then $\sum_i p_i\le m-1$ and the lattice construction suffices; if $\alpha=1$, at least $m$ marginals are one. Complementation proves the upper formula because odd-$K$ majority has no ties.
+
+Equal means need not give equal guarantees: $(.75,.75,.75)$ and $(.85,.85,.55)$ have bounds $.625$ and $.700$. These are bounds for fixed equal-weight majority, not the optimized weighted value studied below.
+
+\section{Pair information: a complete triple and the general LP}
+\paragraph{Three classifiers.}
+For $K=3$, common $p\in(0,1)$ and correlation $\rho$, set
+$q=p^2+\rho p(1-p)$ and $t=\Pr(Z_1=Z_2=Z_3=1)$.
+The masses of $000$, each singleton-success state, each double-success state, and $111$ are respectively
+\begin{equation}
+ 1-3p+3q-t,\qquad p-2q+t,\qquad q-t,\qquad t.
+ \label{eq:triple-masses}
+\end{equation}
+These follow from the moment equations, without assuming exchangeability. Nonnegativity is equivalent to
+\begin{align}
+ t_-:=\max(0,2q-p)&\le t\le t_+:=\min(q,1-3p+3q),\label{eq:t-range}\\
+ q_{\min}:=\max(0,p-1/3,2p-1)&\le q\le p.\label{eq:q-range}
+\end{align}
+The second line follows by comparing the endpoints in the first. In correlation coordinates, $\rho\in[(q_{\min}-p^2)/(p(1-p)),1]$. Since $A=3q-2t$, the complete attainable interval is
+\begin{equation}
+ A_{\min}=\max(q,6p-3q-2),\qquad
+ A_{\max}=\min(3q,2p-q).
+ \label{eq:triple-bounds}
+\end{equation}
+Both endpoints and every intermediate value are attained by~\eqref{eq:triple-masses}. At $p=.7,\rho=0$, this interval is $[.73,.91]$, while mutual independence gives $.784$. Thus pairwise independence is insufficient. Conversely, the interval collapses at $q=q_{\min}$ or $q=p$. Pairwise feasibility and a positive-semidefinite correlation matrix are not sufficient: $p=.5,\rho=-.4$ gives a valid pair law and correlation eigenvalues $1.4,1.4,.2$, but $q=.15<1/6$. At $p=0,1$, use the deterministic moments directly because correlation is undefined.
+
+\paragraph{General moment LP and exact symmetry reduction.}
+Index joint probabilities by $x_z$, $z\in\{0,1\}^K$, and let $\mathcal E$ contain the known pairs. Define
+\begin{equation}
+ \mathcal P=\left\{x\ge0:\ \sum_zx_z=1,\quad
+ \sum_z z_i x_z=p_i,\quad
+ \sum_z z_i z_jx_z=q_{ij}\ ((i,j)\in\mathcal E)\right\}.
+ \label{eq:polytope}
+\end{equation}
+For $c_z=\mathbf 1\{\sum_i z_i\ge m\}$, the sharp bounds are
+$\min_{x\in\mathcal P}c^\top x$ and $\max_{x\in\mathcal P}c^\top x$.
+This is exact because feasible vectors and compatible joint laws coincide. Missing pairs remain unknown; inconsistent inputs make $\mathcal P$ empty. For nondegenerate marginals,
+$q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$.
+Adding compatible constraints shrinks the feasible set, so its lower bound cannot decrease and its upper bound cannot increase. Changing a correlation value need not produce nested sets.
+
+For $K\ge3$, when all $p_i=p$ and every $q_{ij}=q$, replace $x$ by $a_s=\Pr(S=s)$, $0\le s\le K$, with
+\begin{equation}
+ \sum_s a_s=1,\quad \sum_s sa_s=Kp,\quad
+ \sum_s s(s-1)a_s=K(K-1)q,\quad a_s\ge0;
+ \qquad A=\sum_{s=m}^K a_s .
+ \label{eq:count-lp}
+\end{equation}
+To prove equivalence, average a feasible joint over all model permutations: moments and the equal-weight objective are preserved. Conversely, draw $S=s$ from $a$, then choose a uniform subset of $s$ successes; individual and pair probabilities are $\mathbb E[S]/K$ and $\mathbb E[S(S-1)]/[K(K-1)]$. This reduces $2^K$ variables to $K+1$, without requiring every original joint to be exchangeable. It requires invariant information and objective, not merely similarly accurate models.
+
+At common $p>1/2$ and zero pair correlations, $\operatorname{Var}(S)=Kp(1-p)$, so~\eqref{eq:chebyshev} applies uniformly to all compatible joints. The worst accuracy tends to one but need not increase at every step: for $p=.7$, the $K=3,5$ bounds are $.73,.70$. For fixed $\rho>0$, mix a common Bernoulli$(p)$ indicator with probability $\rho$ and independent indicators otherwise. Its accuracy tends to $1-\rho(1-p)<1$, disproving a universal convergence-to-one guarantee.
+
+For a heterogeneous example, take $K=7$, $p_i=.55+.05(i-1)$, and $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$, obtained by mixing independent and common-$U$ laws. Revealing the six adjacent pairs, then all 21 pairs, reduces the accuracy-interval width from $.525$ to $.502333$ to $.381042$. The chain captures only $15.7\%$ of the available reduction: sparse information need not capture most of the benefit.
+
+\section{Robust weighted voting and complete small-ensemble design}
+For a nonempty $\mathcal P$, choose $w\in\Delta_K:=\{w\ge0:\sum_iw_i=1\}$ and define
+\begin{equation}
+ g_w(z)=\mathbf1\{w^\top z>1/2\},\qquad
+ L(w)=\min_{x\in\mathcal P}\sum_zg_w(z)x_z,\qquad
+ V(\mathcal P)=\max_{w\in\Delta_K}L(w).
+ \label{eq:weighted}
+\end{equation}
+Ties receive zero payoff; for tie-free rules this is exactly classification accuracy. Single-model rules are allowed, including strictly positive weights with one weight above $1/2$. Weight caps, negative weights, and prediction reversal are different decision classes.
+
+\paragraph{Marginal-only theorem.}
+If only marginals are known, $V(\mathcal P)=p_{\max}:=\max_i p_i$.
+To prove the upper bound simultaneously for all weights, take a common $U\sim\mathrm{Unif}[0,1)$ and $Z_i=\mathbf1\{U<p_i\}$. When $U\ge p_{\max}$ all indicators vanish, so every rule's accuracy is at most $p_{\max}$. Choosing a maximizing model with weight exceeding $1/2$ gives accuracy exactly $p_{\max}$ under every compatible law. This covers all $p_i\in[0,1]$ and fixed random mixtures of allowed rules.
+
+\paragraph{Tie-free dominance and classification.}
+Every weight vector is pointwise dominated by a strictly positive tie-free vector. There are finitely many original winning states, each with positive margin. A sufficiently small perturbation preserves all those wins while entering the simplex's relative interior and avoiding the finitely many hyperplanes $\sum_{i\in J}w_i=1/2$. The remaining states originally had payoff zero. Thus the optimum is attained among finitely many tie-free Boolean rules. The argument does not apply to ties rewarded by $1/2$.
+
+For $K=3$ these rules are the three singletons and ordinary majority: either one weight exceeds $1/2$, or all are below $1/2$ and every pair exceeds it. Hence
+$V=\max\{p_1,p_2,p_3,L((1/3,1/3,1/3))\}$; with common $p,q$, this becomes $\max\{p,q,6p-3q-2\}$ on~\eqref{eq:q-range}.
+
+For $K=5$, first separate the five singleton rules. In any other tie-free rule all singletons lose and all four-element subsets win, because $g_w(1-z)=1-g_w(z)$. Triple decisions are complements of pair decisions, so the rule is determined by its winning-pair graph. Two winning edges cannot be disjoint: their weights would sum to more than one. A pairwise-intersecting edge family is a star or a triangle. Indeed, after edges $ab,ac$, any edge missing $a$ must be $bc$, and an edge meeting all three must belong to that triangle. Table~\ref{tab:rules} exhausts and realizes every possibility. The odd integer totals exclude ties. The counts sum to 81, including the five singleton rules; singletons and four-edge stars can share a pair graph but differ on singleton states.
+
+\begin{table}[t]
+ \centering\small
+ \caption{All tie-free rules for five labeled classifiers. Normalize each integer-weight vector by its sum.}
+ \label{tab:rules}
+ \begin{tabular}{lcr}
+ \toprule
+ Rule type & Positive integer representative & Number\\
+ \midrule
+ Single classifier & $(5,1,1,1,1)$ & $5$\\
+ No winning pair & $(1,1,1,1,1)$ & $1$\\
+ One winning pair & $(3,3,1,1,1)$ & $\binom52=10$\\
+ Two-edge star & $(5,3,3,1,1)$ & $5\binom42=30$\\
+ Three-edge star & $(4,2,2,2,1)$ & $5\binom43=20$\\
+ Four-edge star & $(3,1,1,1,1)$ & $5$\\
+ Triangle & $(3,3,3,1,1)$ & $\binom53=10$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Write the constraints as $Bx=b$, and let $c_r$ be rule $r$'s payoff vector. For each of the 4 or 81 rules, solve
+\begin{equation}
+ L_r=\min_{x\ge0,\,Bx=b}c_r^\top x
+     =\max_{B^\top\eta\le c_r}b^\top\eta,
+ \qquad V=\max_r L_r .
+ \label{eq:certification}
+\end{equation}
+Rational primal and dual feasibility together with equal objectives certify an inner optimum; complete classification and exact comparison of all $L_r$ establish the outer optimum. Floating-point solver success alone does not supply either proof.
+
+\subsection{A checkable global certificate with strict weighted improvement}
+Table~\ref{tab:star} specifies a generating law $x^{(0)}$ and an adversarial law $x^\star$. Use only the first and second moments of $x^{(0)}$ as input. Both laws have those moments, including
+$\mathbf p=(55/76,13/19,18/19,65/76,16/19)$.
+For $w^\star=(1,1,3,1,1)/7$, define
+\begin{align}
+ h(z)={}&-3+2z_1-2z_2+3z_3+2z_4+2z_5\notag\\
+ &+z_1z_2-z_1z_3-z_1z_4-z_1z_5+z_2z_4+z_2z_5\notag\\
+ &-z_3z_4-z_3z_5-z_4z_5.\label{eq:star-polynomial}
+\end{align}
+Checking the 32 binary states gives $h(z)\le g_{w^\star}(z)$; the specified moments give $\mathbb E h(Z)=37/38$. Thus $L(w^\star)\ge37/38$.
+For the global upper bound, $x^\star$ assigns masses $2/76$ and $4/76$ to complementary states $00100$ and $11011$. Their weighted scores sum to one, so no strict-majority rule can win on both. Every allowed rule therefore loses probability at least $2/76$, giving accuracy at most $37/38$ under this \emph{same} compatible law. This proves $V=37/38$, including ties and fixed mixtures of rules, without interchanging max and min.
+
+\begin{table}[t]
+ \centering\footnotesize
+ \setlength{\tabcolsep}{2.7pt}
+ \caption{An exact saddle-point example. Entries are probability masses multiplied by 76; unlisted states have zero mass. The leftmost bit is model 1.}
+ \label{tab:star}
+ \begin{tabular}{lrrrrrrrrrrr}
+ \toprule
+ $z$ &00100&00101&00110&00111&01110&01111&10100&10101&11011&11110&11111\\
+ \midrule
+ $76x^{(0)}_z$&0&6&6&7&2&0&4&1&4&0&46\\
+ $76x^\star_z$&2&4&6&7&0&2&2&3&4&2&44\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Summing Table~\ref{tab:star} under $x^\star$ bounds each of the 16 odd equal-weight subsets by $18/19$; singleton 3 guarantees exactly that value. Thus their best robust guarantee is $18/19$, and weighting improves it by $1/38$, about $2.63$ percentage points. An inner certificate gives $15/19$ for uniform five-model majority. The generating law itself gives $w^\star$ accuracy one, distinct from its robust guarantee. The example was selected by finite search and demonstrates existence, not typical performance.
+
+\section{Information acquisition versus post-query reweighting}
+\paragraph{Two different objectives.}
+For fixed majority vector $c$, let $W(\mathcal P)=\max_{x\in\mathcal P}c^\top x-\min_{x\in\mathcal P}c^\top x$.
+Query batch $Q$ observes $y=H_Qx^{\rm true}$, where each row of $H_Q$ is $(z_i z_j)_z$ for $(i,j)\in Q$. All responses come from one fixed law. Its posterior set is $\mathcal P_Q(y)=\{x\in\mathcal P:H_Qx=y\}$. The worst residual width is exactly
+\begin{equation}
+ D_Q=\max_{y\in H_Q\mathcal P}W(\mathcal P_Q(y))
+ =\max_{\substack{x^+,x^-\in\mathcal P\\H_Qx^+=H_Qx^-}}
+ c^\top(x^+-x^-).
+ \label{eq:two-copy}
+\end{equation}
+Each posterior's extremizers form a feasible pair; conversely, each feasible pair shares a response and has gap bounded by that posterior's width. Compactness gives attainment. Minimizing $D_Q$ designs information for a \emph{fixed} rule. Reweighting instead evaluates $V(\mathcal P_Q(y))$ after the response. Neither a small width nor a product-response improvement implies a higher worst-response value $\inf_y V(\mathcal P_Q(y))$.
+
+\paragraph{Single-pair theorem.}
+Starting with marginal information alone, for any observed pair $(a,b)$ and any feasible response $q_{ab}$, $V(\mathcal P_{\{(a,b)\}}(q_{ab}))=p_{\max}$, for every $K\ge2$ under~\eqref{eq:weighted}. Generate $Z_a,Z_b$ with the given bivariate law on an atomless probability space. Since $q_{ab}\le p_{\max}$, choose an event $C$ of probability $p_{\max}$ containing $\{Z_a=Z_b=1\}$. Put each remaining model's correctness event inside $C$, with its required probability $p_i$. Outside $C$, at most one of $a,b$ succeeds. Every rule with all weights at most $1/2$ then loses outside $C$; a rule with a larger weight is a singleton and has accuracy at most $p_{\max}$. This one compatible law bounds all rules, and selecting the best singleton attains the value.
+
+For any fixed batch $Q$, the common-$U$ construction produces a feasible response with $V=p_{\max}$. Thus the \emph{adversarial-response} value remains $p_{\max}$; posterior improvements require favorable responses.
+
+\paragraph{A conditional three-pair improvement (Part 6).}
+Use $\mathbf p=(3/5,13/20,7/10,3/4,4/5)$, and condition each queried pair on the product response $q_{ij}=p_ip_j$. These constraints impose pairwise product moments only on queried pairs, not mutual independence. Exact certificates cover all $10+45+120=175$ batches of one, two, or three pairs. Among them, only
+$Q_{\rm triangle}=\{(3,4),(3,5),(4,5)\}$ improves on the best individual accuracy, giving
+\begin{equation}
+ V(\mathcal P_{Q_{\rm triangle}}(y^{\rm prod}))
+ =\frac{163}{200},\qquad
+ w=(0,0,1/3,1/3,1/3),\qquad
+ \frac{163}{200}-\frac45=\frac3{200}.
+ \label{eq:triangle-gain}
+\end{equation}
+The lower bound is transparent: for $t=\Pr(Z_3=Z_4=Z_5=1)$, the three-model majority accuracy is $q_{34}+q_{35}+q_{45}-2t$. Here the pair sum is $337/200$, and $\Pr(Z_3=Z_4=Z_5=0)=87/200-t\ge0$, giving $163/200$. A compatible rational law bounds all 81 rules by this value. For each of the other 174 batches, a separate compatible law bounds all 81 rules by $4/5$, attained by singleton 5. Thus three is the smallest improving batch size \emph{for these marginals and product responses}.
+
+Separately, exact primal/dual certificates for all 120 three-pair width LPs give the unique minimizer
+$Q_{\rm width}=\{(1,2),(1,3),(1,4)\}$ with $D_Q=7/15$, whereas $D_{Q_{\rm triangle}}=1/2$. Its product-response weighted value is $4/5$: the two objectives select different batches. The $1.5$ percentage-point gain is conditional on the stated responses. All indices are one-based. When all labeled predictions are available, pair estimates can be computed together; a query budget therefore needs a measurement or communication-cost motivation.
+
+\section{Verification and scope}
+Full-state LPs were tested through $K=13$, and symmetric count LPs through $K=101$. Weighted design records 700 rational inner certificates over 14 scenarios; an independent implementation checks 46 scenarios and 1,955 rule-lower certificates, with maximum value difference $4.44\times10^{-16}$. Part 6 rationally verifies 175 common-law batch certificates, 120 width primal/dual certificates, and 81 rule certificates for each of the star and triangle examples. These overlapping counts are verification checks, not statistical samples.
+
+These results concern fixed binary classifiers and population moments, without a trained-data benchmark or finite-sample coverage claim. General LPs are exponential; complete weight enumeration covers only $K=3,5$. The $K=101$ experiment requires symmetric information and an equal-weight objective.

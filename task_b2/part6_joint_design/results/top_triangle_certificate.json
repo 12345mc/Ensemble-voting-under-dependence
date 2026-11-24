@@ -12,8 +12,8 @@
     "2-4": "14/25",
     "3-4": "3/5"
   },
+  "guarantee": 0.815,
   "exact_guarantee": "163/200",
-  "best_single": "4/5",
   "weights": [
     "0",
     "0",
@@ -22,5 +22,13 @@
     "1/3"
   ],
   "all_certified": true,
-  "strict_gain": true
+  "strict_gain_over_singleton": true,
+  "best_single": 0.8,
+  "best_single_exact": "4/5",
+  "certificate_file": "top_triangle_rule_certificates.json",
+  "independent_certificate_audit": {
+    "verified": true,
+    "rule_certificates": 81,
+    "exact_guarantee": "163/200"
+  }
 }
