@@ -5,7 +5,7 @@ Given classifier accuracies and partial pairwise information, we study sharp ens
 \end{abstract}
 
 \section{Problem, information, and independent baseline}
-Let $K=2n+1$, $m=(K+1)/2$, and let $f_1,\ldots,f_K$ be fixed binary classifiers. On the same random example $(X,Y)$, define
+For unweighted majority, let $K=2n+1$, $m=(K+1)/2$, and let $f_1,\ldots,f_K$ be fixed binary classifiers. On the same random example $(X,Y)$, define
 \begin{equation}
  Z_i=\mathbf 1\{f_i(X)=Y\},\qquad p_i=\Pr(Z_i=1),\qquad
  S=\sum_i Z_i,\qquad A=\Pr(S\ge m).
@@ -95,8 +95,8 @@ These follow from the moment equations, without assuming exchangeability. Nonneg
 \end{align}
 The second line follows by comparing the endpoints in the first. In correlation coordinates, $\rho\in[(q_{\min}-p^2)/(p(1-p)),1]$. Since $A=3q-2t$, the complete attainable interval is
 \begin{equation}
- A_{\min}=\max(q,6p-3q-2),\qquad
- A_{\max}=\min(3q,2p-q).
+ A_-(p,q)=\max(q,6p-3q-2),\qquad
+ A_+(p,q)=\min(3q,2p-q).
  \label{eq:triple-bounds}
 \end{equation}
 Both endpoints and every intermediate value are attained by~\eqref{eq:triple-masses}. At $p=.7,\rho=0$, this interval is $[.73,.91]$, while mutual independence gives $.784$. Thus pairwise independence is insufficient. Conversely, the interval collapses at $q=q_{\min}$ or $q=p$. Pairwise feasibility and a positive-semidefinite correlation matrix are not sufficient: $p=.5,\rho=-.4$ gives a valid pair law and correlation eigenvalues $1.4,1.4,.2$, but $q=.15<1/6$. At $p=0,1$, use the deterministic moments directly because correlation is undefined.
@@ -124,16 +124,16 @@ For $K\ge3$, when all $p_i=p$ and every $q_{ij}=q$, replace $x$ by $a_s=\Pr(S=s)
 \end{equation}
 To prove equivalence, average a feasible joint over all model permutations: moments and the equal-weight objective are preserved. Conversely, draw $S=s$ from $a$, then choose a uniform subset of $s$ successes; individual and pair probabilities are $\mathbb E[S]/K$ and $\mathbb E[S(S-1)]/[K(K-1)]$. This reduces $2^K$ variables to $K+1$, without requiring every original joint to be exchangeable. It requires invariant information and objective, not merely similarly accurate models.
 
-At common $p>1/2$ and zero pair correlations, $\operatorname{Var}(S)=Kp(1-p)$, so~\eqref{eq:chebyshev} applies uniformly to all compatible joints. The worst accuracy tends to one but need not increase at every step: for $p=.7$, the $K=3,5$ bounds are $.73,.70$. For fixed $\rho>0$, mix a common Bernoulli$(p)$ indicator with probability $\rho$ and independent indicators otherwise. Its accuracy tends to $1-\rho(1-p)<1$, disproving a universal convergence-to-one guarantee.
+For common $1/2<p<1$ and pairwise zero covariance, $\operatorname{Var}(S)=Kp(1-p)$. Chebyshev gives $1-A\le p(1-p)/[K(p-1/2)^2]$ under every compatible law. The worst accuracy tends to one but need not increase at every step: for $p=.7$, the $K=3,5$ bounds are $.73,.70$. For fixed $0<\rho\le1$, mix a common Bernoulli$(p)$ indicator with probability $\rho$ and independent indicators otherwise. Its accuracy tends to $1-\rho(1-p)<1$, disproving a universal convergence-to-one guarantee.
 
 For a heterogeneous example, take $K=7$, $p_i=.55+.05(i-1)$, and $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$, obtained by mixing independent and common-$U$ laws. Revealing the six adjacent pairs, then all 21 pairs, reduces the accuracy-interval width from $.525$ to $.502333$ to $.381042$. The chain captures only $15.7\%$ of the available reduction: sparse information need not capture most of the benefit.
 
 \section{Robust weighted voting and complete small-ensemble design}
-For a nonempty $\mathcal P$, choose $w\in\Delta_K:=\{w\ge0:\sum_iw_i=1\}$ and define
+For any integer $K\ge2$ and nonempty $\mathcal P$, choose $w\in\Delta_K:=\{w\ge0:\sum_iw_i=1\}$ and define
 \begin{equation}
  g_w(z)=\mathbf1\{w^\top z>1/2\},\qquad
- L(w)=\min_{x\in\mathcal P}\sum_zg_w(z)x_z,\qquad
- V(\mathcal P)=\max_{w\in\Delta_K}L(w).
+ L_{\mathcal P}(w)=\min_{x\in\mathcal P}\sum_zg_w(z)x_z,\qquad
+ V(\mathcal P)=\max_{w\in\Delta_K}L_{\mathcal P}(w).
  \label{eq:weighted}
 \end{equation}
 Ties receive zero payoff; for tie-free rules this is exactly classification accuracy. Single-model rules are allowed, including strictly positive weights with one weight above $1/2$. Weight caps, negative weights, and prediction reversal are different decision classes.
@@ -146,7 +146,7 @@ To prove the upper bound simultaneously for all weights, take a common $U\sim\ma
 Every weight vector is pointwise dominated by a strictly positive tie-free vector. There are finitely many original winning states, each with positive margin. A sufficiently small perturbation preserves all those wins while entering the simplex's relative interior and avoiding the finitely many hyperplanes $\sum_{i\in J}w_i=1/2$. The remaining states originally had payoff zero. Thus the optimum is attained among finitely many tie-free Boolean rules. The argument does not apply to ties rewarded by $1/2$.
 
 For $K=3$ these rules are the three singletons and ordinary majority: either one weight exceeds $1/2$, or all are below $1/2$ and every pair exceeds it. Hence
-$V=\max\{p_1,p_2,p_3,L((1/3,1/3,1/3))\}$; with common $p,q$, this becomes $\max\{p,q,6p-3q-2\}$ on~\eqref{eq:q-range}.
+$V=\max\{p_1,p_2,p_3,L_{\mathcal P}((1/3,1/3,1/3))\}$; with common $p,q$, this becomes $\max\{p,q,6p-3q-2\}$ on~\eqref{eq:q-range}.
 
 For $K=5$, first separate the five singleton rules. In any other tie-free rule all singletons lose and all four-element subsets win, because $g_w(1-z)=1-g_w(z)$. Triple decisions are complements of pair decisions, so the rule is determined by its winning-pair graph. Two winning edges cannot be disjoint: their weights would sum to more than one. A pairwise-intersecting edge family is a star or a triangle. Indeed, after edges $ab,ac$, any edge missing $a$ must be $bc$, and an edge meeting all three must belong to that triangle. Table~\ref{tab:rules} exhausts and realizes every possibility. The odd integer totals exclude ties. The counts sum to 81, including the five singleton rules; singletons and four-edge stars can share a pair graph but differ on singleton states.
 
@@ -187,7 +187,7 @@ For $w^\star=(1,1,3,1,1)/7$, define
  &+z_1z_2-z_1z_3-z_1z_4-z_1z_5+z_2z_4+z_2z_5\notag\\
  &-z_3z_4-z_3z_5-z_4z_5.\label{eq:star-polynomial}
 \end{align}
-Checking the 32 binary states gives $h(z)\le g_{w^\star}(z)$; the specified moments give $\mathbb E h(Z)=37/38$. Thus $L(w^\star)\ge37/38$.
+Checking the 32 binary states gives $h(z)\le g_{w^\star}(z)$; the specified moments give $\mathbb E h(Z)=37/38$. Thus $L_{\mathcal P}(w^\star)\ge37/38$.
 For the global upper bound, $x^\star$ assigns masses $2/76$ and $4/76$ to complementary states $00100$ and $11011$. Their weighted scores sum to one, so no strict-majority rule can win on both. Every allowed rule therefore loses probability at least $2/76$, giving accuracy at most $37/38$ under this \emph{same} compatible law. This proves $V=37/38$, including ties and fixed mixtures of rules, without interchanging max and min.
 
 \begin{table}[t]
@@ -217,7 +217,7 @@ Query batch $Q$ observes $y=H_Qx^{\rm true}$, where each row of $H_Q$ is $(z_i z
  c^\top(x^+-x^-).
  \label{eq:two-copy}
 \end{equation}
-Each posterior's extremizers form a feasible pair; conversely, each feasible pair shares a response and has gap bounded by that posterior's width. Compactness gives attainment. Minimizing $D_Q$ designs information for a \emph{fixed} rule. Reweighting instead evaluates $V(\mathcal P_Q(y))$ after the response. Neither a small width nor a product-response improvement implies a higher worst-response value $\inf_y V(\mathcal P_Q(y))$.
+Each posterior's extremizers form a feasible pair; conversely, each feasible pair shares a response and has gap bounded by that posterior's width. Compactness gives attainment. Minimizing $D_Q$ designs information for a \emph{fixed} rule. Reweighting instead evaluates $V(\mathcal P_Q(y))$ after the response. Neither a small width nor a product-response improvement implies a higher worst-response value $\inf_{y\in H_Q\mathcal P} V(\mathcal P_Q(y))$.
 
 \paragraph{Single-pair theorem.}
 Starting with marginal information alone, for any observed pair $(a,b)$ and any feasible response $q_{ab}$, $V(\mathcal P_{\{(a,b)\}}(q_{ab}))=p_{\max}$, for every $K\ge2$ under~\eqref{eq:weighted}. Generate $Z_a,Z_b$ with the given bivariate law on an atomless probability space. Since $q_{ab}\le p_{\max}$, choose an event $C$ of probability $p_{\max}$ containing $\{Z_a=Z_b=1\}$. Put each remaining model's correctness event inside $C$, with its required probability $p_i$. Outside $C$, at most one of $a,b$ succeeds. Every rule with all weights at most $1/2$ then loses outside $C$; a rule with a larger weight is a singleton and has accuracy at most $p_{\max}$. This one compatible law bounds all rules, and selecting the best singleton attains the value.
@@ -237,7 +237,7 @@ $Q_{\rm triangle}=\{(3,4),(3,5),(4,5)\}$ improves on the best individual accurac
 The lower bound is transparent: for $t=\Pr(Z_3=Z_4=Z_5=1)$, the three-model majority accuracy is $q_{34}+q_{35}+q_{45}-2t$. Here the pair sum is $337/200$, and $\Pr(Z_3=Z_4=Z_5=0)=87/200-t\ge0$, giving $163/200$. A compatible rational law bounds all 81 rules by this value. For each of the other 174 batches, a separate compatible law bounds all 81 rules by $4/5$, attained by singleton 5. Thus three is the smallest improving batch size \emph{for these marginals and product responses}.
 
 Separately, exact primal/dual certificates for all 120 three-pair width LPs give the unique minimizer
-$Q_{\rm width}=\{(1,2),(1,3),(1,4)\}$ with $D_Q=7/15$, whereas $D_{Q_{\rm triangle}}=1/2$. Its product-response weighted value is $4/5$: the two objectives select different batches. The $1.5$ percentage-point gain is conditional on the stated responses. All indices are one-based. When all labeled predictions are available, pair estimates can be computed together; a query budget therefore needs a measurement or communication-cost motivation.
+$Q_{\rm width}=\{(1,2),(1,3),(1,4)\}$ with $D_{Q_{\rm width}}=7/15$, compared with $D_{Q_{\rm triangle}}=1/2$. Under product responses, $Q_{\rm width}$ guarantees $4/5$ after reweighting and $Q_{\rm triangle}$ guarantees $163/200$. All indices are one-based. When all labeled predictions are available, pair estimates can be computed together; a query budget therefore needs a measurement or communication-cost motivation.
 
 \paragraph{Larger budgets and a contrasting marginal profile.}
 For the same marginals and product responses, exactly 7 of the $\binom{10}{4}=210$ four-pair batches improve the guarantee. They are precisely $Q_{\rm triangle}\cup\{e\}$ for any of the seven remaining pairs $e$. Their optimum remains $163/200$: the triangle rule supplies the lower bound, and a compatible common-law certificate bounds all 81 rules by that value for each batch. The other 203 batches have value $4/5$. A fourth measurement therefore expands the set of improving batches without improving the best value. The unique width minimizer, $\{(1,2),(1,3),(1,4),(1,5)\}$, has width $13/30$ and lies outside those seven optima. With the spread profile $\mathbf p=(11/20,13/20,7/10,4/5,9/10)$, every one of the 120 three-pair product-response batches instead has value $9/10$. Its unique width minimizer is $\{(1,2),(1,3),(2,3)\}$, with width $23/60$. All batches tie for reweighting, so this profile has no strict objective conflict.
