@@ -132,9 +132,13 @@ def stage_neg_rho_budget(scenario="het_linear", rhos=(-0.3, -0.2, -0.1, 0.0), bu
             best_gain = -1.0
             best_batch = None
             best_g = None
+            n_infeas = 0
             for batch in combinations(edges, b):
                 known = oracle_moments(ps, batch, "rho", rho=rho)
                 opt = optimize_weights(ps_f, pair_moments=known, rules=rules, certify=False)
+                if not opt.get("feasible", True) or "guarantee" not in opt:
+                    n_infeas += 1
+                    continue
                 gain = opt["guarantee"] - base
                 if gain > 1e-9:
                     n_gain += 1
@@ -142,22 +146,24 @@ def stage_neg_rho_budget(scenario="het_linear", rhos=(-0.3, -0.2, -0.1, 0.0), bu
                     best_gain = gain
                     best_batch = batch
                     best_g = opt["guarantee"]
+            n_batches = len(list(combinations(edges, b)))
             summary.append(
                 {
                     "scenario": scenario,
                     "rho": rho,
                     "budget": b,
-                    "n_batches": len(list(combinations(edges, b))),
+                    "n_batches": n_batches,
+                    "n_infeasible": n_infeas,
                     "n_strict_gain": n_gain,
-                    "best_gain": max(best_gain, 0.0),
+                    "best_gain": max(best_gain, 0.0) if best_g is not None else 0.0,
                     "best_guarantee": best_g if best_g is not None else base,
                     "best_batch": _pair_str(best_batch) if best_batch else None,
                     "seconds": round(time.time() - t0, 2),
                 }
             )
             print(
-                f"  rho={rho:+.2f} b={b}: gains={n_gain}, best_gain={summary[-1]['best_gain']:.4f}, "
-                f"batch={summary[-1]['best_batch']}"
+                f"  rho={rho:+.2f} b={b}: gains={n_gain}, infeas={n_infeas}, "
+                f"best_gain={summary[-1]['best_gain']:.4f}, batch={summary[-1]['best_batch']}"
             )
             # store only summary-level (full rows too heavy); optional best row
             rows.append(summary[-1])

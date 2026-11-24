@@ -285,3 +285,32 @@ python task_b2/part6_joint_design/literature_experiments.py
 **下一步**  
 可继续：只在强团内查的预算最优；或 tandem 仅作初始化再投影到 threshold 规则。
 
+
+### 自动运行记录 · 2026-11-24 17:09:13 +0800 · `literature_sweep`
+
+- 命令: `python task_b2/part6_joint_design/literature_sweep.py`
+- 备注: Multi-scenario neg-ρ, strong-k, seeds, fine tandem grid.
+- 摘要: `{"elapsed": 581.22, "peak_b3": {"scenario": "near_equal", "rho": -0.4, "budget": 3, "n_batches": 120, "n_infeasible": 0, "n_strict_gain": 10, "best_gain": 0.24, "best_guarantee": 1.0, "best_batch": "1-3;1-4;3-4", "seconds": 4.75}, "rho0_b3": {"het_linear": 0.015000000000000013, "het_spread": 0.0, "mid_high": 0.03249999999999997, "het_steep": 0.0, "near_equal": 0.03759999999999997}, "rho_m02_b3": {"het_linear": 0.12598789137699307, "het_spread": 0.07415605972938166, "mid_high": 0.12663002205768126, "het_steep": 0.07415605972938166, "near_equal": 0.1528078845579327}}`
+
+
+---
+
+## Step 9 · 扩大扫描（多场景 / strong-k / 多种子）· 2026-11-24
+
+**动机**  
+负相关增益是否稳健？强团大小 k=2/3/4 谁更快？
+
+**命令**
+```sh
+python task_b2/part6_joint_design/literature_sweep.py
+```
+
+**结果要点**
+- 5 个场景 × ρ∈[-0.4,0.2] × budget 1–4：ρ↓ 增益↑；ρ≥0.1 普遍无增益。  
+- 峰值：`near_equal` ρ=-0.4 b=3 增益 **0.24**（保证 1.0）。  
+- `het_linear` ρ=-0.4 b=3：增益 **0.20**（triangle）。  
+- strong_k：**k=3 通常最快**（乘积矩第 3 步）；k=2 更慢；VWQ 更慢。  
+- tandem：ρ≤0 时约 14/19 点贴近 enum。
+
+**产物** `results/sweep_*`
+
