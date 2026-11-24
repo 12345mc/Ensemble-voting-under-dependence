@@ -1,0 +1,20 @@
+{
+  "het_linear": {
+    "best_single": "4/5",
+    "all_adv_nonpositive": true,
+    "all_product_nonpositive": true,
+    "vwq_widths_vary": false
+  },
+  "het_spread": {
+    "best_single": "9/10",
+    "all_adv_nonpositive": true,
+    "all_product_nonpositive": true,
+    "vwq_widths_vary": false
+  },
+  "near_equal": {
+    "best_single": "19/25",
+    "all_adv_nonpositive": true,
+    "all_product_nonpositive": true,
+    "vwq_widths_vary": false
+  }
+}

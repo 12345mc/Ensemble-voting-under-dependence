@@ -1,0 +1,9 @@
+{
+  "scenario": "het_spread",
+  "budget": 3,
+  "best_vwq": "0-1;0-2;1-2",
+  "best_reweight": "0-1;0-2;0-3",
+  "ranking_reversal": true,
+  "best_gain": 1.1102230246251565e-16,
+  "n_strict_gain": 0
+}

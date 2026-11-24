@@ -1,0 +1,5 @@
+scenario,budget,n_batches,n_with_strict_gain,best_gain,best_batch,best_batch_vwq_width,seconds
+het_linear,1,10,0,0.0,2-4,0.4999999999999998,0.3
+het_linear,2,45,0,0.0,0-1;0-2,0.4875,1.36
+het_linear,3,120,1,0.014999999999999902,2-3;2-4;3-4,0.5,3.68
+het_linear,4,210,7,0.014999999999999902,0-4;2-3;2-4;3-4,0.49999999999999967,6.55
