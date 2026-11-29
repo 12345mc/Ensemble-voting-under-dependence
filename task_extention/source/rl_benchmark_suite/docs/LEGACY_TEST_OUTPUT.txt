@@ -1,0 +1,8 @@
+b1_synergy_5 3 exact= 163/200
+b1_synergy_5 2 exact= 4/5
+b6_nonuniform_5 10 exact= 37/38
+b5_threshold_5 3 exact= 4/5
+worst width: 0.4666666666666667 0.5
+7-model fixed-majority width 0 0.5249999999999999
+7-model fixed-majority width 6 0.5023333333333332
+7-model fixed-majority width 21 0.3810416666666677

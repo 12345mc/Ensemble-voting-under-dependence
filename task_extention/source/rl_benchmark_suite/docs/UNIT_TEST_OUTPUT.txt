@@ -1,0 +1,13 @@
+test_adapter_and_metrics (test_suite.TestSuite.test_adapter_and_metrics) ... ok
+test_all_static_dynamic (test_suite.TestSuite.test_all_static_dynamic) ... ok
+test_b1_b5_reference (test_suite.TestSuite.test_b1_b5_reference) ... ok
+test_hidden_and_near_miss (test_suite.TestSuite.test_hidden_and_near_miss) ... ok
+test_hidden_strategy_and_redundancy (test_suite.TestSuite.test_hidden_strategy_and_redundancy) ... ok
+test_mixed_split_and_tampering (test_suite.TestSuite.test_mixed_split_and_tampering) ... ok
+test_permutation_and_competing (test_suite.TestSuite.test_permutation_and_competing) ... ok
+test_star_exact_witness (test_suite.TestSuite.test_star_exact_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.864s
+
+OK

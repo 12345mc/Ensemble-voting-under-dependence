@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generator_version": "1.0.0",
+  "dataset_id": "2970f82e60d01d2eb04ef4f53167e90eaf47ea3978ead5b85a3f7c89ed50390d",
+  "split": "fixture",
+  "benchmark_id": "b0_validity_7",
+  "seed": 20261129,
+  "config": {
+    "fixture_recipe": "tools/build_fixtures.py"
+  },
+  "source_hashes": {
+    "__init__.py": "97e4f5ce193ad4857f7538e0197de0f9476e1b237ca367653093a463b59941e1",
+    "__main__.py": "ce89d972908675330c84b5578f711be3cf0ea4dfeaa73d566a37a50b5e0e1a69",
+    "adapter.py": "86355a8206ba98bb9633d8b523d21babd33bd786a611ab98f33c8c3ec48ba4e8",
+    "benchmarks.py": "e5f323bce36061f0bef00da1eb0098991936bca54e1c209cc02197a73bd5464b",
+    "core.py": "e4e8311c6fa045d7c07d466eebdb30df4c212351335bbfab726998cf695f93b5",
+    "evaluation.py": "4e9cd134559195b20fab73abc68064c8c32d68da4544f8f2107398206c12164b",
+    "laws.py": "05afb0ddca47773d35e1415aab40f9e7e4674bcce4ea92d107428f4f4381f2a8",
+    "proofs.py": "47629f07a439c3b8ebca9197b6685f5975d9bfc1d33e19564eacb617aee83df6",
+    "storage.py": "701533eeefecfd7a9de0a274cff9abaeba5b61d0a0becaa023e53a8dd3eaeef9"
+  },
+  "task_count": 4,
+  "task_sha256": "8634cb62b3a6052ab6d937fc1e2c68bd9ea12487063630ac02e405589bdfa3f1",
+  "profiles": [
+    "7a8cafc2adfc109eac333e269bf3e838928810dfcbbc6413dcd8811e16d9f610",
+    "b84d25365c5823a668fd5ce25f74ddaa27b2876058e83f33d46d11718d064876",
+    "c33fc4882a590877c3894fdd4010ee9b2d40be83708c6d1e4257facdf268f755",
+    "da3fcbfc96359daabbd68e79e0b86bfcbe67ef02018e848c6247546f2247d320"
+  ],
+  "family_counts": {
+    "a0": 1,
+    "perfect": 1,
+    "random": 1,
+    "nested": 1
+  },
+  "probabilities": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+  ],
+  "manifest_sha256": "68aeede29c550869daef40d8225c525b58060137322d6fc33d256745245a4279"
+}
