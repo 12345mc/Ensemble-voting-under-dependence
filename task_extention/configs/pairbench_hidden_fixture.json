@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "b3_hidden_5",
+  "split": "fixture",
+  "mode": "exact"
+}

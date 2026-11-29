@@ -30,4 +30,17 @@ $Py = 'task_extention/.venv/Scripts/python.exe'
 
 基准命令为每次比较创建独立运行目录，保存逐任务成本、实际查询、公开规划开销、内容寻址证书和配置。有限先验对照还保存 Bellman 表和静态查询顺序表。理论基准的逐任务记录可从 [G04 证据](artifacts/verification/G04/reference.json) 找到。
 
+## 外部基准
+
+```powershell
+$Py = 'task_extention/.venv/Scripts/python.exe'
+& $Py -m pip install --no-deps -e ./task_extention/source/rl_benchmark_suite
+& $Py -B -m rl_query.cli external fetch --config task_extention/configs/external_openml.json
+& $Py -B -m rl_query.cli external verify --offline --config task_extention/configs/external_openml.json
+& $Py -B -m rl_query.cli generate --config task_extention/configs/external_openml.json
+& $Py -B -m rl_query.cli benchmark --config task_extention/configs/pairbench_hidden_fixture.json --policies random,strong3
+```
+
+真实数据的来源、版本、版权和冻结任务库见 [G05 证据](artifacts/verification/G05/reference.json)。正式外部比较使用 M8 冻结的 checkpoint，安排在 M9。
+
 R3 与 Hidden Triple 的有限先验对照使用同一公开认证规则。普通基线使用公开历史和独立生成的预测样本。一般五模型的保守认证 smoke 单独记录，正式任务规模和认证吞吐在后续 pilot 验收。

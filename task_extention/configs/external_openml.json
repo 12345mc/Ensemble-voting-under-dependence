@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "external_openml5",
+  "split": "external-test",
+  "mode": "exact",
+  "dataset": {
+    "source_ids": ["uci-144", "uci-17"],
+    "split_seeds": [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010],
+    "recipe": "v1-sklearn-1.9.1-stratified-70-30",
+    "expected_dataset_id": "9fa0a5c1acea7e429d2fd5cdedff3b7334527d83fc6c9fcabf8cd8faa60c45cf"
+  }
+}

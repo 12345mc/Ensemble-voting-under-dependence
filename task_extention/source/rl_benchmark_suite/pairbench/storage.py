@@ -5,7 +5,7 @@ from collections import Counter
 def save_bank(bank,path,*,benchmark_id,seed,config):
     path=Path(path);path.mkdir(parents=True,exist_ok=False)
     text=''.join(dump(dict(t.record(),probability=str(w)))+'\n' for t,w in zip(bank.tasks,bank.probabilities))
-    (path/'tasks.jsonl').write_text(text,encoding='utf8')
+    (path/'tasks.jsonl').write_bytes(text.encode('utf-8'))
     source_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(__file__).parent.glob('*.py'))}
     manifest=dict(schema_version=1,generator_version=VERSION,dataset_id=bank.dataset_id,split=bank.split,benchmark_id=benchmark_id,seed=seed,config=config,source_hashes=source_hashes,task_count=len(bank.tasks),task_sha256=hashlib.sha256(text.encode()).hexdigest(),profiles=sorted({t.profile_id for t in bank.tasks}),family_counts=dict(Counter(t.metadata.get('atom_family',t.metadata.get('variant','unknown')) for t in bank.tasks)),probabilities=list(map(str,bank.probabilities)))
     manifest['manifest_sha256']=digest(manifest)

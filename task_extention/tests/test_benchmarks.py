@@ -20,7 +20,7 @@ def test_registered_reference_banks_and_prior_scope():
     registry = default_registry()
     assert set(registry.names()) == {
         "r3_table1", "r3_random", "hidden_triple5", "general5",
-        "finite_prior5", "solver_regression", "historical_part6",
+        "finite_prior5", "solver_regression", "historical_part6", "b3_hidden_5", "external_openml5",
     }
     for name, expected in (("r3_table1", 3), ("hidden_triple5", 10), ("finite_prior5", 8)):
         benchmark = registry.get(name)

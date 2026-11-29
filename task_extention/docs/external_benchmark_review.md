@@ -11,3 +11,11 @@
 检索了成对矩查询、稳健集成及自适应投票。已阅候选采用意见轮询、众包投票或成对判断等任务，未核实到可直接复用的 X1 任务库。主动特征获取可作 X4 算法参考，任务的动作和代价定义不同。[自适应意见轮询](https://cs.uwaterloo.ca/~a23gao/papers/adaptivepolling-AIW12.pdf) · [主动特征获取论文](https://arxiv.org/abs/1711.07364)
 
 接入时统一从共同留出预测和标签构造五列正确性表、计数法则及有理数边际和二阶矩。选择与预处理在查看策略成绩前冻结。当前取得的是公开元数据。
+
+## M5 来源与工程验收
+
+真实数据使用 UCI 发布的 German Credit 原始符号版及 Wisconsin Diagnostic 原版，均有 CC BY 4.0 授权。Diagnostic 数据集提供独立样本 ID、完整数值字段及二元诊断标签。采用 Diagnostic 版免除 Original 版的重复患者与时间分组不确定性。German Credit 原始文件无实体字段，使用行号并检查重复特征行。OpenML 37 已下载，MD5 匹配发布元数据，原始许可和实体隔离仍缺少可核验材料，因此排除在任务库之外。[German Credit](https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data) · [Wisconsin Diagnostic](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic) · [OpenML 37 元数据](https://www.openml.org/api/v1/json/data/37)
+
+每源使用十个预先指定的分层 70/30 划分和五种固定分类器。样本 ID 和类别标签均排除在特征之外。所有预处理在训练行上拟合，五列正确性使用同一组留出行。每个任务从 32 项整数计数恢复有理数 law，并与直接行计数交叉验证。各源的重复矩任务按共同置换去重并保留权重。最终 20 个任务全部保留，按源各十个。外部统计以源为单位解释，证书适用于有限留出经验分布。[冻结配置](../configs/external_openml.json) · [来源与任务库清单](../artifacts/verification/G05/reference.json)
+
+PairBench 的五模型 Hidden Triple 作为独立开发 fixture 接入。宿主根据 law 重建 Profile ID 和 TaskBank ID，并保留原 PairBench ID。理论参考沿用已验证的 Hidden Triple 认证协议，只适用于这个有标签位置的均匀先验。合成 fixture 的策略和证书可以在工程验收中运行。真实数据策略比较留到 M9。

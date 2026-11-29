@@ -15,7 +15,9 @@ EXTENSION = Path(__file__).resolve().parents[1]
 ROOT = EXTENSION.parent
 GATES = EXTENSION / "docs/gates"
 DEPENDENCIES = {"G00": [], "G01": ["G00"], "G02": ["G01"],
-                "G03": ["G01", "G02"], "G04": ["G02", "G03"]}
+                "G03": ["G01", "G02"], "G04": ["G02", "G03"],
+                "G05": ["G03", "G04"], "G06": ["G03", "G04"],
+                "G07": ["G04", "G05", "G06"]}
 SUBGATE_SCOPE = {
     "G02": {
         "exact": "Exact cross-checks, endpoint equality, closing tree, Farkas and witness replay",

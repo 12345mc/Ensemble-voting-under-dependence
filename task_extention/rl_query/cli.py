@@ -46,6 +46,24 @@ def list_policies(_args):
     return 0
 
 
+def external_sources(args):
+    from dataclasses import asdict
+
+    from .benchmarks.external.openml_binary import BENCHMARK, binary_data, options, source_records
+    from .configuration import read_config
+
+    config = read_config(args.config)
+    if config["benchmark_id"] != BENCHMARK:
+        raise ValueError("External source commands require the empirical benchmark configuration")
+    options(config.get("dataset", {}))
+    records = []
+    for source, data in source_records(fetch=args.action == "fetch"):
+        binary_data(source, data)
+        records.append(asdict(source))
+    print(json.dumps(records, indent=2))
+    return 0
+
+
 def benchmark_run(args):
     from .benchmarks.general import default_registry
     from .configuration import read_config
@@ -102,6 +120,15 @@ def main(argv=None):
     replay = commands.add_parser("verify-run", help="Replay the certificates from a saved benchmark run")
     replay.add_argument("--run", required=True)
     replay.set_defaults(handler=verify_benchmark_run)
+    external = commands.add_parser("external", help="Acquire or verify frozen external dataset sources")
+    actions = external.add_subparsers(dest="action", required=True)
+    for action in ("fetch", "verify"):
+        command = actions.add_parser(action)
+        command.add_argument("--config", required=True)
+        if action == "verify":
+            command.add_argument("--offline", action="store_true",
+                                 help="Verify the local cache without network access")
+        command.set_defaults(handler=external_sources)
     args = parser.parse_args(argv)
     try:
         return args.handler(args)
