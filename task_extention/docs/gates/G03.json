@@ -85,5 +85,15 @@
       "path": "artifacts/verification/G03/tests.txt",
       "sha256": "71c6636f56e2ac18e94048dafd9ba51f53926e69db6441a68f55afc1651a406b"
     }
-  ]
+  ],
+  "subgates": {
+    "exact": {
+      "status": "PASS",
+      "scope": "Pilot contracts, public history, unit costs and explicit unresolved truncation"
+    },
+    "conservative": {
+      "status": "PASS",
+      "scope": "Same public environment and PASS proof, continue safely on UNRESOLVED"
+    }
+  }
 }

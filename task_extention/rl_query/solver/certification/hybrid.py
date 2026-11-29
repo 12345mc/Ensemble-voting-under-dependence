@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import lru_cache
-from itertools import combinations, product
+from itertools import product
 from typing import Literal
 
 from ...core import Edge, InformationState, probability
@@ -11,7 +11,7 @@ from ..moments import BoundResult, InfeasibleMoments, MomentService
 from ..proofs import LinearProof, verify_linear
 from ..robust import RobustResult, RobustSolver, verify_robust
 from ..rules import rule_index, rules_for
-from .analytic import compatible_triple, three_model_bounds, verify_hidden_bound
+from .analytic import hidden_stop_decision, three_model_bounds, verify_hidden_bound
 from .branch_bound import (
     Leaf, Pending, SearchBudget, Split, Witness, has_pending, primal_problem, replay_tree, search_rule, witness_value,
 )
@@ -71,6 +71,18 @@ class Certifier:
             raise ValueError("Certification requires a verified robust result for this state")
         return self.assess(state, epsilon)
 
+    @lru_cache(maxsize=16384)
+    def stop_decision(self, state, epsilon):
+        """Exact stop-only query for planning; preserve the active certifier profile."""
+        epsilon = probability(epsilon)
+        if self.profile == "hidden_proof":
+            answer = hidden_stop_decision(state, epsilon, self.moments)
+            if answer is not None:
+                status, proof = answer
+                return status, "hidden_triple", proof
+        result = self.assess(state, epsilon)
+        return result.status, result.method, result
+
     @lru_cache(maxsize=8192)
     def assess(self, state: InformationState, epsilon: F) -> CertificationResult:
         epsilon = probability(epsilon)
@@ -85,12 +97,10 @@ class Certifier:
             return _exact("three_model", upper, threshold)
         if threshold >= 1:
             return CertificationResult("PASS", "unit_bound", robust.lower, F(1), threshold)
-        if self.profile == "hidden_proof" and epsilon < F(1, 8):
-            triple = compatible_triple(state)
-            if triple is not None:
-                omitted = next((edge for edge in combinations(triple, 2) if edge in state.missing), None)
-                if omitted is not None and verify_hidden_bound(state, triple, omitted, self.moments):
-                    return _exact("hidden_triple", F(1), threshold, CertificateProof(hidden=(triple, omitted)))
+        if self.profile == "hidden_proof":
+            hidden = hidden_stop_decision(state, epsilon, self.moments)
+            if hidden is not None and hidden[0] == "CONTINUE":
+                return _exact("hidden_triple", F(1), threshold, CertificateProof(hidden=hidden[1]))
 
         if self.profile != "disjunctive":
             intervals = self._endpoint_intervals(state)

@@ -1,0 +1,22 @@
+[task_extention/tools/check_references.py]
+python -B -m rl_query.cli benchmark --config task_extention/configs/r3.json --policies random,fixed,strong3,triangle,vwq,product_myopic,expected1,lookahead2,finite_dp,optimal_fixed
+python -B -m rl_query.cli benchmark --config task_extention/configs/hidden_triple.json --policies finite_dp,optimal_fixed
+r3_table1: mean adaptive=7/3, fixed=8/3; worst=3/3; 21 proofs replayed
+hidden_triple5: mean adaptive=51/10, fixed=38/5; worst=7/10; 85 proofs replayed
+General five-model conservative smoke: 10 queries, 0 unresolved states
+All 258 files from the G00 B2 baseline matched byte-for-byte
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 32 items
+
+task_extention\tests\test_benchmarks.py .....                            [ 15%]
+task_extention\tests\test_certification.py .......                       [ 37%]
+task_extention\tests\test_installation.py .                              [ 40%]
+task_extention\tests\test_math.py ............                           [ 78%]
+task_extention\tests\test_tasks_environment.py .......                   [100%]
+
+============================= 32 passed in 17.74s =============================

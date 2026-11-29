@@ -84,5 +84,15 @@
       "path": "artifacts/verification/G02/tests.txt",
       "sha256": "0ef08b0987a9058141a035a346379edc3a907375aa6a1a5a5baf541b2a68bfaf"
     }
-  ]
+  ],
+  "subgates": {
+    "exact": {
+      "status": "PASS",
+      "scope": "Exact cross-checks, endpoint equality, closing tree, Farkas and witness replay"
+    },
+    "conservative": {
+      "status": "PASS",
+      "scope": "Same proof obligations for PASS; exhausted budget yields UNRESOLVED"
+    }
+  }
 }

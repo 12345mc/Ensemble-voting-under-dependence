@@ -16,6 +16,25 @@ ROOT = EXTENSION.parent
 GATES = EXTENSION / "docs/gates"
 DEPENDENCIES = {"G00": [], "G01": ["G00"], "G02": ["G01"],
                 "G03": ["G01", "G02"], "G04": ["G02", "G03"]}
+SUBGATE_SCOPE = {
+    "G02": {
+        "exact": "Exact cross-checks, endpoint equality, closing tree, Farkas and witness replay",
+        "conservative": "Same proof obligations for PASS; exhausted budget yields UNRESOLVED",
+    },
+    "G03": {
+        "exact": "Pilot contracts, public history, unit costs and explicit unresolved truncation",
+        "conservative": "Same public environment and PASS proof, continue safely on UNRESOLVED",
+    },
+    "G04": {
+        "exact": "R3, Hidden Triple, shared runner, baseline suite and independent finite-prior comparison",
+        "conservative": "Separate R3 and general five-model smoke; this gate covers development fixtures",
+    },
+}
+
+
+def subgates(gate_id, status):
+    return {mode: {"status": status, "scope": scope}
+            for mode, scope in SUBGATE_SCOPE.get(gate_id, {}).items()}
 
 
 def write_record(path, data):
@@ -84,6 +103,8 @@ def main():
     gate["attempts"].append({"started_at": start_time, "status": status, "checks": checks,
                              "log": evidence(log)})
     gate.update(status=status, checks=checks, evidence=current_evidence)
+    if args.gate in SUBGATE_SCOPE:
+        gate["subgates"] = subgates(args.gate, status)
     write_record(path, gate)
     print("\n".join(output))
     print(f"{args.gate} {status}")

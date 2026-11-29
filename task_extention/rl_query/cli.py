@@ -39,6 +39,47 @@ def generate(args):
     return 0
 
 
+def list_policies(_args):
+    from .policies.baselines import policy_names
+
+    print("\n".join(policy_names()))
+    return 0
+
+
+def benchmark_run(args):
+    from .benchmarks.general import default_registry
+    from .configuration import read_config
+    from .experiments.benchmark import execute
+    from .experiments.evidence import encode
+    from .tasks.store import read_bank, write_bank
+
+    config = read_config(args.config)
+    benchmark_id = config["benchmark_id"]
+    benchmark = default_registry().get(benchmark_id)
+    seed = config.get("seed", 20261129)
+    split = config.get("split", "development")
+    if args.dataset:
+        bank = read_bank(args.dataset, benchmark_id=benchmark_id)
+        if bank.split != split:
+            raise ValueError("Dataset split differs from benchmark configuration")
+    else:
+        options = config.get("dataset", {})
+        bank = benchmark.build_bank(split, seed=seed, config=options)
+        benchmark.validate(bank)
+        write_bank(bank, benchmark_id=benchmark_id, seed=seed, config=options)
+    result = execute(benchmark, bank, tuple(name.strip() for name in args.policies.split(",")),
+                     seed=seed, mode=config.get("mode", "exact"), certification=config.get("certification", {}))
+    print(encode(result.summary).decode("ascii").rstrip())
+    return 0 if result.summary["all_certified"] else 1
+
+
+def verify_benchmark_run(args):
+    from .experiments.benchmark import verify_run
+
+    print(f"{verify_run(args.run)} content-addressed run proofs replayed")
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="rl-query")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -51,6 +92,16 @@ def main(argv=None):
     generation.add_argument("--config", required=True)
     generation.add_argument("--split")
     generation.set_defaults(handler=generate)
+    policies = commands.add_parser("list-policies", help="List available policy IDs")
+    policies.set_defaults(handler=list_policies)
+    benchmark = commands.add_parser("benchmark", help="Compare policies on one benchmark")
+    benchmark.add_argument("--config", required=True)
+    benchmark.add_argument("--policies", required=True)
+    benchmark.add_argument("--dataset")
+    benchmark.set_defaults(handler=benchmark_run)
+    replay = commands.add_parser("verify-run", help="Replay the certificates from a saved benchmark run")
+    replay.add_argument("--run", required=True)
+    replay.set_defaults(handler=verify_benchmark_run)
     args = parser.parse_args(argv)
     try:
         return args.handler(args)

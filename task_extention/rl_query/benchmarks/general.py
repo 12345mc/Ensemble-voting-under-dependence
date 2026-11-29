@@ -29,7 +29,10 @@ class GeneralFive:
 
 def default_registry():
     from .api import BenchmarkRegistry
+    from .internal import FinitePriorFive, HiddenTripleFive, HistoricalPartSix, R3Table, RandomThree, SolverRegression
 
     registry = BenchmarkRegistry()
-    registry.register("general5", GeneralFive)
+    for factory in (GeneralFive, R3Table, RandomThree, HiddenTripleFive, FinitePriorFive,
+                    SolverRegression, HistoricalPartSix):
+        registry.register(factory().spec().benchmark_id, factory)
     return registry

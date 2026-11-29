@@ -6,6 +6,13 @@
 | M1 核心与鲁棒求解 | G01 | `PASS` | [门禁记录](gates/G01.json) · [精确回归表](../artifacts/verification/G01/summary.json) |
 | M2 认证 | G02 | `PASS` | [门禁记录](gates/G02.json) · [216 个独立交叉核验](../artifacts/verification/G02/summary.json) |
 | M3 任务与环境 | G03 | `PASS` | [门禁记录](gates/G03.json) · [Pilot manifest](../artifacts/verification/G03/pilot_manifest.json) |
-| M4 内部基准与基线 | G04 | `NOT_STARTED` | |
+| M4 内部基准与基线 | G04 | `PASS` | [门禁记录](gates/G04.json) · [运行摘要](../artifacts/verification/G04/summary.json) · [逐任务结果](../artifacts/verification/G04/reference.json) |
+
+| 精确基准 | 自适应最优均值 | 固定顺序最优均值 | 最坏查询次数（自适应 / 固定） |
+| --- | ---: | ---: | ---: |
+| R3 表 1 | 7/3 | 8/3 | 3 / 3 |
+| Hidden Triple | 51/10 | 38/5 | 7 / 10 |
+
+G04 通过 32 项测试，独立重放两组精确基准的 106 份证书。一般五模型另完成一次保守协议 smoke。G00 基线中的 258 个扩展外文件逐字节复核一致。当前停在 M4。
 
 阶段变更按日期记录于 [更新日志](update_log.md)，资料差异与协议决策见 [实施决策](decisions.md)。

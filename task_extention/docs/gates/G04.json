@@ -1,0 +1,99 @@
+{
+  "gate_id": "G04",
+  "mandatory": true,
+  "dependencies": [
+    "G02",
+    "G03"
+  ],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T09:17:03.416680+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/check_references.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/check_references.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 63.062
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 19.095
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G04/tests.txt",
+        "sha256": "92d236e6abc51e0332c59a263b380333e17559d5a18992556e8cc51df90afe5f"
+      }
+    }
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_extention/tools/check_references.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/check_references.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 63.062
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 19.095
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G04/reference.json",
+      "sha256": "1596da5a0db40a9c898e2277569aad89143fd5051e4ce32158c20366c0d7bd5b"
+    },
+    {
+      "path": "artifacts/verification/G04/summary.json",
+      "sha256": "a778f5861d4cb67b7ef69f63b255fa079c98767c7fc813e10a5c6516497e29f8"
+    },
+    {
+      "path": "artifacts/verification/G04/tests.txt",
+      "sha256": "92d236e6abc51e0332c59a263b380333e17559d5a18992556e8cc51df90afe5f"
+    }
+  ],
+  "subgates": {
+    "exact": {
+      "status": "PASS",
+      "scope": "R3, Hidden Triple, shared runner, baseline suite and independent finite-prior comparison"
+    },
+    "conservative": {
+      "status": "PASS",
+      "scope": "Separate R3 and general five-model smoke; this gate covers development fixtures"
+    }
+  }
+}

@@ -15,3 +15,19 @@ task_extention/.venv/Scripts/python.exe -m pytest task_extention/tests
 ```
 
 锁文件面向本地 Windows x64 和 CUDA 13.2 PyTorch wheel。数学环境可使用 `pip install -e "./task_extention[dev]"`。
+
+## 内部基准
+
+```powershell
+$Py = 'task_extention/.venv/Scripts/python.exe'
+& $Py -B -m rl_query.cli list-benchmarks
+& $Py -B -m rl_query.cli list-policies
+& $Py -B -m rl_query.cli generate --config task_extention/configs/general5_pilot.json
+& $Py -B -m rl_query.cli benchmark --config task_extention/configs/r3.json --policies finite_dp,optimal_fixed
+& $Py -B -m rl_query.cli benchmark --config task_extention/configs/hidden_triple.json --policies finite_dp,optimal_fixed
+& $Py -B -m rl_query.cli verify-run --run <run_id>
+```
+
+基准命令为每次比较创建独立运行目录，保存逐任务成本、实际查询、公开规划开销、内容寻址证书和配置。有限先验对照还保存 Bellman 表和静态查询顺序表。理论基准的逐任务记录可从 [G04 证据](artifacts/verification/G04/reference.json) 找到。
+
+R3 与 Hidden Triple 的有限先验对照使用同一公开认证规则。普通基线使用公开历史和独立生成的预测样本。一般五模型的保守认证 smoke 单独记录，正式任务规模和认证吞吐在后续 pilot 验收。

@@ -74,10 +74,32 @@ def verify_hidden_bound(state, triple, omitted, moments):
     internal = set(combinations(triple, 2))
     if omitted not in internal or not set(state.observed).issubset(full.observed):
         return False
+    return _verify_hidden_witnesses(triple, omitted, moments)
+
+
+@lru_cache(maxsize=64)
+def _verify_hidden_witnesses(triple, omitted, moments):
+    full = hidden_state(triple)
+    internal = set(combinations(triple, 2))
     truth = hidden_law(triple)
     alternative = hidden_law(triple, omitted)
-    system = moments.build(state)
+    remaining = InformationState(full.p, tuple(pair for pair in full.observed if pair[0] != omitted))
     return (feasible_law(moments.build(full).problem(), truth)
             and all(common_error(full, edge, dict(full.observed)[edge]) == 0 for edge in internal)
-            and feasible_law(system.problem(), alternative)
+            and feasible_law(moments.build(remaining).problem(), alternative)
             and max(dot(rule.payoff, alternative) for rule in rules_for(5)) <= F(7, 8))
+
+
+def hidden_stop_decision(state, epsilon, moments):
+    """The stopping theorem, using only the visible zero edges and witnesses."""
+    if not 0 <= epsilon < F(1, 8):
+        return None
+    triple = compatible_triple(state)
+    if triple is None:
+        return None
+    omitted = next((edge for edge in combinations(triple, 2) if edge in state.missing), None)
+    if omitted is None:
+        return "PASS", (triple, None)
+    if verify_hidden_bound(state, triple, omitted, moments):
+        return "CONTINUE", (triple, omitted)
+    return None
