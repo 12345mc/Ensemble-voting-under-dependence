@@ -1,6 +1,6 @@
 # M8 和 M9 运行记录
 
-正式任务沿用 G07 的五模型 `conservative-R` 配置。训练和基线选型只访问冻结的 train 和 validation，真实外部任务库和三个主测试分割在 G08 冻结后才开放给评估工具。[G07 运行协议](protocol_g07.md)
+正式任务沿用 G07 的五模型 `conservative-R` 配置。运行入口先检查 G07 门禁证据、配置哈希、任务库 ID、认证器 profile 和容差。训练和基线选型只访问冻结的 train 和 validation，真实外部任务库和三个主测试分割在 G08 冻结后才开放给评估工具。G08 记录正式运行的源码哈希及 G07 认证配置哈希。相比 G07，`rl_query` 的改动集中在 `learning/experiment.py` 的训练预算、断点和运行统计。[G07 运行协议](protocol_g07.md)
 
 ## M8 训练与选型
 
@@ -16,17 +16,26 @@ $env:OPENBLAS_NUM_THREADS = '1'
 & $Py -B task_extention/tools/record_gate.py G08 --script task_extention/tools/m8_training.py freeze --pytest task_extention/tests
 ```
 
-训练与非学习基线验证可用各自终端并行运行。验证完成后才冻结。每个训练尝试预算为五小时，验证基线每个边际 profile 的尝试预算为八小时。预算从 episode 边界检查，正在执行的单个 episode 仍会完成。再次运行时，训练从相容的 checkpoint 恢复，验证基线沿用已记录的 profile 和 episode。每个训练尝试和每次验证使用独立日志。
+训练与非学习基线验证可用各自终端并行运行。验证完成后才冻结。每个训练尝试预算为五小时，验证基线每个边际 profile 的尝试预算为八小时。预算从 episode 边界检查，正在执行的单个 episode 仍会完成。再次运行时，训练会找出最先进且与冻结协议相容的 checkpoint，包括中断后尚未生成总结的试验。统计旧日志时只计入该 checkpoint 已保存的前缀，原始尾部保留供审计。验证基线沿用已记录的 profile 和 episode。每个训练尝试和每次验证使用独立日志。
+
+有空余 CPU 时，可用 `m8_validation.py --workers 2 --profile <id1> <id2>` 处理指定 profile。每份验证账本同时由一个进程写入。`--attempts-per-profile 4` 可在保存部分进度后继续，最多四个有限预算尝试。分组运行写入同一验证账本，全部 profile 完成后使用完整运行或 G08 冻结统一汇总。
+
+若中断发生在验证完成后、正式总结写入前，G08 合并原验证摘要和恢复 checkpoint 内嵌的最优点。缺失点可用 `m8_training.py replay-validation --seed <seed> --initial-width <width> --replay-run <run-id>` 在冻结验证集上复测。初始点按同一 seed 和网络宽度重建，checkpoint 点绑定 `last.pt` 的哈希。冻结记录保留验证点来源及中断尾部的尝试、故障和未判定计数，并重新核对曲线覆盖及最早最优规则。
 
 在八个验证运行上比较四个预注册配置。每种配置汇总种子 11 和 22 的最早最优 checkpoint，均值并列时依次按隐藏层宽度和学习率排序。获选配置沿用两个搜索种子的已完成模型，并追加其余三个正式种子。非学习策略在同一验证任务库上比较，选择完整认证的最低加权均值，并列时按策略 ID 排序。验证曲线、检查点哈希和原日志哈希写入 G08 证据。
 
 ## M9 评测和统计
 
 ```powershell
+$PlotPy = '.venv/Scripts/python.exe'
 & $Py -B task_extention/tools/m9_evaluation.py references --workers 2
 & $Py -B task_extention/tools/m9_evaluation.py external --workers 3
 & $Py -B task_extention/tools/m9_evaluation.py main --workers 4
-& $Py -B task_extention/tools/record_gate.py G09 --script task_extention/tools/m9_math.py --script task_extention/tools/m9_report.py all --pytest task_extention/tests
+& $Py -B task_extention/tools/record_gate.py G09 --script task_extention/tools/m9_math.py --script task_extention/tools/m9_report.py all --plot-python $PlotPy --pytest task_extention/tests
 ```
 
-精确参考与保守主任务按各自协议汇报。评估前验证推理 checkpoint 的 SHA-256、维度、容差、认证器和 G08 验证任务库。分块的日志保留任务、重复次数、实际成本、未判定状态、证书和故障。报告先在每个任务上汇总随机策略的十次重复，再做配对差和边际 profile 聚类 bootstrap。外部任务逐来源报告描述性配对结果。
+精确参考与保守主任务按各自协议汇报。评估前验证推理 checkpoint 的 SHA-256、维度、容差、认证器和 G08 验证任务库。分块的日志保留任务、重复次数、实际成本、未判定状态、证书和故障。报告先在每个任务上汇总随机策略的十次重复，再以冻结任务权重汇总成本及分位数。主实验按边际 profile 做配对聚类 bootstrap，外部任务逐来源报告描述性配对结果。
+
+正式评测记下公开状态认证、区间和规则 LP 缓存命中与未命中、认证器 LP 请求和实际分支节点，并单独计量离线诊断耗时。规则 LP 求解和认证器 LP 请求可能重叠，报告保留各自计数。早期精确参考的原始日志提供在线时间和查询数。
+
+本工作区根目录的 `.venv` 提供 Matplotlib 3.11.2。其他环境可通过 `--plot-python` 指定可导入 Matplotlib 的 Python。G09 同时生成统计 JSON、`metrics.csv` 和 `paired.png`，门禁记录文件哈希。

@@ -6,11 +6,10 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import ExitStack
 from fractions import Fraction as F
 from hashlib import sha256
-from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
-from m8_training import CONFIG, EXTENSION, load, save
+from m8_training import CONFIG, EXTENSION, configuration_hash, frozen_evidence, frozen_settings, load, save
 from m8_validation import BASELINES
 from rl_query.benchmarks.general import default_registry
 from rl_query.configuration import read_config
@@ -33,6 +32,33 @@ LIMIT = 8 * 3600
 GENERAL_SPLITS = ("test-id", "test-conditional", "test-ood")
 REFERENCES = ("r3_table1", "hidden_triple5")
 REFERENCE_BASELINES = ("random", "fixed", "strong3", "triangle", "finite_dp", "optimal_fixed")
+
+
+class MeasuredPlanning(PublicPlanningService):
+    def __init__(self, certifier, epsilon):
+        super().__init__(certifier, epsilon)
+        self.nodes = 0
+        self.certificate_lp_requests = 0
+
+    def assess(self, state):
+        cached = super().assess
+        misses = cached.cache_info().misses
+        result = cached(state)
+        if cached.cache_info().misses != misses:
+            self.nodes += result.certification.nodes
+            self.certificate_lp_requests += result.certification.lp_calls
+        return result
+
+    def work_snapshot(self):
+        assessment = super().assess.cache_info()
+        intervals = self.certifier.moments.interval.cache_info()
+        minima = self.certifier.solver.minimum.cache_info()
+        return {
+            "assessment_hits": assessment.hits, "assessment_misses": assessment.misses,
+            "interval_hits": intervals.hits, "interval_misses": intervals.misses,
+            "rule_lp_cache_hits": minima.hits, "rule_lp_solves": minima.misses,
+            "certification_lp_requests": self.certificate_lp_requests, "branch_nodes": self.nodes,
+        }
 
 
 def checkpoint_policy(model, job):
@@ -64,8 +90,7 @@ def run_group(job):
         prior = {"segments": [], "completed": [], "segment_episodes": {}}
     complete = {tuple(item) for item in prior["completed"]}
     spec = default_registry().get(job["benchmark"]).spec()
-    planning = PublicPlanningService(Certifier(profile=spec.certificate_profile, **job["certification"]),
-                                     spec.epsilon)
+    planning = MeasuredPlanning(Certifier(profile=spec.certificate_profile, **job["certification"]), spec.epsilon)
     runner = EpisodeRunner(planning, mode=job["mode"])
     evaluator = Evaluator(spec.epsilon)
     tasks = [(TaskSpec(**row), F(weight)) for row, weight in job["tasks"]]
@@ -113,7 +138,7 @@ def run_group(job):
     start = perf_counter()
     with ExitStack() as stack:
         files = {name: stack.enter_context((directory / f"{name}.jsonl").open("xb"))
-                 for name in ("episodes", "transitions", "solver_stats")}
+                 for name in ("episodes", "transitions", "solver_stats", "solver_work")}
         for task, _ in tasks:
             for label in labels:
                 for repetition in range(10 if label == "random" else 1):
@@ -127,15 +152,23 @@ def run_group(job):
                     policy = policies.get(label)
                     if policy is None:
                         policy = build_policy(label, planning, dp=dp, fixed_order=fixed_order)
+                    before = planning.work_snapshot()
                     result = runner.run(task, policy, seed=_seed(job["seed"], repetition))
+                    work = {key: value - before[key] for key, value in planning.work_snapshot().items()}
+                    start_diagnostic = perf_counter()
                     gap = evaluator.measure(task, result)
+                    files["solver_work"].write(encode({
+                        "task_id": task.task_id, "policy": label, "repetition": repetition,
+                        "online_work": work, "offline_diagnostic_seconds": perf_counter() - start_diagnostic,
+                    }))
                     _record_episode(files, cache, proofs, config, policy, label, result, gap,
                                     len(EdgeIndex(spec.n).edges), repetition)
                     complete.add(identity)
                     written += 1
                 for stream in files.values():
                     stream.flush()
-                record()
+                if complete != expected:
+                    record()
     replayed = verify_run(run_id)
     save(directory / "summary.json", {"run": run_id, "proofs_replayed": replayed})
     return record()
@@ -173,25 +206,29 @@ def reference_jobs(registry):
 
 
 def formal_jobs(registry, external):
-    gate_path = EXTENSION / "docs/gates/G08.json"
-    gate = load(gate_path) if gate_path.is_file() else {}
-    if (gate.get("subgates", {}).get("conservative", {}).get("status") != "PASS"
-            or gate.get("accepted_protocol") != "conservative-R"):
-        raise ValueError("Formal test banks require a passing M8 conservative freeze")
-    archive = load(EXTENSION / "artifacts/verification/G08/reference.json")
-    config = read_config(CONFIG)
-    digest = sha256(CONFIG.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-    if archive["config_sha256"] != digest or config["mode"] != "conservative":
-        raise ValueError("The evaluation configuration disagrees with G08")
+    archive = frozen_evidence("G08", "reference.json")
+    config, profile, pilot = frozen_settings()
+    if (archive["config_sha256"] != configuration_hash(CONFIG) or archive["source_sha256"] != source_snapshot()
+            or archive["g07_certification_sha256"] != profile["certification_sha256"]):
+        raise ValueError("The evaluation source or configuration disagrees with the accepted freeze")
+    if ([model["seed"] for model in archive["models"]] != config["training"]["seeds"]
+            or archive["validation_bank"] != pilot["datasets"]["validation"]["dataset_id"]
+            or archive["train_bank"] != pilot["datasets"]["train"]["dataset_id"]):
+        raise ValueError("Frozen models disagree with the training and validation scope")
     models = [{**model, "label": f"graph_dqn_s{model['seed']}", "validation_bank": archive["validation_bank"]}
               for model in archive["models"]]
     if external:
-        config = read_config(EXTENSION / "configs/external_openml.json")
+        path = EXTENSION / "configs/external_openml.json"
+        if configuration_hash(path) != profile["normalized_config_sha256"][path.name]:
+            raise ValueError("External evaluation configuration disagrees with G07")
+        config = read_config(path)
+        if config["dataset"]["expected_dataset_id"] != pilot["external_test"]:
+            raise ValueError("External test bank disagrees with the frozen task manifest")
         bank = read_bank(config["dataset"]["expected_dataset_id"], benchmark_id=config["benchmark_id"],
                          expected_split="external-test")
         yield from case(registry.get(config["benchmark_id"]), bank, config, models, BASELINES)
         return
-    banks = load(EXTENSION / "artifacts/verification/G07/pilot_manifest.json")["datasets"]
+    banks = pilot["datasets"]
     for split in GENERAL_SPLITS:
         bank = read_bank(banks[split]["dataset_id"], benchmark_id="general5", expected_split=split)
         yield from case(registry.get("general5"), bank, config, models, BASELINES)

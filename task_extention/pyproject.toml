@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = ["numpy", "scipy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "pypdf"]
+dev = ["pytest", "pypdf", "filelock"]
 train = ["torch"]
 external = ["scikit-learn"]
 

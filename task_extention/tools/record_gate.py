@@ -112,7 +112,8 @@ def main():
     log.write_text("\n".join(output), encoding="utf-8")
     status = "PASS" if all(check["exit_code"] == 0 for check in checks) else "FAIL"
     current_evidence = [evidence(file) for file in sorted(directory.iterdir())
-                        if (file.name in {"tests.txt", "summary.json", "reference.json", "pilot_manifest.json"}
+                        if (file.name in {"tests.txt", "summary.json", "reference.json", "pilot_manifest.json",
+                                          "metrics.csv", "paired.png"}
                             or file.match("pilot-*-g07.jsonl"))]
     checks_passed = status == "PASS"
     if args.gate in {"G07", "G08", "G09"}:
@@ -127,7 +128,8 @@ def main():
             accepted = summary["protocol"] == "conservative-R" and len(summary["seeds"]) == 5
             scope = "Five formal seeds and checkpoint and baseline selection restricted to validation"
         else:
-            accepted = summary["complete"] and summary["protocol"] == "conservative-R"
+            accepted = (summary["complete"] and summary["protocol"] == "conservative-R"
+                        and {"metrics.csv", "paired.png"} <= {Path(item["path"]).name for item in current_evidence})
             scope = "Paired frozen conservative comparisons and separately proven exact references"
         if not accepted:
             raise ValueError(f"{args.gate} does not describe the verified conservative fallback")

@@ -1,6 +1,6 @@
 # 本机 GPU 使用调查
 
-本机为 Windows x64，Python 3.12.13。RTX 5070 的算力等级是 12.0，驱动为 621.01，WDDM 模式，显存 12,227 MiB。已安装 CUDA Toolkit 12.4 和 13.3，当前 `nvcc` 为 13.3.73。用已安装的 CUDA Runtime 和 cuBLAS 在设备 0 上执行了 FP32 矩阵乘法，返回 `[[19,22],[43,50]]`。当前扩展环境中的 PyTorch 是 `2.12.1+cpu`，`torch.version.cuda` 为 `None`，`torch.cuda.is_available()` 为 `False`。[GPU 架构表](https://developer.nvidia.com/cuda/gpus) · [Windows CUDA 安装指南](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/) · [cuBLAS 文档](https://docs.nvidia.com/cuda/cublas/index.html)
+本机为 Windows x64，Python 3.12.13。RTX 5070 的算力等级是 12.0，驱动为 621.01，WDDM 模式，显存 12,227 MiB。已安装 CUDA Toolkit 12.4 和 13.3，当前 `nvcc` 为 13.3.73。原生 CUDA Runtime 和 cuBLAS 已通过 FP32 矩阵乘法。`task_extention/.venv` 提供正式运行所需的 PyTorch `2.12.1+cpu`。独立环境 `task_extention/.cache/venv-cuda` 已安装项目锁定的 PyTorch `2.12.1+cu132`，GPU 运行时版本为 13.2。[GPU 架构表](https://developer.nvidia.com/cuda/gpus) · [Windows CUDA 安装指南](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/) · [cuBLAS 文档](https://docs.nvidia.com/cuda/cublas/index.html)
 
 ## GPU 能加速的部分
 
@@ -17,7 +17,7 @@
 nvidia-smi --query-gpu=name,driver_version,compute_cap,memory.total,memory.free --format=csv
 ```
 
-项目锁定的 GPU wheel 是 PyTorch 官方的 `2.12.1+cu132`，适用于 CPython 3.12、Windows x64。此前直接下载发生截断，文件未通过官方 SHA-256 校验。已从官方索引读取完整校验值，并实测相同下载地址对 64 KiB 请求返回 `HTTP 206`。因此可以保留部分文件，重复同一条下载命令续传，再校验完整文件。以下步骤在单独环境执行。[PyTorch 官方 wheel 索引](https://download.pytorch.org/whl/cu132/torch/) · [CUDA 13.2 发布说明](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html)
+项目锁定的 GPU wheel 是 PyTorch 官方的 `2.12.1+cu132`，适用于 CPython 3.12、Windows x64。完整 wheel 为 1,929,153,796 字节，已用官方 SHA-256 核验。PyTorch 和其余锁定依赖已保存在 `task_extention/.cache/wheels`。缓存缺失时，可用下面的命令下载和校验。下载中断后可以保留文件并用同一条命令续传。[PyTorch 官方 wheel 索引](https://download.pytorch.org/whl/cu132/torch/) · [CUDA 13.2 发布说明](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html)
 
 ```powershell
 $WheelDir = 'task_extention/.cache/wheels'
@@ -31,8 +31,13 @@ if ((Get-FileHash -Algorithm SHA256 -LiteralPath $Wheel).Hash -ne $Expected) { t
 
 & task_extention/.venv/Scripts/python.exe -m venv task_extention/.cache/venv-cuda
 $GpuPy = 'task_extention/.cache/venv-cuda/Scripts/python.exe'
-& $GpuPy -m pip install $Wheel -r task_extention/requirements.lock
-& $GpuPy -m pip install --no-deps -e ./task_extention
+$Deps = Join-Path $WheelDir 'cuda-dependencies.txt'
+Get-Content task_extention/requirements.lock |
+    Where-Object { $_ -match '^[A-Za-z]' -and $_ -notmatch '^torch==' } |
+    Set-Content -Encoding ascii $Deps
+& $GpuPy -m pip download --only-binary=:all: --index-url https://pypi.org/simple --dest $WheelDir -r $Deps
+& $GpuPy -m pip install --no-index --find-links $WheelDir -r task_extention/requirements.lock
+& $GpuPy -m pip install --no-index --no-build-isolation --no-deps -e ./task_extention -e ./task_extention/source/rl_benchmark_suite
 & $GpuPy -m pip check
 ```
 
@@ -55,4 +60,4 @@ if ($LASTEXITCODE -ne 0) { throw 'CUDA tensor smoke failed' }
 & $GpuPy -B -m rl_query.cli train --config task_extention/configs/r3.json --seed 11 --device cuda --interactions 1200 --validation-every 1000
 ```
 
-本次完成的是原生 CUDA 和下载路径核验，未将 CUDA wheel 装入任何工作区环境。
+已实测 `sm_120` 上的矩阵运算及反向传播、五模型 Graph DQN 的 128 条 Replay 更新，并验证同一 CUDA 环境内恢复 checkpoint 后的下一次更新逐参数一致。`pip check` 和 `rl_query.cli list-benchmarks` 通过。本机验证记录在 `task_extention/.cache/venv-cuda/setup-smoke.json`。
