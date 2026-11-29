@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "general5",
+  "split": "nonuniform-stress",
+  "mode": "conservative",
+  "certification": {
+    "node_budget": 16,
+    "witness_budget": 4
+  },
+  "dataset": {
+    "expected_dataset_id": "4180794c797e5eb5d28670acc06d3e497963a88a1b2ea653c8ea1134c82f20f8"
+  }
+}

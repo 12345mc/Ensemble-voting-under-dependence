@@ -19,3 +19,4 @@
 | 2026-11-29 | 归档校对 | 按原始字节暂存 G00 的两份证据，纠正 Git 行尾转换造成的哈希差异 | [G00](gates/G00.json) 继续使用首次验收记录的 SHA-256 | |
 | 2026-11-29 | M5 · G05 `PASS` | 适配 PairBench Hidden Triple，冻结两份 UCI 真实数据与离线生成流程 | 离线复建同一任务库，开发 fixture 重放 118 份证书，36 项宿主测试及 8 项 PairBench 测试通过。[G05](gates/G05.json) | M6 |
 | 2026-11-29 | M6 · G06 `PASS` | 增加 Graph/MLP Double DQN、Replay、训练入口与 checkpoint；保留初轮和扩大预算的复验 | 40 项测试通过。CPU 复验的 R3 和 Hidden Triple 验证成本为 7/3 和 26/5，达到学习门槛。[G06](gates/G06.json) | M7 |
+| 2026-11-29 | M7 · G07 `conservative-R PASS` · `exact BLOCKED` | 评估 256 个 pilot 任务，冻结保守认证、正式分割、非均匀压力层和五种子预算 | 256 份终止证书可复验。两个精确预算探针各有 5 个未判定状态。每个种子预算调整为 6,000 次交互。[G07](gates/G07.json) | M8 保守支路 |

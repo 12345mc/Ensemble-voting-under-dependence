@@ -66,7 +66,7 @@ def write_bank(bank, *, benchmark_id, seed, config=None, root=DATASETS):
     return manifest
 
 
-def read_bank(dataset_id, *, root=DATASETS, training=False, benchmark_id=None):
+def read_bank(dataset_id, *, root=DATASETS, training=False, benchmark_id=None, expected_split=None):
     directory = _directory(root, dataset_id)
     manifest = json.loads((directory / "manifest.json").read_bytes())
     if manifest["schema_version"] != 1 or manifest["dataset_id"] != dataset_id:
@@ -75,6 +75,8 @@ def read_bank(dataset_id, *, root=DATASETS, training=False, benchmark_id=None):
         raise ValueError("Dataset belongs to a different benchmark")
     if training and manifest["split"] != "train":
         raise ValueError("Training can load only the train split")
+    if expected_split is not None and manifest["split"] != expected_split:
+        raise ValueError(f"Dataset must belong to the {expected_split!r} split")
     details = (directory / "tasks.jsonl").read_bytes()
     if sha256(details).hexdigest() != manifest["tasks_sha256"]:
         raise ValueError("Dataset content hash mismatch")

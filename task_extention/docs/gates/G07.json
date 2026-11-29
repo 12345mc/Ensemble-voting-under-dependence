@@ -1,0 +1,117 @@
+{
+  "gate_id": "G07",
+  "mandatory": true,
+  "dependencies": [
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T15:05:45.617138+00:00",
+      "status": "BLOCKED",
+      "checks": [
+        {
+          "name": "task_extention/tools/freeze_main.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/freeze_main.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 7.485
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 9.478
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G07/tests.txt",
+        "sha256": "d852641da3c91da03855f6d797beb4a39b477ae91c710436c3b8e97cf5c4aa37"
+      }
+    }
+  ],
+  "subgates": {
+    "exact": {
+      "status": "BLOCKED",
+      "scope": "General-five exact protocol; unresolved under both probe budgets"
+    },
+    "conservative": {
+      "status": "PASS",
+      "scope": "Frozen conservative-R protocol and all 256 pilot proofs"
+    }
+  },
+  "accepted_protocol": "conservative-R",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "name": "task_extention/tools/freeze_main.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/freeze_main.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 7.485
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 9.478
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G07/pilot-conservative-g07.jsonl",
+      "sha256": "7f08738510be8fcb2d205a1d93bc0d41477599c42ab3a4af352d91ddf159eda2"
+    },
+    {
+      "path": "artifacts/verification/G07/pilot-exact-probe-g07.jsonl",
+      "sha256": "323d3f82c2b2760773ed4a9f0cb68d7a63d8e6153d7055930153bc092f5fc7f5"
+    },
+    {
+      "path": "artifacts/verification/G07/pilot-exact-retry-g07.jsonl",
+      "sha256": "5132940efeea3138c0b22c413afaa1f9dd9c0a11c726ee65ce096f4852dd70e2"
+    },
+    {
+      "path": "artifacts/verification/G07/pilot_manifest.json",
+      "sha256": "44c7ae04cce9f1b6be26261f88ef1c68956fafdfc809087af64b2324448fde81"
+    },
+    {
+      "path": "artifacts/verification/G07/reference.json",
+      "sha256": "b0f3997022e77efc43563d85bd0d36a2c08f077af6fd3cda10f2f2cd1b708c29"
+    },
+    {
+      "path": "artifacts/verification/G07/summary.json",
+      "sha256": "7bd2f75475caac806368c0c873117c16f1f48b5430583fd8c4e9bd0d739993c0"
+    },
+    {
+      "path": "artifacts/verification/G07/tests.txt",
+      "sha256": "d852641da3c91da03855f6d797beb4a39b477ae91c710436c3b8e97cf5c4aa37"
+    }
+  ]
+}

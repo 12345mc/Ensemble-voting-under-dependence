@@ -2,7 +2,8 @@
   "schema_version": 1,
   "benchmark_id": "external_openml5",
   "split": "external-test",
-  "mode": "exact",
+  "mode": "conservative",
+  "certification": {"node_budget": 16, "witness_budget": 4},
   "dataset": {
     "source_ids": ["uci-144", "uci-17"],
     "split_seeds": [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010],

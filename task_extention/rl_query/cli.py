@@ -77,6 +77,9 @@ def benchmark_run(args):
     seed = config.get("seed", 20261129)
     split = config.get("split", "development")
     if args.dataset:
+        expected = config.get("dataset", {}).get("expected_dataset_id")
+        if expected is not None and args.dataset != expected:
+            raise ValueError("Dataset differs from the frozen benchmark configuration")
         bank = read_bank(args.dataset, benchmark_id=benchmark_id)
         if bank.split != split:
             raise ValueError("Dataset split differs from benchmark configuration")
@@ -111,11 +114,24 @@ def train_policy(args):
     benchmark_id = benchmark.spec().benchmark_id
     if benchmark_id not in {"r3_table1", "hidden_triple5", "general5"}:
         raise ValueError("Benchmark is unavailable for training")
-    if bool(args.train_dataset) != bool(args.validation_dataset):
+    plan = config.get("training", {})
+    ids = (args.train_dataset, args.validation_dataset)
+    if bool(ids[0]) != bool(ids[1]):
         raise ValueError("Supply both training and validation dataset IDs")
-    if args.train_dataset:
-        training = read_bank(args.train_dataset, benchmark_id=benchmark_id, training=True)
-        validation = read_bank(args.validation_dataset, benchmark_id=benchmark_id)
+    if plan:
+        frozen = plan["train_bank"], plan["validation_bank"]
+        if ids[0] and ids != frozen:
+            raise ValueError("Training or validation bank differs from the frozen protocol")
+        ids = frozen
+        if args.seed not in plan["seeds"]:
+            raise ValueError("Seed differs from the frozen protocol")
+        for name in ("interactions", "validation_every", "device"):
+            value = getattr(args, name)
+            if value is not None and value != plan[name]:
+                raise ValueError(f"{name} differs from the frozen protocol")
+    if ids[0]:
+        training = read_bank(ids[0], benchmark_id=benchmark_id, training=True)
+        validation = read_bank(ids[1], benchmark_id=benchmark_id, expected_split="validation")
     else:
         if benchmark_id == "general5":
             raise ValueError("General-five training requires the frozen train and validation dataset IDs")
@@ -123,10 +139,21 @@ def train_policy(args):
             benchmark.build_bank(split, seed=args.seed, config=config.get("dataset", {}))
             for split in ("train", "validation")
         )
-    summary = train(benchmark, training, validation, seed=args.seed, interactions=args.interactions,
-                    validation_every=args.validation_every, device=args.device, mode=config.get("mode", "exact"),
-                    certification=config.get("certification"), options=TrainingOptions(model=args.model),
-                    resume=args.resume)
+    options = dict(plan.get("options", {}), model=args.model)
+    for name in ("lr", "hidden"):
+        value = getattr(args, name)
+        if value is not None:
+            if plan and value not in plan["validation_search"][name]:
+                raise ValueError(f"{name} is outside the frozen validation grid")
+            options[name] = value
+    summary = train(
+        benchmark, training, validation, seed=args.seed,
+        interactions=args.interactions if args.interactions is not None else plan.get("interactions", 30000),
+        validation_every=args.validation_every if args.validation_every is not None else plan.get("validation_every", 2000),
+        device=args.device or plan.get("device", "cpu"), mode=config.get("mode", "exact"),
+        certification=config.get("certification"), options=TrainingOptions(**options),
+        validation_seeds=tuple(plan.get("validation_seeds", (9181, 9182))), resume=args.resume,
+    )
     print(encode(summary).decode("ascii").rstrip())
     return 0 if summary["status"] == "completed" else 1
 
@@ -158,10 +185,12 @@ def main(argv=None):
     training.add_argument("--train-dataset")
     training.add_argument("--validation-dataset")
     training.add_argument("--seed", type=int, default=11)
-    training.add_argument("--interactions", type=int, default=30000)
-    training.add_argument("--validation-every", type=int, default=2000)
+    training.add_argument("--interactions", type=int)
+    training.add_argument("--validation-every", type=int)
     training.add_argument("--model", choices=("graph", "mlp"), default="graph")
-    training.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    training.add_argument("--device", choices=("cpu", "cuda"))
+    training.add_argument("--lr", type=float)
+    training.add_argument("--hidden", type=int)
     training.add_argument("--resume", help="Resume from a trusted local training checkpoint")
     training.set_defaults(handler=train_policy)
     external = commands.add_parser("external", help="Acquire or verify frozen external dataset sources")

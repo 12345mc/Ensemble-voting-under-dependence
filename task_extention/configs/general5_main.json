@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "general5",
+  "split": "train",
+  "seed": 20261129,
+  "mode": "conservative",
+  "dataset": {
+    "pilot_size": 256,
+    "train_profiles": 48,
+    "held_profiles": 12,
+    "tasks_per_profile": 32,
+    "ood_size": 256
+  },
+  "certification": {
+    "node_budget": 16,
+    "witness_budget": 4
+  },
+  "training": {
+    "device": "cpu",
+    "interactions": 6000,
+    "validation_every": 2000,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "validation_seeds": [
+      9181
+    ],
+    "initial_interactions": 30000,
+    "options": {
+      "exploration_steps": 3000
+    },
+    "validation_search": {
+      "seed_subset": [
+        11,
+        22
+      ],
+      "lr": [
+        0.0001,
+        0.0003
+      ],
+      "hidden": [
+        32,
+        64
+      ],
+      "primary_reward": "negative_unit_query_cost",
+      "potential_shaping": "deferred_pending_separate_protocol"
+    },
+    "train_bank": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+    "validation_bank": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+  }
+}

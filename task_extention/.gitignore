@@ -10,6 +10,7 @@ artifacts/verification/G*/*
 !artifacts/verification/G*/attempt-*.txt
 !artifacts/verification/G*/reference.json
 !artifacts/verification/G*/pilot_manifest.json
+!artifacts/verification/G07/pilot-*-g07.jsonl
 .pytest_cache/
 *.egg-info/
 __pycache__/

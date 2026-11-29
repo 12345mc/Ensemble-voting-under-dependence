@@ -13,7 +13,7 @@ def read_config(filename):
         raise ValueError("Configuration must be a JSON file inside task_extention")
     with path.open(encoding="utf-8") as handle:
         config = json.load(handle)
-    allowed = {"schema_version", "benchmark_id", "split", "seed", "mode", "dataset", "certification"}
+    allowed = {"schema_version", "benchmark_id", "split", "seed", "mode", "dataset", "certification", "training"}
     if not isinstance(config, dict) or config.keys() - allowed or config.get("schema_version") != 1:
         raise ValueError("Unknown configuration fields or version")
     if not isinstance(config.get("benchmark_id"), str):
@@ -24,7 +24,7 @@ def read_config(filename):
         raise ValueError("Expected a nonnegative integer seed")
     if config.get("mode", "exact") not in {"exact", "conservative"}:
         raise ValueError("Unknown certification mode")
-    for section in ("dataset", "certification"):
+    for section in ("dataset", "certification", "training"):
         if not isinstance(config.get(section, {}), dict):
             raise ValueError(f"{section} expects a JSON object")
     return config

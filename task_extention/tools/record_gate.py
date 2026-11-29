@@ -101,7 +101,22 @@ def main():
     log.write_text("\n".join(output), encoding="utf-8")
     status = "PASS" if all(check["exit_code"] == 0 for check in checks) else "FAIL"
     current_evidence = [evidence(file) for file in sorted(directory.iterdir())
-                        if file.name in {"tests.txt", "summary.json", "reference.json", "pilot_manifest.json"}]
+                        if (file.name in {"tests.txt", "summary.json", "reference.json", "pilot_manifest.json"}
+                            or file.match("pilot-*-g07.jsonl"))]
+    checks_passed = status == "PASS"
+    if args.gate == "G07":
+        gate.pop("accepted_protocol", None)
+        gate.pop("subgates", None)
+    if args.gate == "G07" and checks_passed:
+        summary = json.loads((directory / "summary.json").read_bytes())
+        if (summary["exact"], summary["conservative"]) != ("BLOCKED", "PASS"):
+            raise ValueError("G07 does not describe the verified conservative fallback")
+        status = "BLOCKED"
+        gate["subgates"] = {
+            "exact": {"status": "BLOCKED", "scope": "General-five exact protocol; unresolved under both probe budgets"},
+            "conservative": {"status": "PASS", "scope": "Frozen conservative-R protocol and all 256 pilot proofs"},
+        }
+        gate["accepted_protocol"] = "conservative-R"
     gate["attempts"].append({"started_at": start_time, "status": status, "checks": checks,
                              "log": evidence(log)})
     gate.update(status=status, checks=checks, evidence=current_evidence)
@@ -110,7 +125,9 @@ def main():
     write_record(path, gate)
     print("\n".join(output))
     print(f"{args.gate} {status}")
-    return 0 if status == "PASS" else 1
+    if args.gate == "G07" and checks_passed:
+        print("Conservative-R subgate PASS")
+    return 0 if checks_passed else 1
 
 
 if __name__ == "__main__":

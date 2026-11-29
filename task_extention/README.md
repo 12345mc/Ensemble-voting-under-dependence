@@ -62,4 +62,6 @@ $Py = 'task_extention/.venv/Scripts/python.exe'
 
 运行目录包含每条 episode 的查询与更新计数、验证曲线、`last.pt` 可恢复状态与验证选出的 `best.pt` 推理权重。恢复时使用相同训练配置及 `--resume` 指向受信任的本地 `last.pt`。训练入口只加载 train 与 validation 两个 split。
 
+通用五模型的 [G07 冻结协议](docs/protocol_g07.md) 确定了保守认证参数、任务库 ID 和运行预算。正式训练入口使用 `train --config task_extention/configs/general5_main.json --seed <seed>`，从冻结配置装载训练和验证任务库。非均匀压力层使用 [独立配置](configs/general5_nonuniform_stress.json) 和其中固定的任务库 ID。
+
 R3 与 Hidden Triple 的有限先验对照使用同一公开认证规则。普通基线使用公开历史和独立生成的预测样本。一般五模型的保守认证 smoke 单独记录，正式任务规模和认证吞吐在后续 pilot 验收。
