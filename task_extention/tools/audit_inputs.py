@@ -1,5 +1,6 @@
 """Capture the M0 source inventory and the read-only B2 baseline."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -27,12 +28,12 @@ SOURCES = {
     "submission/dist/report_09_taskB-project2.pdf": ("B2 course submission", "§4, robust rules and star; §5, queries"),
     "references/README.md": ("B2 bibliography", "related work and provenance"),
     "task_extention/docs/sources/report_09_taskB-project2_zh(1).pdf": (
-        "Named source absent; covered by B2 reports and committed exact fixtures",
-        "Weight rules, star and triangle; see decisions.md",
+        "User-provided Chinese report, part 1",
+        "§4 (p. 5–6), robust weighting and star; §5 (p. 6–7), triangle and path",
     ),
     "task_extention/docs/sources/report_09_taskB-project2_zh(2).pdf": (
-        "Named source absent; contracts recovered from research progress, architecture and V1",
-        "R3 input law and formulas, Hidden Triple law and reference costs; see decisions.md",
+        "User-provided Chinese report, part 2",
+        "§4.1–4.3 (p. 5–7), three-model stopping, Table 1 and Hidden Triple; Appendices A/B (p. 9–10)",
     ),
     "Ensemble-voting-under-dependence.zip": ("Optional original archive; local Git checkout is the source", ""),
 }
@@ -68,19 +69,29 @@ def outside(extension_pathspec):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report-directory", type=Path)
+    parser.add_argument("--sources-only", action="store_true")
+    options = parser.parse_args()
     revision = git("rev-parse", "HEAD").strip()
-    status = git("status", "--short", "--untracked-files=all")
     sources = []
     for path, (origin, usage) in SOURCES.items():
-        observed = digest(ROOT / path)
+        actual = ROOT / path
+        if options.report_directory is not None and origin.startswith("User-provided Chinese report"):
+            actual = options.report_directory.resolve() / Path(path).name
+        observed = digest(actual)
         expected = REFERENCE_HASHES.get(path)
         sources.append({
             "path": path, "origin": origin, "exists": observed is not None,
             "sha256": observed, "reference_sha256": expected,
             "matches_plan_reference": observed == expected if observed and expected else None,
             "usage": usage,
+            **({"actual_path": str(actual)} if actual != ROOT / path else {}),
         })
     write_json(DOCS / "source_manifest.json", {"git_revision": revision, "sources": sources})
+    if options.sources_only:
+        return
+    status = git("status", "--short", "--untracked-files=all")
     pathspec = ":(exclude)task_extention/**"
     write_json(DOCS / "b2_baseline.json", {
         "git_revision": revision,

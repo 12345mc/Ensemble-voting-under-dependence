@@ -1,0 +1,88 @@
+{
+  "gate_id": "G02",
+  "mandatory": true,
+  "dependencies": [
+    "G01"
+  ],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T08:59:56.147339+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/check_certification.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/check_certification.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 4.657
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 15.668
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G02/tests.txt",
+        "sha256": "0ef08b0987a9058141a035a346379edc3a907375aa6a1a5a5baf541b2a68bfaf"
+      }
+    }
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_extention/tools/check_certification.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/check_certification.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 4.657
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 15.668
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G02/reference.json",
+      "sha256": "1d0d8c2b08142d1de79addf27217eaa2b2a767b5b2f8f7a9c59f1eed6d6399bb"
+    },
+    {
+      "path": "artifacts/verification/G02/summary.json",
+      "sha256": "8f5bbbea02af99eea3692371221831ac9ec2b2cb8b9b88274a72cc24e3d2c5cb"
+    },
+    {
+      "path": "artifacts/verification/G02/tests.txt",
+      "sha256": "0ef08b0987a9058141a035a346379edc3a907375aa6a1a5a5baf541b2a68bfaf"
+    }
+  ]
+}

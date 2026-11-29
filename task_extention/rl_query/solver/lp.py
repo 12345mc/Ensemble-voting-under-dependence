@@ -12,15 +12,30 @@ def reconstruct(values):
 
 
 def _numerical(problem: LinearProgram):
+    rows = [[float(value) for value in row] for row in problem.rows]
+    rhs = list(map(float, problem.rhs))
+    options = {"primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9}
     result = linprog(
         [float(value) for value in problem.objective],
-        A_eq=[[float(value) for value in row] for row in problem.rows] or None,
-        b_eq=list(map(float, problem.rhs)) or None,
+        A_eq=rows or None,
+        b_eq=rhs or None,
         method="highs-ds",
-        options={"primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9},
+        options=options,
     )
     if result.success:
         return LinearProof(reconstruct(result.x), reconstruct(result.eqlin.marginals))
+    if result.status == 2:
+        size = len(rhs)
+        phase = linprog(
+            [0] * len(problem.objective) + [1] * size,
+            A_eq=[row + [int(i == j) * (1 if rhs[i] >= 0 else -1) for j in range(size)]
+                  for i, row in enumerate(rows)],
+            b_eq=rhs,
+            method="highs-ds",
+            options=options,
+        )
+        if phase.success:
+            return LinearProof(None, reconstruct(phase.eqlin.marginals))
     return None
 
 

@@ -1,5 +1,5 @@
 {
-  "git_revision": "8078abf5c39e2967b20fa0ab331a2d00a28da3ef",
+  "git_revision": "765282f882b7c48bd7c6b3358ec928b1c7f94d8f",
   "sources": [
     {
       "path": "task_extention/IMPLEMENTATION_PLAN.md",
@@ -138,21 +138,23 @@
     },
     {
       "path": "task_extention/docs/sources/report_09_taskB-project2_zh(1).pdf",
-      "origin": "Named source absent; covered by B2 reports and committed exact fixtures",
-      "exists": false,
-      "sha256": null,
+      "origin": "User-provided Chinese report, part 1",
+      "exists": true,
+      "sha256": "de672db5cabc8db1c6229509b6470daac0d74e4256ede3869da5dbdfc6a9cbca",
       "reference_sha256": "de672db5cabc8db1c6229509b6470daac0d74e4256ede3869da5dbdfc6a9cbca",
-      "matches_plan_reference": null,
-      "usage": "Weight rules, star and triangle; see decisions.md"
+      "matches_plan_reference": true,
+      "usage": "§4 (p. 5–6), robust weighting and star; §5 (p. 6–7), triangle and path",
+      "actual_path": "D:\\Downloads\\report_09_taskB-project2_zh(1).pdf"
     },
     {
       "path": "task_extention/docs/sources/report_09_taskB-project2_zh(2).pdf",
-      "origin": "Named source absent; contracts recovered from research progress, architecture and V1",
-      "exists": false,
-      "sha256": null,
+      "origin": "User-provided Chinese report, part 2",
+      "exists": true,
+      "sha256": "1e072d1319bc928a4329e86072a3f0a1aaaca57e7764ac7e33679210536bd99f",
       "reference_sha256": "1e072d1319bc928a4329e86072a3f0a1aaaca57e7764ac7e33679210536bd99f",
-      "matches_plan_reference": null,
-      "usage": "R3 input law and formulas, Hidden Triple law and reference costs; see decisions.md"
+      "matches_plan_reference": true,
+      "usage": "§4.1–4.3 (p. 5–7), three-model stopping, Table 1 and Hidden Triple; Appendices A/B (p. 9–10)",
+      "actual_path": "D:\\Downloads\\report_09_taskB-project2_zh(2).pdf"
     },
     {
       "path": "Ensemble-voting-under-dependence.zip",
