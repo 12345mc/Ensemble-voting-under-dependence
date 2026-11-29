@@ -18,3 +18,4 @@
 | 2026-11-29 | M4 · G04 `PASS` | 接入内部基准和基线，完成有限先验 DP、最优固定顺序、统一评测及证书归档 | 32 项测试通过，重放 106 份精确基准证书。R3 自适应和固定均值为 7/3、8/3，Hidden Triple 为 51/10、38/5。扩展外 258 个文件通过基线哈希复核。[G04](gates/G04.json) | 按要求停在 M4 |
 | 2026-11-29 | 归档校对 | 按原始字节暂存 G00 的两份证据，纠正 Git 行尾转换造成的哈希差异 | [G00](gates/G00.json) 继续使用首次验收记录的 SHA-256 | |
 | 2026-11-29 | M5 · G05 `PASS` | 适配 PairBench Hidden Triple，冻结两份 UCI 真实数据与离线生成流程 | 离线复建同一任务库，开发 fixture 重放 118 份证书，36 项宿主测试及 8 项 PairBench 测试通过。[G05](gates/G05.json) | M6 |
+| 2026-11-29 | M6 · G06 `PASS` | 增加 Graph/MLP Double DQN、Replay、训练入口与 checkpoint；保留初轮和扩大预算的复验 | 40 项测试通过。CPU 复验的 R3 和 Hidden Triple 验证成本为 7/3 和 26/5，达到学习门槛。[G06](gates/G06.json) | M7 |

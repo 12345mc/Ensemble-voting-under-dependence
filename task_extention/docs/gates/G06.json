@@ -1,0 +1,127 @@
+{
+  "gate_id": "G06",
+  "mandatory": true,
+  "dependencies": [
+    "G03",
+    "G04"
+  ],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T14:53:11.231752+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/check_learning.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/check_learning.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 191.322
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 9.463
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G06/attempt-001.txt",
+        "sha256": "c50192432bdc7bce87fabdc1734990d81bb8d00bdc2301afb548d9364a8662e4"
+      }
+    },
+    {
+      "started_at": "2026-11-29T14:56:40.093132+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/check_learning.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/check_learning.py",
+            "recheck"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 456.832
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 9.413
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G06/tests.txt",
+        "sha256": "f61b6b47d1c1fe1fda8b98985f182f5eb9bdb67d3b26e43976147951ce68ff40"
+      }
+    }
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_extention/tools/check_learning.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/check_learning.py",
+        "recheck"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 456.832
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 9.413
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G06/reference.json",
+      "sha256": "c51452ca15bd35e55d4f54b63ade50a5ce3837b6c39496c47638336bcd1e1306"
+    },
+    {
+      "path": "artifacts/verification/G06/summary.json",
+      "sha256": "8926587f1f809e09eb79062e707ee0e8cd58612baad62551515f472e877a33c4"
+    },
+    {
+      "path": "artifacts/verification/G06/tests.txt",
+      "sha256": "f61b6b47d1c1fe1fda8b98985f182f5eb9bdb67d3b26e43976147951ce68ff40"
+    }
+  ]
+}

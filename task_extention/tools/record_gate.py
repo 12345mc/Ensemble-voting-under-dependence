@@ -54,7 +54,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("gate", choices=DEPENDENCIES)
     parser.add_argument("--pytest", nargs="+", required=True)
-    parser.add_argument("--script", action="append", default=[])
+    parser.add_argument("--script", action="append", nargs="+", default=[])
     args = parser.parse_args()
     GATES.mkdir(parents=True, exist_ok=True)
     dependencies = DEPENDENCIES[args.gate]
@@ -76,7 +76,7 @@ def main():
                        MPLBACKEND="Agg", MPLCONFIGDIR=str(temporary / "matplotlib"))
     python = [sys.executable, "-B"]
     steps = [
-        *[(script, [*python, script]) for script in args.script],
+        *[(script[0], [*python, *script]) for script in args.script],
         ("pytest", [*python, "-m", "pytest", "-p", "no:cacheprovider", *args.pytest]),
     ]
     previous_attempts = len(gate["attempts"])

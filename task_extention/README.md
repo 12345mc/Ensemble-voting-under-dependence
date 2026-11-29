@@ -16,6 +16,14 @@ task_extention/.venv/Scripts/python.exe -m pytest task_extention/tests
 
 锁文件面向本地 Windows x64 和 CUDA 13.2 PyTorch wheel。数学环境可使用 `pip install -e "./task_extention[dev]"`。
 
+使用 CPU 复现 M6 时，将锁文件中的 PyTorch 索引和构建后缀切换为 CPU，其余版本沿用同一个锁文件。
+
+```powershell
+(Get-Content -LiteralPath task_extention/requirements.lock) -replace 'cu132','cpu' |
+  Set-Content -Encoding ascii -LiteralPath task_extention/.venv/requirements-cpu.txt
+task_extention/.venv/Scripts/python.exe -m pip install -r task_extention/.venv/requirements-cpu.txt
+```
+
 ## 内部基准
 
 ```powershell
@@ -42,5 +50,16 @@ $Py = 'task_extention/.venv/Scripts/python.exe'
 ```
 
 真实数据的来源、版本、版权和冻结任务库见 [G05 证据](artifacts/verification/G05/reference.json)。正式外部比较使用 M8 冻结的 checkpoint，安排在 M9。
+
+## 训练与恢复
+
+```powershell
+$Py = 'task_extention/.venv/Scripts/python.exe'
+& $Py -B task_extention/tools/check_learning.py
+& $Py -B task_extention/tools/check_learning.py recheck
+& $Py -B -m rl_query.cli train --config task_extention/configs/r3.json --seed 11 --interactions 3000
+```
+
+运行目录包含每条 episode 的查询与更新计数、验证曲线、`last.pt` 可恢复状态与验证选出的 `best.pt` 推理权重。恢复时使用相同训练配置及 `--resume` 指向受信任的本地 `last.pt`。训练入口只加载 train 与 validation 两个 split。
 
 R3 与 Hidden Triple 的有限先验对照使用同一公开认证规则。普通基线使用公开历史和独立生成的预测样本。一般五模型的保守认证 smoke 单独记录，正式任务规模和认证吞吐在后续 pilot 验收。

@@ -98,6 +98,39 @@ def verify_benchmark_run(args):
     return 0
 
 
+def train_policy(args):
+    from .benchmarks.general import default_registry
+    from .configuration import read_config
+    from .experiments.evidence import encode
+    from .learning.experiment import train
+    from .learning.trainer import TrainingOptions
+    from .tasks.store import read_bank
+
+    config = read_config(args.config)
+    benchmark = default_registry().get(config["benchmark_id"])
+    benchmark_id = benchmark.spec().benchmark_id
+    if benchmark_id not in {"r3_table1", "hidden_triple5", "general5"}:
+        raise ValueError("Benchmark is unavailable for training")
+    if bool(args.train_dataset) != bool(args.validation_dataset):
+        raise ValueError("Supply both training and validation dataset IDs")
+    if args.train_dataset:
+        training = read_bank(args.train_dataset, benchmark_id=benchmark_id, training=True)
+        validation = read_bank(args.validation_dataset, benchmark_id=benchmark_id)
+    else:
+        if benchmark_id == "general5":
+            raise ValueError("General-five training requires the frozen train and validation dataset IDs")
+        training, validation = (
+            benchmark.build_bank(split, seed=args.seed, config=config.get("dataset", {}))
+            for split in ("train", "validation")
+        )
+    summary = train(benchmark, training, validation, seed=args.seed, interactions=args.interactions,
+                    validation_every=args.validation_every, device=args.device, mode=config.get("mode", "exact"),
+                    certification=config.get("certification"), options=TrainingOptions(model=args.model),
+                    resume=args.resume)
+    print(encode(summary).decode("ascii").rstrip())
+    return 0 if summary["status"] == "completed" else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="rl-query")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -120,6 +153,17 @@ def main(argv=None):
     replay = commands.add_parser("verify-run", help="Replay the certificates from a saved benchmark run")
     replay.add_argument("--run", required=True)
     replay.set_defaults(handler=verify_benchmark_run)
+    training = commands.add_parser("train", help="Train a masked Double DQN on authorized banks")
+    training.add_argument("--config", required=True)
+    training.add_argument("--train-dataset")
+    training.add_argument("--validation-dataset")
+    training.add_argument("--seed", type=int, default=11)
+    training.add_argument("--interactions", type=int, default=30000)
+    training.add_argument("--validation-every", type=int, default=2000)
+    training.add_argument("--model", choices=("graph", "mlp"), default="graph")
+    training.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    training.add_argument("--resume", help="Resume from a trusted local training checkpoint")
+    training.set_defaults(handler=train_policy)
     external = commands.add_parser("external", help="Acquire or verify frozen external dataset sources")
     actions = external.add_subparsers(dest="action", required=True)
     for action in ("fetch", "verify"):

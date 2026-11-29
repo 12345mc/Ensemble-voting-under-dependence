@@ -1,0 +1,55 @@
+[task_extention/tools/check_learning.py]
+r3_table1 seed=11 queries=0 updates=0 validation=3
+r3_table1 seed=11 queries=500 updates=248 validation=3
+r3_table1 seed=11 queries=1000 updates=748 validation=8/3
+r3_table1 seed=11 queries=1502 updates=1248 validation=7/3
+r3_table1 seed=11 queries=2001 updates=1748 validation=7/3
+r3_table1 seed=11 queries=2502 updates=2248 validation=7/3
+r3_table1 seed=11 queries=3001 updates=2748 validation=7/3
+r3_table1 seed=11 queries=3502 updates=3248 validation=7/3
+r3_table1 seed=11 queries=4002 updates=3748 validation=7/3
+r3_table1 seed=11 queries=4501 updates=4248 validation=7/3
+r3_table1 seed=11 queries=5002 updates=4748 validation=7/3
+r3_table1 seed=11 queries=5502 updates=5248 validation=7/3
+r3_table1 seed=11 queries=6001 updates=5748 validation=7/3
+r3_table1 seed=11 queries=6501 updates=6248 validation=7/3
+r3_table1 seed=11 queries=7001 updates=6748 validation=7/3
+r3_table1 seed=11 queries=7501 updates=7248 validation=7/3
+r3_table1 seed=11 queries=8000 updates=7748 validation=7/3
+r3_table1 seed=11 queries=8500 updates=8248 validation=7/3
+r3_table1 seed=11 queries=9001 updates=8748 validation=7/3
+r3_table1 seed=11 queries=9501 updates=9248 validation=7/3
+r3_table1 seed=11 queries=10001 updates=9748 validation=7/3
+hidden_triple5 seed=11 queries=0 updates=0 validation=32/5
+hidden_triple5 seed=11 queries=803 updates=548 validation=8
+hidden_triple5 seed=11 queries=1608 updates=1356 validation=81/10
+hidden_triple5 seed=11 queries=2404 updates=2152 validation=39/5
+hidden_triple5 seed=11 queries=3206 updates=2952 validation=39/5
+hidden_triple5 seed=11 queries=4001 updates=3748 validation=39/5
+hidden_triple5 seed=11 queries=4802 updates=4548 validation=81/10
+hidden_triple5 seed=11 queries=5605 updates=5352 validation=81/10
+hidden_triple5 seed=11 queries=6400 updates=6148 validation=27/5
+hidden_triple5 seed=11 queries=7202 updates=6948 validation=53/10
+hidden_triple5 seed=11 queries=8002 updates=7748 validation=26/5
+r3_table1: 1438 updates, best=8/3, gap=1/3 (NOT_MET)
+hidden_triple5: 1940 updates, best=33/5, gap=3/2 (NOT_MET)
+r3_table1: 9748 updates, best=7/3, gap=0 (MET)
+hidden_triple5: 7748 updates, best=26/5, gap=1/10 (MET)
+{'cuda': False, 'torch': '2.12.1+cpu'}
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 40 items
+
+task_extention\tests\test_benchmarks.py .....                            [ 12%]
+task_extention\tests\test_certification.py .......                       [ 30%]
+task_extention\tests\test_external.py ....                               [ 40%]
+task_extention\tests\test_installation.py .                              [ 42%]
+task_extention\tests\test_learning.py ....                               [ 52%]
+task_extention\tests\test_math.py ............                           [ 82%]
+task_extention\tests\test_tasks_environment.py .......                   [100%]
+
+============================= 40 passed in 8.68s ==============================

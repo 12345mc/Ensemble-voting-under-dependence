@@ -8,6 +8,7 @@
 | M3 任务与环境 | G03 | `PASS` | [门禁记录](gates/G03.json) · [Pilot manifest](../artifacts/verification/G03/pilot_manifest.json) |
 | M4 内部基准与基线 | G04 | `PASS` | [门禁记录](gates/G04.json) · [运行摘要](../artifacts/verification/G04/summary.json) · [逐任务结果](../artifacts/verification/G04/reference.json) |
 | M5 外部基准 | G05 | `PASS` | [门禁记录](gates/G05.json) · [来源与冻结任务库](../artifacts/verification/G05/reference.json) |
+| M6 Double DQN | G06 | `PASS` | [门禁记录](gates/G06.json) · [训练与验证曲线](../artifacts/verification/G06/reference.json) |
 
 | 精确基准 | 自适应最优均值 | 固定顺序最优均值 | 最坏查询次数（自适应 / 固定） |
 | --- | ---: | ---: | ---: |
@@ -17,5 +18,7 @@
 G04 通过 32 项测试，独立重放两组精确基准的 106 份证书。一般五模型另完成一次保守协议 smoke。G00 基线中的 258 个扩展外文件在 G04 验收时逐字节复核一致。
 
 G05 冻结两份公开数据的 20 个任务并离线复建，开发 fixture 重放 118 份证书，36 项宿主测试和 8 项 PairBench 测试通过。
+
+G06 在官方 CPU 版 PyTorch 上通过 40 项测试。初轮未达到学习门槛，扩展训练预算复验后，R3 验证均值达到 7/3，Hidden Triple 达到 26/5，相对精确最优值的差分别为 0 和 1/10。两次复验分别执行 9,748 和 7,748 次梯度更新。
 
 阶段变更按日期记录于 [更新日志](update_log.md)，资料差异与协议决策见 [实施决策](decisions.md)。
