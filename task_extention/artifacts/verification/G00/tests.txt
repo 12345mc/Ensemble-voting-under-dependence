@@ -1,0 +1,13 @@
+[task_extention/tools/check_environment.py]
+Legacy imports and CUDA tensor multiplication passed
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 1 item
+
+task_extention\tests\test_installation.py .                              [100%]
+
+============================== 1 passed in 2.90s ==============================

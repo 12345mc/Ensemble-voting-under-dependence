@@ -1,0 +1,94 @@
+"""Run named acceptance checks and append their evidence to a gate record."""
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter
+
+
+EXTENSION = Path(__file__).resolve().parents[1]
+ROOT = EXTENSION.parent
+GATES = EXTENSION / "docs/gates"
+DEPENDENCIES = {"G00": [], "G01": ["G00"], "G02": ["G01"],
+                "G03": ["G01", "G02"], "G04": ["G02", "G03"]}
+
+
+def write_record(path, data):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def evidence(path):
+    return {"path": path.relative_to(EXTENSION).as_posix(),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("gate", choices=DEPENDENCIES)
+    parser.add_argument("--pytest", nargs="+", required=True)
+    parser.add_argument("--script", action="append", default=[])
+    args = parser.parse_args()
+    GATES.mkdir(parents=True, exist_ok=True)
+    dependencies = DEPENDENCIES[args.gate]
+    for dependency in dependencies:
+        record = GATES / f"{dependency}.json"
+        if not record.is_file() or json.loads(record.read_text(encoding="utf-8"))["status"] != "PASS":
+            parser.error(f"{args.gate} requires {dependency} PASS")
+
+    path = GATES / f"{args.gate}.json"
+    gate = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "gate_id": args.gate, "mandatory": True, "dependencies": dependencies, "attempts": [],
+    }
+    directory = EXTENSION / "artifacts/verification" / args.gate
+    directory.mkdir(parents=True, exist_ok=True)
+    temporary = EXTENSION / "artifacts/test_tmp"
+    temporary.mkdir(parents=True, exist_ok=True)
+    environment = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1",
+                       TEMP=str(temporary), TMP=str(temporary), TMPDIR=str(temporary),
+                       MPLBACKEND="Agg", MPLCONFIGDIR=str(temporary / "matplotlib"))
+    python = [sys.executable, "-B"]
+    steps = [
+        *[(script, [*python, script]) for script in args.script],
+        ("pytest", [*python, "-m", "pytest", "-p", "no:cacheprovider", *args.pytest]),
+    ]
+    previous_attempts = len(gate["attempts"])
+    checks = []
+    output = []
+    start_time = datetime.now(timezone.utc).isoformat()
+    for label, command in steps:
+        start = perf_counter()
+        result = subprocess.run(command, cwd=ROOT, env=environment, text=True, encoding="utf-8",
+                                errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        output.append(f"[{label}]\n{result.stdout.rstrip()}\n")
+        portable_command = [str(Path(command[0]).relative_to(ROOT)), *command[1:]]
+        checks.append({"name": label, "command": portable_command, "cwd": ".",
+                       "exit_code": result.returncode, "seconds": round(perf_counter() - start, 3)})
+
+    log = directory / "tests.txt"
+    if log.exists():
+        archived = directory / f"attempt-{previous_attempts:03d}.txt"
+        log.replace(archived)
+        if gate["attempts"]:
+            gate["attempts"][-1]["log"] = evidence(archived)
+    log.write_text("\n".join(output), encoding="utf-8")
+    status = "PASS" if all(check["exit_code"] == 0 for check in checks) else "FAIL"
+    current_evidence = [evidence(file) for file in sorted(directory.iterdir())
+                        if file.name in {"tests.txt", "summary.json", "reference.json", "pilot_manifest.json"}]
+    gate["attempts"].append({"started_at": start_time, "status": status, "checks": checks,
+                             "log": evidence(log)})
+    gate.update(status=status, checks=checks, evidence=current_evidence)
+    write_record(path, gate)
+    print("\n".join(output))
+    print(f"{args.gate} {status}")
+    return 0 if status == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

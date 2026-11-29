@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-query"
+version = "0.1.0"
+description = "Certified adaptive pair queries for robust ensemble voting"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pypdf"]
+train = ["torch"]
+external = ["scikit-learn"]
+
+[project.scripts]
+rl-query = "rl_query.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rl_query*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
