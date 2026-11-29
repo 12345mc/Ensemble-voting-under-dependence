@@ -1,0 +1,89 @@
+{
+  "gate_id": "G03",
+  "mandatory": true,
+  "dependencies": [
+    "G01",
+    "G02"
+  ],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T09:06:52.852115+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/check_pilot.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/check_pilot.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 0.973
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 18.403
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G03/tests.txt",
+        "sha256": "71c6636f56e2ac18e94048dafd9ba51f53926e69db6441a68f55afc1651a406b"
+      }
+    }
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_extention/tools/check_pilot.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/check_pilot.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 0.973
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 18.403
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G03/pilot_manifest.json",
+      "sha256": "6b22614d8402c473de8746958f47f3108af941a5b1cdce551073ccd8d9eac7b5"
+    },
+    {
+      "path": "artifacts/verification/G03/summary.json",
+      "sha256": "25e96763abd68fa7e0575839cde47697d366537d9ad8861033d2bd95fe6be744"
+    },
+    {
+      "path": "artifacts/verification/G03/tests.txt",
+      "sha256": "71c6636f56e2ac18e94048dafd9ba51f53926e69db6441a68f55afc1651a406b"
+    }
+  ]
+}

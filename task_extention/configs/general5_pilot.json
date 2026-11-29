@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "general5",
+  "split": "pilot",
+  "seed": 20261129,
+  "mode": "exact",
+  "dataset": {"pilot_size": 256}
+}

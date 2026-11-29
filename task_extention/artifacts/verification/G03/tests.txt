@@ -1,0 +1,16 @@
+[task_extention/tools/check_pilot.py]
+Validated 256 pilot tasks, exact moments and a byte-for-byte stable bank ID: bd27365f154be630a43bdb50f444c36fd6bed06ec2d1bf22885ae79bb5052b65
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 27 items
+
+task_extention\tests\test_certification.py .......                       [ 25%]
+task_extention\tests\test_installation.py .                              [ 29%]
+task_extention\tests\test_math.py ............                           [ 74%]
+task_extention\tests\test_tasks_environment.py .......                   [100%]
+
+============================= 27 passed in 17.00s =============================
