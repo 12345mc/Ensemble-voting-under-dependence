@@ -14,7 +14,7 @@ EXTENSION = Path(__file__).resolve().parents[1]
 ROOT = EXTENSION.parent
 
 
-def main():
+def main(output=None):
     p = tuple(map(F, ("3/5", "13/20", "7/10", "3/4", "4/5")))
     solver = RobustSolver()
     counts_file = ROOT / "task_b2/part5/search_example.json"
@@ -29,7 +29,7 @@ def main():
             raise RuntimeError(f"Failed to replay {name}")
         cases[name] = {"state": asdict(state), "result": asdict(result)}
 
-    directory = EXTENSION / "artifacts/verification/G01"
+    directory = output if output is not None else EXTENSION / "artifacts/verification/G01"
     directory.mkdir(parents=True, exist_ok=True)
     summary = {"rule_counts": {n: len(rules_for(n)) for n in (3, 5)},
                "star_exact": "37/38", "star_best_equal_subset": "18/19", "star_all_equal": "15/19",

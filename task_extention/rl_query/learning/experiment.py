@@ -27,25 +27,36 @@ TRAINING_RUNS = EXTENSION / "artifacts/training"
 def validate(runner, bank, trainer, seeds):
     weighted_cost = F(0)
     statuses = Counter()
+    unresolved = 0
+    actual_queries = 0
+    seconds = 0.0
+    hits = runner.planning.assess.cache_info().hits
     for seed in seeds:
         policy = trainer.policy()
         for task, weight in zip(bank.tasks, bank.probabilities, strict=True):
             episode = runner.run(task, policy, seed=seed)
             statuses[episode.status] += 1
             weighted_cost += weight * episode.cost
+            actual_queries += episode.cost
+            unresolved += episode.unresolved_count
+            seconds += episode.seconds
     total = len(bank.tasks) * len(seeds)
     mean = weighted_cost / len(seeds) if statuses["certified"] == total else None
-    return {"mean_cost": mean, "statuses": dict(statuses), "episodes": total}
+    return {"mean_cost": mean, "statuses": dict(statuses), "episodes": total, "actual_queries": actual_queries,
+            "unresolved_states": unresolved, "seconds": seconds,
+            "assessment_cache_hits": runner.planning.assess.cache_info().hits - hits}
 
 
 def train(benchmark, training, validation, *, seed, interactions, validation_every, device="cpu", mode="exact",
-          certification=None, options=None, validation_seeds=(9181, 9182), resume=None):
+          certification=None, options=None, validation_seeds=(9181, 9182), resume=None, runtime_budget=None):
     if (training.split, validation.split) != ("train", "validation"):
         raise ValueError("Training requires train and validation banks")
     if any(type(value) is not int or value <= 0 for value in (interactions, validation_every)):
         raise ValueError("Training and validation intervals must be positive integers")
     if not validation_seeds or training.dataset_id == validation.dataset_id:
         raise ValueError("Validation requires its own bank ID and at least one seed")
+    if runtime_budget is not None and runtime_budget <= 0:
+        raise ValueError("Runtime budget must be positive")
     benchmark.validate(training)
     benchmark.validate(validation)
     if device.startswith("cuda"):
@@ -74,6 +85,10 @@ def train(benchmark, training, validation, *, seed, interactions, validation_eve
         raise ValueError("Training path escaped through a link")
     directory.mkdir(parents=True)
     (directory / "provenance.json").write_bytes(encode(trainer.provenance))
+    (directory / "execution.json").write_bytes(encode({
+        "requested_interactions": interactions, "runtime_budget_seconds": runtime_budget,
+        "resumed_checkpoint_sha256": sha256(Path(resume).read_bytes()).hexdigest() if resume else None,
+    }))
     runner = EpisodeRunner(PublicPlanningService(Certifier(profile=spec.certificate_profile,
                                                           **(certification or {})), spec.epsilon), mode=mode)
     validation_runner = EpisodeRunner(PublicPlanningService(Certifier(profile=spec.certificate_profile,
@@ -81,6 +96,7 @@ def train(benchmark, training, validation, *, seed, interactions, validation_eve
                                       mode=mode)
     weights = np.array([float(weight) for weight in training.probabilities])
     attempts = Counter()
+    unresolved = 0
     history = []
     start = perf_counter()
     last_checkpoint = directory / "last.pt"
@@ -105,27 +121,33 @@ def train(benchmark, training, validation, *, seed, interactions, validation_eve
     with (directory / "episodes.jsonl").open("xb") as log:
         max_episodes = trainer.episodes + max(500, 10 * max(0, interactions - trainer.interactions))
         while trainer.interactions < interactions and trainer.episodes < max_episodes:
+            if runtime_budget is not None and perf_counter() - start >= runtime_budget:
+                break
             index = int(trainer.rng.choice(len(weights), p=weights))
             episode_seed = int(trainer.rng.integers(0, 2**63))
             episode = runner.run(training.tasks[index], trainer.policy(training=True), seed=episode_seed)
             losses = trainer.observe_episode(episode)
             attempts[episode.status] += 1
+            unresolved += episode.unresolved_count
             log.write(encode({"task": episode.task_id, "seed": episode_seed, "status": episode.status,
                               "failure": episode.failure_detail, "cost": episode.cost,
                               "unresolved": episode.unresolved_count, "interactions": trainer.interactions,
                               "attempted_queries": trainer.attempted_queries, "gradients": trainer.gradient_steps,
+                              "episode_seconds": episode.seconds,
                               "mean_loss": float(np.mean(losses)) if losses else None}))
             if trainer.interactions >= trainer.next_validation:
                 log.flush()
                 check_validation()
-    if not history or history[-1]["interactions"] != trainer.interactions:
+    if trainer.interactions >= interactions and (not history or history[-1]["interactions"] != trainer.interactions):
         check_validation()
+    trainer.save(last_checkpoint)
     status = "completed" if trainer.interactions >= interactions and trainer.best is not None else "blocked"
     summary = {
         "run_id": run_id, "status": status, "requested_interactions": interactions,
         "interactions": trainer.interactions, "attempted_queries":
         trainer.attempted_queries, "episodes": trainer.episodes, "gradient_steps": trainer.gradient_steps,
         "attempt_statuses": dict(attempts), "best": trainer.best, "validation": history,
+        "unresolved_states": unresolved, "assessment_cache": runner.planning.assess.cache_info()._asdict(),
         "seconds": perf_counter() - start,
         "checkpoint_sha256": sha256(last_checkpoint.read_bytes()).hexdigest(),
         "policy_sha256": sha256((EXTENSION / trainer.best["path"]).read_bytes()).hexdigest() if trainer.best else None,

@@ -72,7 +72,7 @@ def reference(state):
     return max(max(state.p), vote), max(complete_value(state.p, law) for law in choices)
 
 
-def main():
+def main(output=None):
     rng = Random(20261129)
     solver = RobustSolver()
     certifier = Certifier(solver)
@@ -104,7 +104,7 @@ def main():
         checks.append({"p": p, "history": state.observed, "epsilon": epsilon,
                        "v": value, "u": upper, "status": result.status})
 
-    directory = EXTENSION / "artifacts/verification/G02"
+    directory = output if output is not None else EXTENSION / "artifacts/verification/G02"
     directory.mkdir(parents=True, exist_ok=True)
     summary = {"seed": 20261129, "cross_checked_public_histories": len(checks), "wrong_pass": 0,
                "strata": {f"{size}:{status}": count for (size, status), count in sorted(coverage.items())}}

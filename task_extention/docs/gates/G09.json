@@ -1,0 +1,12 @@
+{
+  "gate_id": "G09",
+  "mandatory": true,
+  "dependencies": ["G05", "G08"],
+  "status": "RUNNING",
+  "attempts": [],
+  "subgates": {
+    "exact": {"status": "BLOCKED", "scope": "General-five exact protocol remains blocked at G07"},
+    "conservative": {"status": "NOT_STARTED", "scope": "Formal test access waits for the G08 conservative freeze"},
+    "exact_references": {"status": "PASS", "scope": "E1 R3 and Hidden Triple only"}
+  }
+}

@@ -17,7 +17,8 @@ GATES = EXTENSION / "docs/gates"
 DEPENDENCIES = {"G00": [], "G01": ["G00"], "G02": ["G01"],
                 "G03": ["G01", "G02"], "G04": ["G02", "G03"],
                 "G05": ["G03", "G04"], "G06": ["G03", "G04"],
-                "G07": ["G04", "G05", "G06"]}
+                "G07": ["G04", "G05", "G06"],
+                "G08": ["G07"], "G09": ["G05", "G08"]}
 SUBGATE_SCOPE = {
     "G02": {
         "exact": "Exact cross-checks, endpoint equality, closing tree, Farkas and witness replay",
@@ -50,6 +51,16 @@ def evidence(path):
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
+def satisfies_dependency(path, requested_gate):
+    if not path.is_file():
+        return False
+    gate = json.loads(path.read_bytes())
+    if gate["status"] == "PASS":
+        return True
+    return (requested_gate in {"G08", "G09"} and gate.get("accepted_protocol") == "conservative-R"
+            and gate.get("subgates", {}).get("conservative", {}).get("status") == "PASS")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("gate", choices=DEPENDENCIES)
@@ -60,7 +71,7 @@ def main():
     dependencies = DEPENDENCIES[args.gate]
     for dependency in dependencies:
         record = GATES / f"{dependency}.json"
-        if not record.is_file() or json.loads(record.read_text(encoding="utf-8"))["status"] != "PASS":
+        if not satisfies_dependency(record, args.gate):
             parser.error(f"{args.gate} requires {dependency} PASS")
 
     path = GATES / f"{args.gate}.json"
@@ -104,17 +115,26 @@ def main():
                         if (file.name in {"tests.txt", "summary.json", "reference.json", "pilot_manifest.json"}
                             or file.match("pilot-*-g07.jsonl"))]
     checks_passed = status == "PASS"
-    if args.gate == "G07":
+    if args.gate in {"G07", "G08", "G09"}:
         gate.pop("accepted_protocol", None)
         gate.pop("subgates", None)
-    if args.gate == "G07" and checks_passed:
+    if args.gate in {"G07", "G08", "G09"} and checks_passed:
         summary = json.loads((directory / "summary.json").read_bytes())
-        if (summary["exact"], summary["conservative"]) != ("BLOCKED", "PASS"):
-            raise ValueError("G07 does not describe the verified conservative fallback")
+        if args.gate == "G07":
+            accepted = (summary["exact"], summary["conservative"]) == ("BLOCKED", "PASS")
+            scope = "Frozen conservative-R protocol and all 256 pilot proofs"
+        elif args.gate == "G08":
+            accepted = summary["protocol"] == "conservative-R" and len(summary["seeds"]) == 5
+            scope = "Five formal seeds and checkpoint and baseline selection restricted to validation"
+        else:
+            accepted = summary["complete"] and summary["protocol"] == "conservative-R"
+            scope = "Paired frozen conservative comparisons and separately proven exact references"
+        if not accepted:
+            raise ValueError(f"{args.gate} does not describe the verified conservative fallback")
         status = "BLOCKED"
         gate["subgates"] = {
             "exact": {"status": "BLOCKED", "scope": "General-five exact protocol; unresolved under both probe budgets"},
-            "conservative": {"status": "PASS", "scope": "Frozen conservative-R protocol and all 256 pilot proofs"},
+            "conservative": {"status": "PASS", "scope": scope},
         }
         gate["accepted_protocol"] = "conservative-R"
     gate["attempts"].append({"started_at": start_time, "status": status, "checks": checks,
@@ -125,7 +145,7 @@ def main():
     write_record(path, gate)
     print("\n".join(output))
     print(f"{args.gate} {status}")
-    if args.gate == "G07" and checks_passed:
+    if args.gate in {"G07", "G08", "G09"} and checks_passed:
         print("Conservative-R subgate PASS")
     return 0 if checks_passed else 1
 

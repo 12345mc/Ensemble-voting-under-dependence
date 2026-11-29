@@ -20,3 +20,4 @@
 | 2026-11-29 | M5 · G05 `PASS` | 适配 PairBench Hidden Triple，冻结两份 UCI 真实数据与离线生成流程 | 离线复建同一任务库，开发 fixture 重放 118 份证书，36 项宿主测试及 8 项 PairBench 测试通过。[G05](gates/G05.json) | M6 |
 | 2026-11-29 | M6 · G06 `PASS` | 增加 Graph/MLP Double DQN、Replay、训练入口与 checkpoint；保留初轮和扩大预算的复验 | 40 项测试通过。CPU 复验的 R3 和 Hidden Triple 验证成本为 7/3 和 26/5，达到学习门槛。[G06](gates/G06.json) | M7 |
 | 2026-11-29 | M7 · G07 `conservative-R PASS` · `exact BLOCKED` | 评估 256 个 pilot 任务，冻结保守认证、正式分割、非均匀压力层和五种子预算 | 256 份终止证书可复验。两个精确预算探针各有 5 个未判定状态。每个种子预算调整为 6,000 次交互。[G07](gates/G07.json) | M8 保守支路 |
+| 2026-11-29 | M8/M9 现场保存 | 启动正式训练搜索与验证基线，完成 E0/E1，调查并实测本机 CUDA | 四个首批训练试验各有约 2,000 次正常交互日志。RTX 5070 完成 cuBLAS 矩阵乘法。归档日志和已持久化的 checkpoint。[现场清单](workspace_snapshot.json) · [GPU 调查](local_gpu.md) | 完成 G08 选型与模型冻结后执行正式 M9 |
