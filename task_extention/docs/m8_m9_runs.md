@@ -40,7 +40,9 @@ $env:OPENBLAS_NUM_THREADS = '1'
 
 五个种子的四个验证点齐全，恢复和推理 checkpoint 均已核验。共记录 30,026 次正常交互、3,285 个认证训练 episode 和 25,040 次梯度更新。实际公开状态访问中，1,983 / 33,311 次判为 `UNRESOLVED`，约占 5.95%。五个选中点的验证平均成本为 9.136，种子间样本标准差为 0.046。完整路径和哈希可在快照中复核。[训练及 checkpoint 清单](workspace_snapshot.json)
 
-2026-11-30 07:30 GMT 的基线账本共保存 2,626 / 6,528 条认证结果。Random 为 1,550 / 3,840，Fixed、Strong-3、Triangle、VWQ、Product-myopic 和 Expected1 各为 155 / 384，Lookahead2 为 146 / 384。12 个 profile 均有账本。当前批次结束后仍需补全验证基线，方可选定最强非学习对照并验收 G08。
+2026-11-30 08:51 GMT，暂停请求中的八个 `Lookahead2` episode 均已认证写盘，全部验证 worker 已退出。最终账本保存 2,817 / 6,528 条认证结果，其中 Lookahead2 为 161 / 384。12 个 profile 均有账本。补全验证基线后，才能选定最强非学习对照并验收 G08。[本地停机记录](../artifacts/m8/operations/20261130T081033Z/stop_report.json)
+
+八种策略共有 161 个任务具备完整配对结果，Random 每个任务保留十次重复。在这个子集上，Lookahead2 和 Expected1 的平均成本分别为 8.6708 和 8.8137。按每条缺失结果可能使用 0–10 次查询计算，两种策略的全验证集成本分别落在 [3.6354, 9.4427] 和 [3.8177, 9.4948]。区间重叠，现有结果无法确定全验证集最强策略。还需完成 3,711 条计划记录，其中 223 条是 Lookahead2。[本地配对范围核查](../artifacts/m8/operations/20261130T081033Z/partial_validation_audit.json)
 
 ## M9 评测和统计
 
