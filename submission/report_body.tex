@@ -1,7 +1,7 @@
 % Body only. Required packages: amsmath, amssymb, booktabs, graphicx, natbib.
 % All model indices in this manuscript are one-based.
 \begin{abstract}
-With mutually independent correctness indicators of common mean $1/2<p<1$, majority accuracy tends to one as the ensemble grows. With only the marginals fixed, its sharp lower bound tends to $2p-1$. Even pairwise independence permits any accuracy in $[.73,.91]$ for three classifiers of accuracy $.7$. How many pair moments must we query to certify a weighted vote's guarantee within a given tolerance of the optimum with all pairs known? For three classifiers with arbitrary marginals, a best individual classifier attains the optimal guarantee while any pair remains unmeasured. The optimal worst-case query count is zero or three. On 64 five-classifier test tasks at tolerance $.01$, a kernel-weighted neighbor policy averages 8.58 queries on familiar families against 8.89 for a training-optimal fixed order. With a whole family held out, the means are 8.92 and 8.86. One feasible input requires all ten queries.
+Three classifiers that are each correct with probability $.7$ have majority accuracy $.784$ if their correctness indicators are mutually independent. Pairwise independence alone permits every accuracy in $[.73,.91]$. More generally, for an odd ensemble of growing size and common accuracy $1/2<p<1$, mutual independence gives limiting accuracy one, while the sharp lower bound from marginals alone tends to $2p-1$. We choose voting weights to maximize the accuracy guaranteed over all compatible joint laws and ask how many pair queries suffice to certify that value within a given tolerance of the optimum with all pairs known. With three classifiers of arbitrary accuracies, a classifier of highest marginal accuracy attains the current optimal guarantee whenever a pair remains unmeasured. The worst-case number of queries is zero or three, depending on the marginals and tolerance. On 64 synthetic five-classifier tasks at tolerance $.01$, a kernel-weighted neighbor policy averaged $.31$ fewer queries than the training-optimal fixed order on familiar families and $.06$ more when the test family was held out.
 \end{abstract}
 
 \section{Problem, information, and independent baseline}
@@ -11,9 +11,9 @@ For unweighted majority, let $K=2n+1$, $m=(K+1)/2$, and let $f_1,\ldots,f_K$ be 
  S=\sum_i Z_i,\qquad A=\Pr(S\ge m).
  \label{eq:setup}
 \end{equation}
-Write $Z=(Z_1,\ldots,Z_K)$ and $\mathbf p=(p_1,\ldots,p_K)$. Inputs are population marginals $p_i\in[0,1]$ and available pair moments $q_{ij}=\mathbb E[Z_iZ_j]$. A rule is chosen before observing the test example and must satisfy its guarantee under every compatible joint law. Under mutual independence the marginals determine the joint law. Specified pair moments generally admit several joint laws. With only moment information, any compatible binary law can be realized by taking $X=Z$, $Y=1$, and $f_i(X)=X_i$.
+Write $Z=(Z_1,\ldots,Z_K)$ and $\mathbf p=(p_1,\ldots,p_K)$. We know each population accuracy $p_i$ and, for selected pairs, the probability $q_{ij}=\Pr(Z_i=1,Z_j=1)=\mathbb E[Z_iZ_j]$ that both classifiers are correct. A voting rule is chosen before the test example is observed. Its guaranteed accuracy is the minimum over all joint laws consistent with these moments. These bounds use only the supplied moments. Every compatible law arises for some fixed classifiers by taking $X=Z$, $Y=1$ and $f_i(X)=X_i$.
 
-We first bound the accuracy of a fixed majority rule from its marginals and pair moments. We then allow the voting weights to depend on measured pairs and ask when another measurement could improve the guarantee. Moment linear programs (LPs) give sharp event-probability bounds~\cite{hailperin,ramachandra}, with symmetry reductions for exchangeable binary variables~\cite{dicecco}. Threshold functions describe the weighted rules~\cite{freixas}. Related approaches include second-order PAC-Bayesian bounds for majority votes~\cite{germain,masegosa} and distributionally robust optimization under moment uncertainty~\cite{delage}.
+Sections 1--3 give sharp bounds for equal-weight majority. Moment linear programs (LPs) bound event probabilities~\cite{hailperin,ramachandra}, and permutation symmetry reduces their dimension for exchangeable binary variables~\cite{dicecco}. Weighted voting rules are threshold functions~\cite{freixas}. Related work uses pair information to bound voting risk~\cite{germain,masegosa} and moment constraints to optimize worst-case performance~\cite{delage}. Here each additional pair has a query cost. Sections 4--5 determine when further measurements can improve the guaranteed accuracy and compare policies for choosing the next pair.
 
 \paragraph{Independent baseline.}
 For independent indicators, $S$ has a Poisson-binomial law. If every $p_i=p$, then
@@ -28,10 +28,10 @@ To prove the increment, append two mutually independent Bernoulli$(p)$ indicator
  \min\!\left\{1,\frac{p(1-p)}{K(p-1/2)^2}\right\}\longrightarrow0.
  \label{eq:chebyshev}
 \end{equation}
-For $p<1/2$, the indicators $1-Z_i$ are independent with mean $1-p$. Complementation reverses the majority outcome for odd $K$, so $A_K^{\rm ind}(p)=1-A_K^{\rm ind}(1-p)\to0$ by~\eqref{eq:chebyshev}. Independent training does not imply independence of these correctness indicators on the same example.
+For $p<1/2$, the indicators $1-Z_i$ are independent with mean $1-p$. Complementation reverses the majority outcome for odd $K$, so $A_K^{\rm ind}(p)=1-A_K^{\rm ind}(1-p)\to0$ by~\eqref{eq:chebyshev}.
 
 \section{Sharp bounds with marginal information}
-Write $A_-(\mathbf p)$ and $A_+(\mathbf p)$ for the minimum and maximum of $A$ over compatible joints. The feasible set is a nonempty compact probability polytope, so both extrema are attained.
+Write $A_-(\mathbf p)$ and $A_+(\mathbf p)$ for the minimum and maximum of $A$ over compatible joint laws. The feasible set is a nonempty compact probability polytope, so both extrema are attained.
 
 \paragraph{Equal marginals.}
 For odd $K$ and $p\in[0,1]$, let $L_K(p)=A_-(p,\ldots,p)$ denote the minimum majority accuracy when every classifier has marginal $p$. Then
@@ -56,7 +56,7 @@ For $1/2<p<1$, $L_K(p)=2p-1+2(1-p)/(K+1)$ decreases to $2p-1$, whereas independe
 \begin{figure}[t]
  \centering
  \includegraphics[width=\linewidth]{task_b2/part2/results/worst_case_comparison.png}
- \caption{The left panel compares independent accuracy and the sharp marginal-only guarantee for $p=.7$ and odd $K$. The right panel plots~\eqref{eq:equal} against $p$.}
+ \caption{For $p=.7$, independent majority accuracy rises toward one while the sharp marginal-only guarantee falls toward $.4$ (left). For odd $K$, equation~\eqref{eq:equal} gives this guarantee over the full range of $p$ (right).}
  \label{fig:marginal-trends}
 \end{figure}
 
@@ -103,25 +103,28 @@ The vectors $(.75,.75,.75)$ and $(.85,.85,.55)$ have the same mean accuracy, yet
 
 \section{Accuracy bounds from pair moments}\label{sec:pair-information}
 \paragraph{Three classifiers.}
-For $K=3$, common $p\in(0,1)$ and correlation $\rho$, set
+Suppose all three classifiers have accuracy $p\in(0,1)$ and every pair of correctness indicators has correlation $\rho$. Set
 $q=p^2+\rho p(1-p)$ and $t=\Pr(Z_1=Z_2=Z_3=1)$.
 The masses of $000$, each singleton-success state, each double-success state, and $111$ are respectively
 \begin{equation}
  1-3p+3q-t,\qquad p-2q+t,\qquad q-t,\qquad t.
  \label{eq:triple-masses}
 \end{equation}
-For example, $\Pr(Z=(1,1,0))=q-t$ and $\Pr(Z=(1,0,0))=p-2(q-t)-t$. Permuting indices gives the other one- and two-success states, and subtracting their masses and $t$ from one gives $\Pr(Z=(0,0,0))$. Nonnegativity is equivalent to
-\begin{align}
- t_-:=\max(0,2q-p)&\le t\le t_+:=\min(q,1-3p+3q),\label{eq:t-range}\\
- q_{\min}:=\max(0,p-1/3,2p-1)&\le q\le p.\label{eq:q-range}
-\end{align}
-The second line follows by comparing the endpoints in the first. In correlation coordinates, $\rho\in[(q_{\min}-p^2)/(p(1-p)),1]$. Summing the winning masses gives $A=3(q-t)+t$. This decreases in $t$, so $t_+$ gives the lower endpoint and $t_-$ the upper, yielding
+For example, subtracting the triple-success mass from $q$ gives $\Pr(Z=(1,1,0))=q-t$, and $\Pr(Z=(1,0,0))=p-2(q-t)-t$. Permuting indices gives the other singleton and double-success masses. For fixed $p,q$, all eight masses are nonnegative exactly when
+\begin{equation}
+ t_-:=\max(0,2q-p)\le t\le t_+:=\min(q,1-3p+3q).\label{eq:t-range}
+\end{equation}
+A joint law with these $p,q$ exists exactly when $t_-\le t_+$. Comparing the two endpoints gives
+\begin{equation}
+ q_{\min}:=\max(0,p-1/3,2p-1)\le q\le p.\label{eq:q-range}
+\end{equation}
+In correlation coordinates, $\rho\in[(q_{\min}-p^2)/(p(1-p)),1]$. Summing the winning masses gives $A=3(q-t)+t$. This decreases in $t$, so $t_+$ gives the lower endpoint and $t_-$ the upper, yielding
 \begin{equation}
  A_-(p,q)=\max(q,6p-3q-2),\qquad
  A_+(p,q)=\min(3q,2p-q).
  \label{eq:triple-bounds}
 \end{equation}
-Both endpoints and every intermediate value are attained by~\eqref{eq:triple-masses}. At $p=.7,\rho=0$, this interval is $[.73,.91]$, while mutual independence gives $.784$. Thus pairwise independence is insufficient. Conversely, the interval collapses at $q=q_{\min}$ or $q=p$. At $p=.5,\rho=-.4$, each pair law is feasible and the correlation matrix has positive eigenvalues $1.4,1.4,.2$. The implied $q=.15<1/6$ rules out a compatible three-model law. At $p=0,1$, use the deterministic moments directly because correlation is undefined.
+At $p=.7$ and $\rho=0$, the three correctness indicators are pairwise independent. The triple-success probability $t$ can still vary, giving every majority accuracy in $[.73,.91]$ by~\eqref{eq:triple-masses}. Mutual independence fixes $t=p^3$ and gives $.784$. At $q=q_{\min}$ or $q=p$ the interval reduces to a point. Joint feasibility imposes a further restriction on pairwise specifications. For $p=.5,\rho=-.4$ each pair law is valid and the correlation matrix has eigenvalues $1.4,1.4,.2$, yet $q=.15$ lies below the feasible minimum $1/6$. At $p=0,1$ the correctness indicators are deterministic.
 
 \paragraph{General moment LP and exact symmetry reduction.}
 Write $x_z=\Pr(Z=z)$ for $z\in\{0,1\}^K$. Let $Q$ be the set of pairs with known moments and $y=(q_{ij})_{(i,j)\in Q}$ their values. The compatible joint laws form
@@ -133,9 +136,9 @@ Write $x_z=\Pr(Z=z)$ for $z\in\{0,1\}^K$. Let $Q$ be the set of pairs with known
 \end{equation}
 For $c_z=\mathbf 1\{\sum_i z_i\ge m\}$, the sharp bounds are
 $\min_{x\in\mathcal P}c^\top x$ and $\max_{x\in\mathcal P}c^\top x$.
-This is exact because feasible vectors and compatible joint laws coincide. Unmeasured pairs impose no constraint. Inconsistent observations make $\mathcal P$ empty. For nondegenerate marginals,
+Each feasible $x$ is a joint law, and an empty $\mathcal P$ means the supplied moments are inconsistent. For $0<p_i,p_j<1$,
 $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$.
-Adding compatible constraints shrinks the feasible set, so its lower bound cannot decrease and its upper bound cannot increase. Changing a correlation value need not produce nested sets.
+Each additional compatible pair moment restricts $\mathcal P$, so the accuracy interval can only narrow or stay the same.
 
 For $K\ge3$, when all $p_i=p$ and every $q_{ij}=q$, the count probabilities $\Pr(S=s)$, $s=0,\ldots,K$, suffice in place of the state probabilities $x$. They satisfy
 \begin{equation}
@@ -147,14 +150,14 @@ For $K\ge3$, when all $p_i=p$ and every $q_{ij}=q$, the count probabilities $\Pr
  \end{aligned}
  \label{eq:count-lp}
 \end{equation}
-To prove equivalence, average a feasible joint over all model permutations. This preserves the moments and the equal-weight objective. Conversely, draw $S$ from any count distribution satisfying~\eqref{eq:count-lp}. Given $S=s$, choose a uniform subset of $s$ successes. Individual and pair probabilities are $\mathbb E[S]/K$ and $\mathbb E[S(S-1)]/[K(K-1)]$. This reduces $2^K$ variables to $K+1$, without requiring every original joint to be exchangeable. The reduction uses permutation invariance of both the observations and the objective.
+Every compatible law satisfies the count constraints since $S=\sum_iZ_i$ and $S(S-1)=\sum_{i\ne j}Z_iZ_j$. Conversely, draw $S$ from any distribution satisfying~\eqref{eq:count-lp}. Given $S=s$, choose the $s$ correct classifiers uniformly. The conditional probabilities of selecting a given classifier and a given pair are $s/K$ and $s(s-1)/[K(K-1)]$, respectively. Averaging over $S$ gives $p$ and $q$ by~\eqref{eq:count-lp}. The resulting majority accuracy is $\Pr(S\ge m)$, so the $K+1$ count probabilities give both sharp bounds.
 
 For common $1/2<p<1$ and pairwise zero covariance, $\operatorname{Var}(S)=Kp(1-p)$. Chebyshev's inequality gives $1-A\le p(1-p)/[K(p-1/2)^2]$ for every compatible law, so the sharp lower bound tends to one. At finite $K$ it can decrease. For $p=.7$, the count LP~\eqref{eq:count-lp} gives $.73$ at $K=3$ and $.70$ at $K=5$. For fixed $0<\rho\le1$, use a shared Bernoulli$(p)$ indicator with probability $\rho$ and independent indicators otherwise. This law has common correlation $\rho$ and limiting accuracy $1-\rho(1-p)<1$.
 
-For $K=7$, take $p_i=.55+.05(i-1)$ and mix independent votes (probability $.65$) with $Z_i=\mathbf1\{U<p_i\}$ for one $U$ uniform on $[0,1)$ (probability $.35$). This gives $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$. The accuracy interval has width $.525$ with marginals alone, $.502333$ with the six adjacent pairs, and $.381042$ with all 21 pairs. These widths describe the uncertainty for a fixed vote. We now allow the vote itself to depend on the measured pairs.
+For $K=7$, take $p_i=.55+.05(i-1)$ and mix independent votes (probability $.65$) with $Z_i=\mathbf1\{U<p_i\}$ for one $U$ uniform on $[0,1)$ (probability $.35$). This gives $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$. The accuracy interval has width $.525$ with marginals alone, $.502333$ with the six adjacent pairs, and $.381042$ with all 21 pairs.
 
 \section{Certifying the accuracy guarantee of a weighted vote}\label{sec:query-weights}
-With three accuracies of $.70$, a single classifier guarantees $.70$. Observing $q_{ij}=.49$ on all pairs certifies $.73$ for majority by~\eqref{eq:triple-bounds}, even though its exact accuracy remains unknown. If each pair measurement has a cost, how cheaply can we choose weights and certify a guarantee close to the optimum with all pairs known?
+Consider again three classifiers of accuracy $.70$. With marginals alone, equal-weight majority guarantees $.55$ by~\eqref{eq:equal}, while using one classifier guarantees $.70$. If all three pairs have $q_{ij}=.49$, majority guarantees $.73$ by~\eqref{eq:triple-bounds}. How many pairs must we query to choose weights and certify their guarantee within a given tolerance of the full-information optimum?
 
 For $K\ge1$, let $w\in\Delta_K:=\{w\ge0:\sum_iw_i=1\}$. On one example $Z_i$ indicates that classifier $i$ is correct, so the weight on correct votes is $S_w=w^\top Z$. The vote succeeds when $S_w>1/2$ and a tie counts as an error. For any nonempty set $\mathcal P$ of compatible joint laws in~\eqref{eq:polytope}, define the guaranteed accuracy of $w$ and its optimal value by
 \begin{equation}
@@ -171,19 +174,19 @@ With no pairs observed, $V(\mathcal P_\varnothing)=p_\star:=\max_i p_i$ for ever
 Write $\mathcal E=\{(i,j):1\le i<j\le K\}$, $V_Q(y)=V(\mathcal P_Q(y))$ and $V_{\rm full}(\mathbf q)=V(\mathcal P_{\mathcal E}(\mathbf q))$. Full information here consists of all pair moments. For each realizable strict-majority rule $g_w$, minimize its accuracy over~\eqref{eq:polytope}, then choose a rule with the largest minimum. This search is finite because there are finitely many winning sets on $\{0,1\}^K$. A sufficiently small perturbation in the simplex avoids the finitely many tie hyperplanes and preserves every strict win. Thus tie-free rules suffice.
 
 \paragraph{Minimum-cost certification (problem $\mathrm R$).}
-At history $\eta=(\mathbf p,Q,y)$, querying $e\in\mathcal E\setminus Q$ costs $G(Q,e)>0$ and reveals its exact population moment. Let $\mathcal C_Q(y)$ be the full pair vectors induced by the laws in $\mathcal P_Q(y)$. Return weights attaining $V_Q(y)$ once
+At history $\eta=(\mathbf p,Q,y)$, querying $e\in\mathcal E\setminus Q$ costs $G(Q,e)>0$ and reveals its exact population moment. Let $\mathcal C_Q(y)$ be the full pair vectors induced by the laws in $\mathcal P_Q(y)$. For tolerance $\varepsilon\ge0$, return weights attaining $V_Q(y)$ as soon as
 \begin{equation}
  U_Q(y):=\max_{\mathbf q\in\mathcal C_Q(y)}V_{\rm full}(\mathbf q),\qquad
  \Gamma_Q(y):=U_Q(y)-V_Q(y)\le\varepsilon .
  \label{eq:query-stop}
 \end{equation}
-Report both the weights and their guaranteed accuracy $V_Q(y)$. For every feasible completion, the full-information optimum exceeds this reported value by at most $\varepsilon$. An additional answer shrinks $\mathcal C_Q(y)$ and can only raise $V_Q(y)$, so a valid certificate remains valid after further queries. Fix $\mathbf p$ and a distribution $\nu$ over full pair vectors. If a policy $\pi$ stops after $\tau$ queries and $Q_t$ is the set known before its $t$th action $e_t$ (counting from zero), its total cost and the minimum mean cost are
+For every feasible completion $\mathbf q$, $V_Q(y)\le V_{\rm full}(\mathbf q)\le U_Q(y)$. Thus $\Gamma_Q$ is the largest improvement in the certified value still possible with all pairs known. Each new answer restricts the completions and can only increase the current guarantee, so $\Gamma_Q$ is nonincreasing. Fix $\mathbf p$ and a distribution $\nu$ over full pair vectors. For a policy $\pi$ making $\tau$ queries, let $Q_t$ contain the pairs known before action $e_t$. Define
 \begin{equation}
  C_\pi=\sum_{t=0}^{\tau-1}G(Q_t,e_t),\qquad
  C_\nu^\star=\inf_{\pi}\mathbb E_{\nu,\pi}[C_\pi],
  \label{eq:query-cost}
 \end{equation}
-where policies start at $Q=\varnothing$ and satisfy~\eqref{eq:query-stop}. The mean depends on $\nu$. Certification covers all feasible completions, including those outside its support. The worst-case cost takes the supremum over feasible inputs and policy randomization. For $G\equiv1$, cost equals the query count.
+where policies start at $Q=\varnothing$ and stop by~\eqref{eq:query-stop}. The mean weights inputs by $\nu$, while certification covers every feasible completion. The worst-case cost takes the supremum over feasible inputs and policy randomization. Unit costs give the number of queries.
 
 \subsection{Optimal weights for three classifiers with arbitrary accuracies}\label{sec:three-queries}
 Let $D=\{i:Z_i=0\}$ be the set of classifiers that err on an example. Write $r_i=1-p_i$, $R=\sum_{i=1}^3 r_i$, and $r_\star=1-p_\star$. Use $(x)_+=\max(x,0)$. A query of $q_{ij}$ also determines
@@ -193,7 +196,7 @@ Let $D=\{i:Z_i=0\}$ be the set of classifiers that err on an example. Write $r_i
 \end{equation}
 Write $ij$ for pair $(i,j)$, $b_Q=\sum_{ij\in Q}d_{ij}$ for the observed sum, and $b=b_{\mathcal E}$ for the sum over all three pairs. For every feasible history $(Q,y)$, the optimal guaranteed accuracy is
 \begin{equation}
- V(\mathcal P_Q(y))=
+ V_Q(y)=
  \begin{cases}
  p_\star & |Q|<3,\\
  \max\{p_\star,\,1-b\} & Q=\mathcal E .
@@ -220,27 +223,40 @@ Together with $u$, these masses sum to one. Nonnegativity gives the exact feasib
 \end{equation}
 The input is feasible exactly when $u_-\le u_+$. In $b$, two errors count once and three errors count three times, so majority accuracy is $1-b+2u$. Its sharp interval follows by substituting $u_-$ and $u_+$, extending~\eqref{eq:triple-bounds} to unequal marginals and pair moments. If $u_-=0$, majority guarantees $1-b$. If $u_->0$, some singleton error state has zero mass at that endpoint. Whenever that classifier errs, majority errs too, so the lower endpoint is at most $p_\star$. This proves~\eqref{eq:three-value}. Equal weights strictly improve on the best classifier exactly when $b<r_\star$. In particular, if only pair $e$ remains, measuring it raises the optimal guarantee by $(r_\star-b_Q-d_e)_+$ over $p_\star$.
 
-\subsection{Exactly when to stop and which pair to query}\label{sec:three-query-policy}
-For three classifiers and any incomplete $Q$, the certification gap in~\eqref{eq:query-stop} has the closed form
+\subsection{When to stop and which pair to query}\label{sec:three-query-policy}
+While a pair remains unmeasured, a best single classifier guarantees $p_\star$. Further queries can establish how much more majority can guarantee. To decide whether to continue, first sort the accuracies as $p_{(1)}\ge p_{(2)}\ge p_{(3)}$. Before the first query the largest possible improvement is
+\begin{equation}
+ \Gamma_\varnothing=\min\{1-p_{(1)},\, (p_{(2)}+p_{(3)}-1)_+\}.
+ \label{eq:three-initial-gap}
+\end{equation}
+If $\Gamma_\varnothing\le\varepsilon$, return the best classifier immediately. Otherwise set $h=r_\star-\varepsilon$. After each query, add the observed joint error $d_{ij}$ to the running sum $b_Q$. While a pair remains unmeasured, continue if $b_Q<h$ and return the best classifier if $b_Q\ge h$. Larger observed overlaps leave less room for majority to improve on $p_\star$. If all three pairs are measured, choose majority when $b<r_\star$ and a best classifier otherwise, by~\eqref{eq:three-value}.
+
+For any incomplete history the remaining gap is
 \begin{equation}
  \Gamma_Q(y)=\bigl(r_\star-\max\{b_Q,R-1\}\bigr)_+ .
  \label{eq:three-gap}
 \end{equation}
-Indeed $b\ge b_Q$. With $k$ errors on one example there are $\binom{k}{2}\ge k-1$ jointly wrong pairs. Taking expectations gives $b\ge R-1$. Put $\beta=\max\{b_Q,R-1\}$. If $\beta\ge r_\star$, every completion has optimum $p_\star$ by~\eqref{eq:three-value}. If $\beta<r_\star$, construct a completion with $b=\beta$. Set the triple-error mass to zero, place $d_{ij}$ on each observed double-error state $\{i,j\}$, and put all remaining double-error mass $\beta-b_Q$ on any one unqueried pair. For each $i$, top up its marginal with singleton errors. The mass already assigned to $i$ is at most $\beta<r_\star\le r_i$. The empty error state receives $1-R+\beta\ge0$. This joint law attains the claimed gain and keeps every observation.
+\paragraph{Why the threshold is exact.}
+Every completion satisfies $b\ge b_Q$. An example with $k$ errors contributes $\binom{k}{2}\ge k-1$ jointly wrong pairs, so $b\ge R-1$ in expectation. Put $\beta=\max\{b_Q,R-1\}$. If $\beta\ge r_\star$,~\eqref{eq:three-value} gives $p_\star$ for every completion. Otherwise we can attain $b=\beta$. Give each observed double-error state its mass $d_{ij}$ and put the remaining double-error mass $\beta-b_Q$ on one unqueried pair. Set the triple-error mass to zero. Each model has received at most $\beta<r_\star\le r_i$ error mass, so singleton errors can supply its remaining marginal. The no-error state receives $1-R+\beta\ge0$. This gives~\eqref{eq:three-gap}. Setting $Q=\varnothing$ and using $r_\star-(R-1)=p_{(2)}+p_{(3)}-1$ gives~\eqref{eq:three-initial-gap}.
 
-\paragraph{Worst-case budget.}
-Sort the three accuracies as $p_{(1)}\ge p_{(2)}\ge p_{(3)}$. Since $r_\star-(R-1)=p_{(2)}+p_{(3)}-1$, equation~\eqref{eq:three-gap} gives
-\begin{equation}
- \Gamma_\varnothing=\min\{1-p_{(1)},\ (p_{(2)}+p_{(3)}-1)_+\}.
- \label{eq:three-initial-gap}
-\end{equation}
-For exact certification ($\varepsilon=0$), no queries are needed if and only if $p_{(1)}=1$ or $p_{(2)}+p_{(3)}\le1$. For any $\varepsilon\ge\Gamma_\varnothing$, a best classifier meets~\eqref{eq:query-stop} with zero queries. Otherwise the threshold $h=r_\star-\varepsilon$ satisfies $h>\max(0,R-1)$. At any incomplete history, a best classifier can be returned exactly when $b_Q\ge h$, by~\eqref{eq:three-gap}. After three queries, use equal weights if $b<r_\star$ and a best classifier otherwise. The construction for $Q=\varnothing$ has $b=\max(0,R-1)<h$. Every proper prefix on this input satisfies $b_Q<h$, so every valid policy must query three times. Thus the optimal worst-case count over all feasible inputs is zero or three, including the zero-query case at equality.
+If $\varepsilon<\Gamma_\varnothing$, then $h>\max(0,R-1)$, so~\eqref{eq:three-gap} reduces the stopping test to $b_Q\ge h$ at incomplete histories. The construction for $Q=\varnothing$ yields an input with $b=\max(0,R-1)<h$. Every proper subset has $b_Q\le b<h$. Thus the optimal worst-case count is three in this regime and zero otherwise. At $\varepsilon=0$, zero queries suffice exactly when $p_{(1)}=1$ or $p_{(2)}+p_{(3)}\le1$.
 
-\paragraph{Optimal weights before their value is known.}
-Suppose $p_i=3/4$ and $d_{12}=d_{13}=0$. Majority fails exactly when models 2 and 3 both err. Their error sets, each of mass $1/4$, lie where model 1 is correct and can overlap by any $d_{23}\in[0,1/4]$. Majority therefore attains the full optimum $1-d_{23}$ for every completion by~\eqref{eq:three-value}. Its weights can already be chosen. Its current guarantee is $3/4$, yet one completion gives accuracy one, so~\eqref{eq:query-stop} requires the last pair whenever $\varepsilon<1/4$.
+The weights may already be optimal while their value still depends on the missing pair. For example, if $p_i=3/4$ and $d_{12}=d_{13}=0$, majority is optimal for every completion and fails exactly when models 2 and 3 both err. Within the region where model 1 is correct, their error sets can overlap by any $d_{23}\in[0,1/4]$. The full-information value is $1-d_{23}$, so $V_Q=3/4$, $U_Q=1$ and the last query is needed for $\varepsilon<1/4$.
 
-\paragraph{Minimum mean cost.}
-Take unit costs in the three-query worst-case regime and draw the full pair moments from $\nu$. If the first pair $e$ returns $\delta<h$, a second query $f$ makes the third necessary exactly when $d_f<h-\delta$. The optimal mean cost in~\eqref{eq:query-cost} satisfies
+\paragraph{Choosing the second pair.}
+Take $\mathbf p=(.80,.60,.50)$ and $\varepsilon=0$, so $h=.20$. Give equal probability to three inputs with joint errors $(d_{12},d_{13},d_{23})=(.05,.15,0),(.15,0,.05),(0,0,.10)$. Each admits $u=0$ in~\eqref{eq:three-u-range}. Start with pair $12$ (Figure~\ref{fig:three-query-tree}). A joint error of $.05$ calls for pair $13$, which adds $.15$. A joint error of $.15$ calls for pair $23$, which adds $.05$. Both branches reach $.20$ in two queries and return model 1.
+
+\begin{figure}[!htb]
+ \centering
+ \includegraphics[width=\linewidth]{task_b2/research_extension/figures/three_model_query_tree.pdf}
+ \caption{Optimal query tree for three equally likely inputs at $\varepsilon=0$. Arrows give joint errors. Each node shows $(V_Q,U_Q)$, the current guarantee and the best full-information value still possible. A branch stops when the two agree.}
+ \label{fig:three-query-tree}
+\end{figure}
+
+If $d_{12}=0$, the tree queries $13$ and then $23$, obtaining $0$ and $.10$. Every proper subset falls short of $.20$, so all three queries are needed even though the first zero identifies the input under the prior. With $b=.10$, majority guarantees $.90$. The tree therefore takes $2,2,3$ queries. No input can stop after one query. A fixed order can reach $.20$ in two queries on at most one input, and the order $12,13,23$ takes $2,3,3$. The optimal mean costs are consequently $7/3$ and $8/3$. Tabular Q-learning recovers $7/3$ on this prior~\cite{watkins} (Appendix~\ref{app:query-evidence}).
+
+\paragraph{Mean cost for any prior.}
+The same decision applies with unit costs and any input distribution $\nu$ when $\varepsilon<\Gamma_\varnothing$. If the first pair $e$ gives $d_e=\delta<h$, choose the second pair $f$ that makes a third query least likely. The third query is needed exactly when $d_f<h-\delta$. Writing $\ell_e(\delta)$ for this minimum conditional probability, defined for $\nu$-almost every reply, gives
 \begin{equation}
  \begin{aligned}
  \ell_e(\delta)&=\min_{f\in\mathcal E\setminus\{e\}}\Pr_\nu(d_f<h-\delta\mid d_e=\delta),\\
@@ -248,38 +264,26 @@ Take unit costs in the three-query worst-case regime and draw the full pair mome
  \end{aligned}
  \label{eq:three-mean}
 \end{equation}
-The conditional probabilities need only be defined $\nu$-almost surely. For $\delta\ge h$, $\ell_e(\delta)=0$ since $d_f\ge0$. The three terms pay for queries one, two and three. Choose a minimizing $e$, then a minimizing $f$ for the observed reply. In a fixed order $e,f$ are chosen in advance. Queries two and three are needed when $d_e<h$ and $d_e+d_f<h$, respectively, giving
+The three terms pay for the first query, a second if needed, and a third if still needed. For $\delta\ge h$, $\ell_e(\delta)=0$ since joint errors are nonnegative. Choosing both pairs in advance gives the fixed-order benchmark (derivation in Appendix~\ref{app:query-evidence})
 \begin{equation}
  C_{\nu,\mathrm{fixed}}^\star
  =1+\min_{e\ne f}\bigl\{\Pr_\nu(d_e<h)+\Pr_\nu(d_e+d_f<h)\bigr\}.
  \label{eq:three-fixed-mean}
 \end{equation}
 
-\paragraph{Why the second query depends on the first.}
-Take $\mathbf p=(.80,.60,.50)$ and $\varepsilon=0$. Give equal probability to the joint-error vectors $(d_{12},d_{13},d_{23})=(.05,.15,0),(.15,0,.05),(0,0,.10)$. Each is feasible with $u=0$ in~\eqref{eq:three-u-range}. Only $d_{12}+d_{13}$ reaches the threshold $h=.20$ in two queries on the first input, and only $d_{12}+d_{23}$ does so on the second. Querying $12$ first tells us which second pair to measure (Figure~\ref{fig:three-query-tree}).
-
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=\linewidth]{task_b2/research_extension/figures/three_model_query_tree.pdf}
- \caption{Optimal query tree on three equally likely inputs. Arrows give the observed joint error. Each node shows the current guarantee $V_Q$ and the highest compatible full-information optimum $U_Q$, in that order. The policy stops when they agree.}
- \label{fig:three-query-tree}
-\end{figure}
-
-A first zero identifies the third input within the prior. Even after two zeros the error sets of models 2 and 3, of masses $.40$ and $.50$, may overlap by $.10$ to $.40$ where model 1 is correct (mass $.80$). At $d_{23}=.10$ majority guarantees $.90$, while at $.30$ model 1 is optimal at $.80$. Every proper subset on this input has $b_Q<h$. The tree takes $2,2,3$ queries. A fixed order can stop early on at most one of the first two inputs, and $12,13,23$ takes $2,3,3$. The optimal means are $7/3$ and $8/3$. Tabular Q-learning~\cite{watkins} recovers $7/3$ (Appendix~\ref{app:query-evidence}).
-
 \section{Query policies on unseen five-classifier tasks}\label{sec:five-queries}
-Let $p_i=.75$ for five classifiers, with $d_{ij}=0$ within a hidden triple and $1/12$ elsewhere. A reply $q_{ij}=1/2$ gives $d_{ij}=0$ and identifies two members. At $0\le\varepsilon<1/8$, the optimal adaptive and fixed means over ten equiprobable locations are $5.1$ and $7.6$. For this family and tolerance range the optimal worst-case count is $\lfloor K^2/4\rfloor+1$ for $K\ge3$ (Appendices~\ref{app:five-details} and~\ref{app:general-queries}). At $\varepsilon=.01$ a Graph DQN averaged $5.2$ on the same ten locations in a single-seed development run~\cite{double-dqn,graph-query-dev}.
+Consider five classifiers of accuracy $.75$. The three pairs within a hidden triple have $d_{ij}=0$ and all other pairs have $d_{ij}=1/12$. Measuring all three zeros certifies that at most one member errs almost surely, so equal weights on the triple guarantee accuracy one. The first zero identifies two members and lets the next queries target the third. For ten equally likely locations and $0\le\varepsilon<1/8$, the optimal mean is $7.6$ queries with a fixed order and $5.1$ with adaptation. Over hidden locations the optimal worst case is seven, or $\lfloor K^2/4\rfloor+1$ for $K\ge3$ (Appendices~\ref{app:five-details} and~\ref{app:general-queries}). How much does adaptation save when the error mechanism itself is unknown?
 
 \paragraph{Tasks and evaluation.}
-Fix $\mathbf p=(.70,.725,.75,.80,.85)$ and $\varepsilon=.01$. Four mechanisms generate nested, random, complementary-triple or grouped errors on 120 equiprobable atoms. We sample 96 training, 32 validation and 64 test tasks in order, balancing families within splits and rejecting repeated full moment vectors. We fit on all families or hold one out (72 training, 24 validation, 16 test per fold). Both protocols evaluate the same 64 tasks. Policies see no family labels.
+Fix $\mathbf p=(.70,.725,.75,.80,.85)$ and $\varepsilon=.01$. Each synthetic task specifies a joint law on 120 equally likely outcomes, generated by nested, random, complementary-triple or grouped errors. A query returns the exact pair moment under that law. We sample 96 training, 32 validation and 64 test tasks in order, balancing families within splits and rejecting repeated full moment vectors. We fit on all families or hold one out (72 training, 24 validation, 16 test per fold). Both protocols evaluate the same 64 tasks. Policies see no family labels.
 
 \paragraph{Choosing a pair.}
-For training task $a$, let $h_a(B)$ be the size of its shortest certificate containing $B$. Kernel weights $\lambda_a(\eta)$ favor tasks matching the joint errors observed so far. The neighbor policy queries
+For a set of pairs $B$ and a training task $a$ with known answers, let $h_a(B)$ be the size of the smallest superset of $B$ that certifies the guarantee on that task. The neighbor policy scores each candidate by this size after adding the pair. Training tasks with joint errors close to the observed ones receive larger kernel weights $\lambda_a(\eta)$. The policy selects
 \begin{equation}
  e^\star\in\arg\min_{e\in\mathcal E\setminus Q}\sum_a \lambda_a(\eta)\,h_a(Q\cup\{e\}) .
  \label{eq:neighbor-query}
 \end{equation}
-Masked Double DQN uses a multilayer perceptron (MLP)~\cite{double-dqn}. Triangle ranks pairs by their potential gain for a three-model vote. All policies, including fixed orders optimized over $10!$ permutations, stop by~\eqref{eq:query-stop} (Appendices~\ref{app:query-evidence} and~\ref{app:ten-witness}).
+Masked Double DQN uses a multilayer perceptron (MLP)~\cite{double-dqn}. Triangle uses no training data and ranks pairs by their potential gain for a three-model vote. All policies, including fixed orders optimized over $10!$ permutations, stop by~\eqref{eq:query-stop} (Appendices~\ref{app:query-evidence} and~\ref{app:ten-witness}).
 
 \begin{table}[htbp]
  \centering
@@ -288,11 +292,10 @@ Masked Double DQN uses a multilayer perceptron (MLP)~\cite{double-dqn}. Triangle
  \HeldoutQueryTable
 \end{table}
 
-On one test task the neighbor policy queries $14,34,45,23,13,12,25,15$ in order. The last three answers give $d_{12}=d_{25}=d_{15}=0$. At most one of models $1,2,5$ can err, so $w=(1/3,1/3,0,0,1/3)$ guarantees $V_Q=U_Q=1$. This is the first certified stop (Appendix~\ref{app:query-evidence}).
+With all four families in training, the neighbor queries $14,34,45,23,13,12,25,15$ on one complementary-triple test task. After seven queries, the certification gap is at least $.05$. The eighth reply gives $d_{15}=0$. Together with $d_{12}=d_{25}=0$, this makes majority on models $1,2,5$ correct with probability one, and $w=(1/3,1/3,0,0,1/3)$ gives $V_Q=U_Q=1$ (Appendix~\ref{app:query-evidence}). With that family held out, the neighbor takes all ten queries on the same task.
 
 \paragraph{Average cost.}
-Validation selected the neighbor policy in both protocols. Its mean savings over the training-optimal order are $0.3125$ on familiar families (paired 95\% bootstrap interval $[0.11,0.52]$) and $-0.0625$ with one family held out ($[-0.30,0.16]$). Against Triangle it saves $0.18$ on familiar families ($[-0.10,0.45]$). On the held-out complementary-triple family, Triangle averages $8.56$ and the neighbor $9.44$ (Table~\ref{tab:heldout-queries} gives pooled means).
-Under family holdout the neighbor saves one query on each of 14 tasks but spends 18 extra queries across ten tasks (Figure~\ref{fig:paired-query-savings}).
+Validation favored the neighbor over Double DQN in all five fits. Table~\ref{tab:heldout-queries} compares mean query counts. We measure savings as the training-optimal fixed order's count minus the neighbor's. On familiar families the mean saving was $.31$ queries per task (paired 95\% bootstrap interval $[.11,.52]$). With a family held out it was $-.06$ ($[-.30,.16]$). The neighbor saved one query on each of 14 tasks and spent 18 extra across ten (Figure~\ref{fig:paired-query-savings}). Holding out a family also reduced the training set from 96 tasks to 72. Against Triangle, the neighbor saved $.18$ queries on familiar families ($[-.10,.45]$). On the 16 held-out complementary-triple tasks, Triangle averaged $8.56$ queries and the neighbor $9.44$.
 
 \begin{figure}[htbp]
  \centering
@@ -302,7 +305,4 @@ Under family holdout the neighbor saves one query on each of 14 tasks but spends
 \end{figure}
 
 \paragraph{Worst-case cost.}
-Fourteen of the 64 test inputs require all ten pairs. On one such input classifier 5 is optimal even with full information. Omitting any pair admits a completion where a triple improves on the nine-pair guarantee by at least $1/60>.01$ (Appendix~\ref{app:ten-witness}). Thus every policy satisfying~\eqref{eq:query-stop} needs ten queries on this input. Ten always suffice, so the worst-case count at these marginals and tolerance is ten.
-
-\paragraph{Interpretation.}
-The neighbor policy saves queries on familiar families. Its advantage over the training-optimal order is inconclusive under family holdout, which also reduces the training set from 96 to 72 tasks. Certification assumes exact population moments. Sample estimates would require uncertainty bounds in~\eqref{eq:polytope}.
+Fourteen of the 64 test inputs require all ten pairs. On one such input classifier 5 attains the optimum even with all pairs known. Yet omitting any pair admits a completion on which a triple improves the nine-pair guarantee by at least $1/60>.01$ (Appendix~\ref{app:ten-witness}). The optimal worst-case count over feasible inputs at these marginals and tolerance is therefore ten. The observed gain from learning the query order was in the mean on familiar families. It did not persist under family holdout.

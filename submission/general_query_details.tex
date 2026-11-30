@@ -1,5 +1,5 @@
 \section{Query bounds for a hidden triple}\label{app:general-queries}
-Place $T$ at any three of $K\ge3$ positions, retaining~\eqref{eq:hidden-triangle}, $p_i=3/4$ and $0\le\varepsilon<1/8$. Let $\tau_\pi(T)$ count queries by a deterministic policy $\pi$ satisfying~\eqref{eq:query-stop}. In this family, its optimal worst-case count and optimal mean under uniform $T$ satisfy
+Place $T$ at any three of $K\ge3$ positions, retaining~\eqref{eq:hidden-triangle}, $p_i=3/4$ and $0\le\varepsilon<1/8$. Let $\tau_\pi(T)$ count queries by a deterministic policy $\pi$ satisfying~\eqref{eq:query-stop}. Write $W_K$ for the optimal worst-case count over locations and $M_K$ for the optimal mean when $T$ is uniform. Then
 \begin{equation}
  W_K:=\min_\pi\max_{|T|=3}\tau_\pi(T)=\lfloor K^2/4\rfloor+1,\qquad
  M_K:=\min_\pi\mathbb E_T[\tau_\pi(T)]=\Theta(K^2).
@@ -8,7 +8,7 @@ Place $T$ at any three of $K\ge3$ positions, retaining~\eqref{eq:hidden-triangle
 
 In each law of Appendix~\ref{app:five-details}, given $U$, take the $K-3$ outside errors to be independent Bernoulli$(U)$ variables independent of $D\cap T$. Each outside error has probability $\mathbb E[U]=1/4$, and each pair with an outside member errs together with probability $\mathbb E[U^2]=1/12$. On the adverse branch $U=1/2$, the outside errors are fair bits, so $Z$ and $\mathbf1-Z$ retain the same conditional law. The $1/8$ failure lower bound for a missing internal edge and the accuracy-one guarantee for three measured zeros both follow as in Appendix~\ref{app:five-details}.
 
-Put $N=\binom K2$. An exact pair answer can be reused throughout the search. We therefore count distinct queries. It suffices to consider deterministic policies. A randomized policy averages their mean costs, and its hard worst case covers every seed.
+Put $N=\binom K2$. Exact replies can be reused, so each edge need only be queried once. A randomized policy averages the mean costs of its deterministic policies over seeds. Its worst case takes the supremum over both locations and seeds.
 
 \paragraph{A policy attaining the upper bound.}
 Use groups of sizes $s=\lfloor K/2\rfloor$ and $t=\lceil K/2\rceil$. Query the $H=\binom{s}{2}+\binom{t}{2}$ within-group edges, starting with the group of size $s$, until a pair $uv$ returns zero. Suppose $r$ within-group edges remain unqueried and the group opposite $uv$ has $b$ vertices. There are at most $b+\lfloor r/2\rfloor$ candidates for the third member. Each same-group candidate needs two unqueried edges to $u,v$, distinct across candidates. Test each candidate $x$ via $ux$. On a zero, measure $vx$ and return equal weights on $u,v,x$ if this edge also gives zero. If the answers rule out every benchmark location, query the remaining pairs and use the full-information optimum. On the benchmark the total cost is at most

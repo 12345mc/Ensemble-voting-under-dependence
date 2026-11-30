@@ -24,11 +24,11 @@
 % Body only. Required packages: amsmath, amssymb, booktabs, graphicx, natbib.
 % All model indices in this manuscript are one-based.
 \begin{abstract}
-各模型的正确性指标若相互独立，且边际准确率同为 $1/2<p<1$，则多数票准确率随模型数增加而趋于 1。仅固定边际时，其可达下界趋于 $2p-1$。即使两两独立，三个准确率均为 $.7$ 的模型也能使多数票准确率取遍 $[.73,.91]$。要使所选权重的准确率保证与查全所有模型对时的最优保证相差至多给定容差，需要查询多少对？对于边际准确率任意的三个模型，只要还有一对未查，单选准确率最高的模型就能达到当前最优保证。最优策略在最坏情况下需要零次或三次查询。在 64 个五模型测试任务上，容差取 $.01$ 时，核加权近邻策略在已见机制的新实例上平均查 8.58 次，训练集选出的最佳固定顺序查 8.89 次。整类机制留出时，两者分别为 8.92 和 8.86 次。其中一个输入必须查全十对。
+三个分类器的准确率都为 $.7$ 时，若它们的正确性指标相互独立，多数票准确率为 $.784$。若仅知两两独立，则 $[.73,.91]$ 中的每个值都可达到。对共同准确率为 $1/2<p<1$ 的奇数个分类器，随着模型数增加，相互独立时多数票准确率趋于 1，仅知边际时的可达下界趋于 $2p-1$。我们选择投票权重，使其在所有相容联合分布下的最低准确率尽可能高，并研究要查多少个模型对，才能确认当前保证与查全时的最优保证相差至多给定容差。对于准确率任意的三个分类器，只要还有一对未查，单选准确率最高的模型就能达到当前最优保证。给定边际和容差，最坏情况下需要零次或三次查询。在 64 个五模型合成测试任务上，容差取 $.01$。与训练集选出的最佳固定顺序相比，核加权近邻策略在已见机制上平均少查 $.31$ 次，留出整个测试机制时则平均多查 $.06$ 次。
 \end{abstract}
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-With mutually independent correctness indicators of common mean $1/2<p<1$, majority accuracy tends to one as the ensemble grows. With only the marginals fixed, its sharp lower bound tends to $2p-1$. Even pairwise independence permits any accuracy in $[.73,.91]$ for three classifiers of accuracy $.7$. How many pair moments must we query to certify a weighted vote's guarantee within a given tolerance of the optimum with all pairs known? For three classifiers with arbitrary marginals, a best individual classifier attains the optimal guarantee while any pair remains unmeasured. The optimal worst-case query count is zero or three. On 64 five-classifier test tasks at tolerance $.01$, a kernel-weighted neighbor policy averages 8.58 queries on familiar families against 8.89 for a training-optimal fixed order. With a whole family held out, the means are 8.92 and 8.86. One feasible input requires all ten queries.
+Three classifiers that are each correct with probability $.7$ have majority accuracy $.784$ if their correctness indicators are mutually independent. Pairwise independence alone permits every accuracy in $[.73,.91]$. More generally, for an odd ensemble of growing size and common accuracy $1/2<p<1$, mutual independence gives limiting accuracy one, while the sharp lower bound from marginals alone tends to $2p-1$. We choose voting weights to maximize the accuracy guaranteed over all compatible joint laws and ask how many pair queries suffice to certify that value within a given tolerance of the optimum with all pairs known. With three classifiers of arbitrary accuracies, a classifier of highest marginal accuracy attains the current optimal guarantee whenever a pair remains unmeasured. The worst-case number of queries is zero or three, depending on the marginals and tolerance. On 64 synthetic five-classifier tasks at tolerance $.01$, a kernel-weighted neighbor policy averaged $.31$ fewer queries than the training-optimal fixed order on familiar families and $.06$ more when the test family was held out.
 \end{abstract}
 
 \section{问题设定、已知信息与独立基线}
@@ -38,9 +38,9 @@ With mutually independent correctness indicators of common mean $1/2<p<1$, major
  S=\sum_i Z_i,\qquad A=\Pr(S\ge m).
  \label{eq:setup}
 \end{equation}
-记 $Z=(Z_1,\ldots,Z_K)$，$\mathbf p=(p_1,\ldots,p_K)$。已知信息包括总体边际准确率 $p_i\in[0,1]$，以及部分模型对在同一样本上同时正确的概率，即 pair moments $q_{ij}=\mathbb E[Z_iZ_j]$。在观察测试样本之前选定投票规则，其保证须对所有与这些矩相容的联合分布成立。相互独立时，边际唯一决定联合分布。仅知成对矩通常仍允许多种联合分布。若只给定这些矩，任一相容的正确性向量分布均可实现。取 $X=Z$、$Y=1$，并令 $f_i(X)=X_i$ 即可。
+记 $Z=(Z_1,\ldots,Z_K)$，$\mathbf p=(p_1,\ldots,p_K)$。已知每个模型的总体准确率 $p_i$，并对部分模型对知道两者同时正确的概率 $q_{ij}=\Pr(Z_i=1,Z_j=1)=\mathbb E[Z_iZ_j]$。投票规则在观察测试样本之前选定。它所能保证的准确率，是所有与已知矩相容的联合分布下的最低准确率。这些界只用到已知矩。对任一相容分布，取 $X=Z$、$Y=1$ 并令 $f_i(X)=X_i$，就能构造出一组固定分类器，使其正确性指标服从该分布。
 
-我们先从边际和成对矩求等权多数票准确率的可达界，再允许权重随已查结果调整，研究何时继续查询仍可能提高保证。用联合状态概率建立的 moment LP 可给出事件概率的精确界~\cite{hailperin,ramachandra}，模型置换对称时还可利用 exchangeability 降维~\cite{dicecco}。加权投票可表示为 threshold function~\cite{freixas}。与这一问题相关的框架还有多数票的二阶 PAC-Bayesian bounds~\cite{germain,masegosa} 和基于矩的 distributionally robust optimization~\cite{delage}。
+第 1--3 节求等权多数票准确率的可达界。Moment LP 用联合状态的概率给出事件概率的精确界~\cite{hailperin,ramachandra}，对称情形可按模型置换降维~\cite{dicecco}。加权投票属于 threshold function~\cite{freixas}。相关工作利用成对信息界定投票风险~\cite{germain,masegosa}，也有研究在矩约束下优化最坏情形的表现~\cite{delage}。本文把获取成对信息的代价纳入问题。第 4--5 节研究查询结果如何影响权重选择，以及何时可以认证所选权重的准确率保证。
 
 \paragraph{独立基线}
 若各正确性指标相互独立，$S$ 服从 Poisson-binomial 分布。进一步设所有模型均有 $p_i=p$，则
@@ -55,7 +55,7 @@ With mutually independent correctness indicators of common mean $1/2<p<1$, major
  \min\!\left\{1,\frac{p(1-p)}{K(p-1/2)^2}\right\}\longrightarrow0.
  \label{eq:chebyshev}
 \end{equation}
-当 $p<1/2$ 时，$1-Z_i$ 仍相互独立，均值为 $1-p$。由于 $K$ 为奇数，取补恰好交换多数票的胜负，故由式~\eqref{eq:chebyshev} 得 $A_K^{\rm ind}(p)=1-A_K^{\rm ind}(1-p)\to0$。即使模型分别独立训练，它们在同一样本上的正确性指标仍可能相关。
+当 $p<1/2$ 时，$1-Z_i$ 仍相互独立，均值为 $1-p$。由于 $K$ 为奇数，取补恰好交换多数票的胜负，故由式~\eqref{eq:chebyshev} 得 $A_K^{\rm ind}(p)=1-A_K^{\rm ind}(1-p)\to0$。
 
 \section{仅知边际准确率时的 sharp bounds}
 以 $A_-(\mathbf p)$ 和 $A_+(\mathbf p)$ 分别表示在所有相容联合分布上 $A$ 的最小值和最大值。可行的概率向量构成非空紧多面体，因此两个端点均可达到。
@@ -83,7 +83,7 @@ With mutually independent correctness indicators of common mean $1/2<p<1$, major
 \begin{figure}[t]
  \centering
  \includegraphics[width=\linewidth]{task_b2/part2/results/worst_case_comparison.png}
-\caption{Independent accuracy and the sharp marginal-only guarantee as ensemble size varies. The left panel uses $p=.7$ and odd $K$. The right panel plots~\eqref{eq:equal} against $p$.}
+\caption{For $p=.7$, independent majority accuracy rises toward one while the sharp marginal-only guarantee falls toward $.4$ (left). For odd $K$, equation~\eqref{eq:equal} gives this guarantee over the full range of $p$ (right).}
  \label{fig:marginal-trends}
 \end{figure}
 
@@ -122,11 +122,11 @@ With mutually independent correctness indicators of common mean $1/2<p<1$, major
  \Pr(Z_i=1\mid B=-)=\sum_{k\in\mathbb Z}\int_0^1\mathbf1\{u+k\in I_i\}\,du
  =\int_{\mathbb R}\mathbf1\{t\in I_i\}\,dt=v_i^- ,
 \]
-最后一个等式利用了当 $k$ 遍历整数时，各区间 $[k,k+1)$ 恰好划分实数轴。整个 $[0,\mu)$ 内的格点数满足 $\lceil\mu-U\rceil\le\lceil\mu\rceil\le m-1$。因此仅正分支获胜，$A=\alpha$。由式~\eqref{eq:split}，混合后每个模型的边际也恰好恢复为原值。
+这些积分可合并，因为区间 $[k,k+1)$ 划分了实数轴。所得积分就是 $I_i$ 的长度。整个 $[0,\mu)$ 内的格点数满足 $\lceil\mu-U\rceil\le\lceil\mu\rceil\le m-1$。因此仅正分支获胜，$A=\alpha$。由式~\eqref{eq:split}，混合后每个模型的边际也恰好恢复为原值。
 
 \textbf{端点与上界。} 若 $\alpha=0$，取前缀 $j=K$ 即得 $\sum_i p_i\le m-1$，在上述格点构造中改用长度 $p_i$ 即可。若 $\alpha=1$，某个最大化前缀满足 $P_{j_*}=j_*$，故至少 $m$ 个模型的边际准确率为 1。当 $K$ 为奇数，对所有票取补恰好交换胜负，边际变为 $\mathbf1-\mathbf p$，从而得到式~\eqref{eq:unequal} 的上界。
 
-例如，$(.75,.75,.75)$ 和 $(.85,.85,.55)$ 的平均准确率相同，但固定等权多数票的 sharp lower bound 分别为 $.625$ 和 $.700$。后文将允许重新选择投票权重。
+例如，$(.75,.75,.75)$ 和 $(.85,.85,.55)$ 的平均准确率相同，但固定等权多数票的 sharp lower bound 分别为 $.625$ 和 $.700$。
 
 \section{成对矩下的多数票准确率界}\label{sec:pair-information}
 \paragraph{三个分类器}
@@ -137,18 +137,21 @@ $q=p^2+\rho p(1-p)$，$t=\Pr(Z_1=Z_2=Z_3=1)$。
  1-3p+3q-t,\qquad p-2q+t,\qquad q-t,\qquad t.
  \label{eq:triple-masses}
 \end{equation}
-例如 $\Pr(Z=(1,1,0))=q-t$，$\Pr(Z=(1,0,0))=p-2(q-t)-t$。交换模型编号即可得其余一票或两票正确的状态概率，再从 1 中减去这些状态的总质量与 $t$，即得 $\Pr(Z=(0,0,0))$。所有状态概率均非负，当且仅当
-\begin{align}
- t_-:=\max(0,2q-p)&\le t\le t_+:=\min(q,1-3p+3q),\label{eq:t-range}\\
- q_{\min}:=\max(0,p-1/3,2p-1)&\le q\le p.\label{eq:q-range}
-\end{align}
-比较第一行的上下端点，即得第二行的可行范围。换成相关系数，即 $\rho\in[(q_{\min}-p^2)/(p(1-p)),1]$。将多数票获胜的状态概率相加得 $A=3(q-t)+t$。该式随 $t$ 递减，故 $t_+$ 给出下限，$t_-$ 给出上限，由此得到
+例如，从 $q$ 中减去三票全对的概率，即得 $\Pr(Z=(1,1,0))=q-t$，进而有 $\Pr(Z=(1,0,0))=p-2(q-t)-t$。置换模型编号可得其他恰有一票或两票正确的状态概率。给定 $p,q$，八个状态的概率都非负，当且仅当
+\begin{equation}
+ t_-:=\max(0,2q-p)\le t\le t_+:=\min(q,1-3p+3q).\label{eq:t-range}
+\end{equation}
+存在具有这些 $p,q$ 的联合分布，当且仅当上述区间非空。比较 $t_-$ 和 $t_+$，得到 $q$ 的范围
+\begin{equation}
+ q_{\min}:=\max(0,p-1/3,2p-1)\le q\le p.\label{eq:q-range}
+\end{equation}
+换成相关系数，即 $\rho\in[(q_{\min}-p^2)/(p(1-p)),1]$。将多数票获胜的状态概率相加得 $A=3(q-t)+t$。该式随 $t$ 递减，故 $t_+$ 给出下限，$t_-$ 给出上限，由此得到
 \begin{equation}
  A_-(p,q)=\max(q,6p-3q-2),\qquad
  A_+(p,q)=\min(3q,2p-q).
  \label{eq:triple-bounds}
 \end{equation}
-式~\eqref{eq:triple-masses} 能达到两端及其间的每个值。取 $p=.7,\rho=0$，可达区间为 $[.73,.91]$，而相互独立时为 $.784$。因此，两两独立仍不足以确定准确率。当 $q=q_{\min}$ 或 $q=p$ 时，区间缩为一点。逐对可行且相关矩阵半正定，也不足以保证三模型联合可行。例如 $p=.5,\rho=-.4$ 给出的每对分布均合法，相关矩阵的特征值为 $1.4,1.4,.2$，但 $q=.15<1/6$，违反式~\eqref{eq:q-range}。当 $p=0,1$ 时相关系数无定义，应直接使用确定性的矩。
+取 $p=.7$、$\rho=0$，三个正确性指标两两独立，但三个模型同时正确的概率 $t$ 仍可变化。由式~\eqref{eq:triple-masses}，多数票准确率可取遍 $[.73,.91]$。若三者相互独立，则 $t=p^3$，多数票准确率为 $.784$。取 $q=q_{\min}$ 或 $q=p$ 时，区间缩为一点。式~\eqref{eq:q-range} 还可检验各对给定的矩能否同时实现。例如 $p=.5,\rho=-.4$ 时，每一对都有合法的分布，相关矩阵的特征值为 $1.4,1.4,.2$，但 $q=.15$ 低于可行下限 $1/6$。当 $p=0,1$ 时，正确性指标取确定值。
 
 \paragraph{一般 moment LP 与精确对称降维}
 对 $z\in\{0,1\}^K$，记 $x_z=\Pr(Z=z)$。设 $Q$ 为已知成对矩的模型对集合，$y=(q_{ij})_{(i,j)\in Q}$ 为相应的观测值。与这些信息相容的联合分布构成集合
@@ -160,9 +163,9 @@ $q=p^2+\rho p(1-p)$，$t=\Pr(Z_1=Z_2=Z_3=1)$。
 \end{equation}
 令 $c_z=\mathbf 1\{\sum_i z_i\ge m\}$，则准确率的 sharp bounds 分别为
 $\min_{x\in\mathcal P}c^\top x$ 和 $\max_{x\in\mathcal P}c^\top x$。
-可行向量与相容的联合分布一一对应，因此优化给出精确界。未观测的模型对不施加约束。若输入矩彼此矛盾，$\mathcal P$ 为空。对于非退化边际，pair moment 与相关系数的关系为
+每个可行的 $x$ 都对应一个联合分布，若 $\mathcal P$ 为空，则给定的矩彼此矛盾。当 $0<p_i,p_j<1$ 时，成对矩与相关系数满足
 $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
-添加与已知矩相容的约束会缩小可行集，使下界只能上升或持平，上界只能下降或持平。直接改变某个相关系数时，新旧可行集则未必有包含关系。
+每增加一个相容的成对矩，就给 $\mathcal P$ 增加一个约束，因此准确率区间只会缩小或保持不变。
 
 当 $K\ge3$、所有 $p_i=p$ 且每一对都满足 $q_{ij}=q$ 时，可用正确票数的概率 $\Pr(S=s)$（$s=0,\ldots,K$）替代状态概率 $x$。这些概率满足
 \begin{equation}
@@ -174,14 +177,14 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
  \end{aligned}
  \label{eq:count-lp}
 \end{equation}
-对任一可行联合分布，取所有模型编号置换后的平均，既保留各矩，也保留等权投票的目标值。反过来，按任意满足式~\eqref{eq:count-lp} 的票数分布抽取 $S$。给定 $S=s$，均匀选出 $s$ 个模型作为正确模型，则单模型与双模型同时正确的概率分别为 $\mathbb E[S]/K$ 和 $\mathbb E[S(S-1)]/[K(K-1)]$。因此变量数从 $2^K$ 减至 $K+1$。降维依赖于已知信息和目标在模型置换下保持不变。
+对任一相容联合分布，$S=\sum_iZ_i$ 且 $S(S-1)=\sum_{i\ne j}Z_iZ_j$，故票数分布满足上述约束。反过来，按任意满足式~\eqref{eq:count-lp} 的分布抽取 $S$。给定 $S=s$，均匀选出 $s$ 个正确模型。一个指定模型入选的条件概率为 $s/K$，一对指定模型同时入选的条件概率为 $s(s-1)/[K(K-1)]$。对 $S$ 取期望，由式~\eqref{eq:count-lp} 分别得到 $p$ 和 $q$。这样得到的多数票准确率为 $\Pr(S\ge m)$，故只用 $K+1$ 个票数概率就能求出精确上下界。
 
 若各模型的边际准确率同为 $1/2<p<1$ 且两两协方差为零，则 $\operatorname{Var}(S)=Kp(1-p)$。Chebyshev 不等式对每个相容分布都给出 $1-A\le p(1-p)/[K(p-1/2)^2]$，故最坏准确率趋于 1。有限 $K$ 下，精确下界仍可下降。取 $p=.7$，由票数 LP~\eqref{eq:count-lp} 求得 $K=3,5$ 时的下界分别为 $.73$ 和 $.70$。对固定的 $0<\rho\le1$，以概率 $\rho$ 令所有模型共用一个 Bernoulli$(p)$ 指标，其余情形下令各指标相互独立。所得分布的共同相关系数为 $\rho$，多数票准确率趋于 $1-\rho(1-p)<1$。
 
-取 $K=7$ 和 $p_i=.55+.05(i-1)$。以概率 $.65$ 采用独立投票，以概率 $.35$ 取同一个在 $[0,1)$ 上均匀分布的 $U$ 并令 $Z_i=\mathbf1\{U<p_i\}$，得到 $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$。只知边际、再查六个相邻模型对、查全 21 对时，多数票准确率区间的宽度依次为 $.525$、$.502333$ 和 $.381042$。这里始终采用等权投票。若权重也可随观测调整，还需判断一对新信息能否改变投票选择。
+取 $K=7$ 和 $p_i=.55+.05(i-1)$。以概率 $.65$ 采用独立投票，以概率 $.35$ 取同一个在 $[0,1)$ 上均匀分布的 $U$ 并令 $Z_i=\mathbf1\{U<p_i\}$，得到 $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$。只知边际、再查六个相邻模型对、查全 21 对时，多数票准确率区间的宽度依次为 $.525$、$.502333$ 和 $.381042$。
 
 \section{用部分成对信息认证加权投票的准确率保证}\label{sec:query-weights}
-三个模型的准确率均为 $.70$ 时，单选一个模型可保证 $.70$。若三对的 $q_{ij}$ 均为 $.49$，由式~\eqref{eq:triple-bounds}，等权多数票可保证 $.73$，其确切准确率仍未知。如果每查一对都要付费，怎样用尽可能低的成本选出权重，并证明其准确率保证已接近查全时的最优值？
+仍取三个准确率均为 $.70$ 的模型。只知边际时，由式~\eqref{eq:equal}，等权多数票只能保证 $.55$，单选一个模型可保证 $.70$。若查得三对均有 $q_{ij}=.49$，由式~\eqref{eq:triple-bounds}，多数票的保证升至 $.73$。那么，需要查多少对，才能选定权重，并确认其保证已接近查全时的最优值？
 
 对 $K\ge1$ 个模型，取权重 $w\in\Delta_K:=\{w\ge0:\sum_iw_i=1\}$。在一个样本上，$Z_i$ 表示模型 $i$ 是否判对，正确票的总权重为 $S_w=w^\top Z$。$S_w>1/2$ 时投票正确，平票计错。给定式~\eqref{eq:polytope} 中非空的相容联合分布集合 $\mathcal P$，权重 $w$ 能保证的准确率及其最优值为
 \begin{equation}
@@ -198,19 +201,19 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
 令 $\mathcal E=\{(i,j):1\le i<j\le K\}$，记 $V_Q(y)=V(\mathcal P_Q(y))$、$V_{\rm full}(\mathbf q)=V(\mathcal P_{\mathcal E}(\mathbf q))$。这里的全信息指全部成对矩。对每个可实现的严格多数投票规则 $g_w$，在式~\eqref{eq:polytope} 上求其最低准确率，再取最低准确率最大的规则。由于 $\{0,1\}^K$ 上的获胜状态集有限，搜索也是有限的。在权重单纯形内作足够小的扰动，可以避开有限个平票超平面并保留所有原先严格获胜的状态，因此求最大值时只需考虑无平票规则。
 
 \paragraph{最低成本认证（问题 $\mathrm R$）}
-在查询历史 $\eta=(\mathbf p,Q,y)$ 下，查询尚未观测的 $e\in\mathcal E\setminus Q$，支付 $G(Q,e)>0$，得到其精确总体矩。记 $\mathcal C_Q(y)$ 为 $\mathcal P_Q(y)$ 中各联合分布所能产生的完整成对矩向量集合。返回达到 $V_Q(y)$ 的权重所需的停止条件为
+在查询历史 $\eta=(\mathbf p,Q,y)$ 下，查询尚未观测的 $e\in\mathcal E\setminus Q$，支付 $G(Q,e)>0$，得到其精确总体矩。记 $\mathcal C_Q(y)$ 为 $\mathcal P_Q(y)$ 中各联合分布所能产生的完整成对矩向量集合。给定容差 $\varepsilon\ge0$，一旦满足下式，即可返回达到 $V_Q(y)$ 的权重
 \begin{equation}
  U_Q(y):=\max_{\mathbf q\in\mathcal C_Q(y)}V_{\rm full}(\mathbf q),\qquad
  \Gamma_Q(y):=U_Q(y)-V_Q(y)\le\varepsilon .
  \label{eq:query-stop}
 \end{equation}
-停止时一并报告权重及其准确率保证 $V_Q(y)$。对每一种可行补全，查全后的最优保证至多比这个报告值高 $\varepsilon$。新增观测只会缩小补全集合并提高或维持 $V_Q(y)$，因此已经成立的证书始终有效。固定 $\mathbf p$ 和完整成对矩的分布 $\nu$。设策略 $\pi$ 查询 $\tau$ 次后停止，从 $t=0$ 开始计数，$Q_t$ 为查询 $e_t$ 前的已查集合。总成本及最小平均成本为
+对每个可行补全 $\mathbf q$，都有 $V_Q(y)\le V_{\rm full}(\mathbf q)\le U_Q(y)$。因此，$\Gamma_Q$ 表示查全所有模型对后，当前保证最多还能提高多少。新观测缩小补全集合，并使当前保证提高或持平，所以 $\Gamma_Q$ 单调不增。固定 $\mathbf p$ 以及完整成对矩向量的分布 $\nu$。设策略 $\pi$ 共查询 $\tau$ 次，$Q_t$ 为查询 $e_t$ 前已知的模型对集合。总成本和最小平均成本为
 \begin{equation}
  C_\pi=\sum_{t=0}^{\tau-1}G(Q_t,e_t),\qquad
  C_\nu^\star=\inf_{\pi}\mathbb E_{\nu,\pi}[C_\pi],
  \label{eq:query-cost}
 \end{equation}
-其中策略从 $Q=\varnothing$ 开始，停止时满足式~\eqref{eq:query-stop}。平均成本按 $\nu$ 计算，证书则对包括 $\nu$ 支持集以外的所有可行补全有效。最坏成本对所有可行输入及策略的随机选择取上确界。取 $G\equiv1$ 时，成本即为查询次数。
+策略从 $Q=\varnothing$ 开始，按式~\eqref{eq:query-stop} 停止。平均成本按 $\nu$ 加权，准确率保证则对每个可行补全成立。最坏成本对全部可行输入和策略的随机选择取上确界。单位成本下，总成本就是查询次数。
 
 \subsection{任意边际准确率下三个模型的最优权重}\label{sec:three-queries}
 记 $D=\{i:Z_i=0\}$ 为在一个样本上出错的模型集合。令 $r_i=1-p_i$，$R=\sum_{i=1}^3r_i$，$r_\star=1-p_\star$，并记 $(x)_+=\max(x,0)$。由于边际已知，查询 $q_{ij}$ 也就确定了两模型同时出错的概率
@@ -220,7 +223,7 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
 \end{equation}
 用 $ij$ 简记模型对 $(i,j)$，令 $b_Q=\sum_{ij\in Q}d_{ij}$ 为已查模型对的共同错误概率之和，$b=b_{\mathcal E}$ 为三对的总和。对任意可行的查询历史 $(Q,y)$，最优准确率保证为
 \begin{equation}
- V(\mathcal P_Q(y))=
+ V_Q(y)=
  \begin{cases}
  p_\star & |Q|<3,\\
  \max\{p_\star,\,1-b\} & Q=\mathcal E .
@@ -247,27 +250,44 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
 \end{equation}
 给定的矩可行当且仅当 $u_-\le u_+$。在 $b$ 中，恰有两票错计一次，三票全错计三次，故多数票准确率为 $1-b+2u$。分别代入 $u_-$ 和 $u_+$ 就得到其可达区间，将式~\eqref{eq:triple-bounds} 推广到不等边际和不等成对矩。若 $u_-=0$，多数票保证 $1-b$。若 $u_->0$，在下端点处，至少有一个模型单独出错的概率为零。只要该模型出错，多数票就错，故多数票的准确率下界至多为 $p_\star$。由此得到式~\eqref{eq:three-value}。查全后，等权多数票的保证严格超过最强单模型，当且仅当 $b<r_\star$。具体地，若只剩模型对 $e$ 未查，实测该对后，最优保证相对 $p_\star$ 的提升恰为 $(r_\star-b_Q-d_e)_+$。
 
-\subsection{三模型的停止条件与最优查询顺序}\label{sec:three-query-policy}
-当 $K=3$ 且 $Q$ 未查全时，式~\eqref{eq:query-stop} 中的差值可显式写为
+\subsection{何时停止，下一对查谁}\label{sec:three-query-policy}
+只要三对还没查全，单选准确率最高的模型就能保证 $p_\star$。是否值得再查，取决于等权多数票最多还能把这个保证提高多少。先把三个准确率排成 $p_{(1)}\ge p_{(2)}\ge p_{(3)}$。在尚未查询时，查全后最多能提高
+\begin{equation}
+ \Gamma_\varnothing=\min\{1-p_{(1)},\, (p_{(2)}+p_{(3)}-1)_+\}.
+ \label{eq:three-initial-gap}
+\end{equation}
+若 $\Gamma_\varnothing\le\varepsilon$，直接返回最强单模型。否则令 $h=r_\star-\varepsilon$。每查一对，就把观测到的共同错误概率 $d_{ij}$ 加进累计值 $b_Q$。在三对尚未查全时，若 $b_Q<h$ 就继续查，若 $b_Q\ge h$ 就停止并返回最强单模型。已知的错误重叠越多，多数票可能带来的提升就越小。若查全三对，则由式~\eqref{eq:three-value} 选权重。$b<r_\star$ 时取等权多数票，否则单选最强模型。
+
+在任一未查全的历史上，当前保证与所有可行补全中最优保证的最大差距为
 \begin{equation}
  \Gamma_Q(y)=\bigl(r_\star-\max\{b_Q,R-1\}\bigr)_+ .
  \label{eq:three-gap}
 \end{equation}
-首先，$b\ge b_Q$。一次若有 $k$ 个模型出错，就有 $\binom{k}{2}\ge k-1$ 个模型对同时出错，取期望得 $b\ge R-1$。令 $\beta=\max\{b_Q,R-1\}$。若 $\beta\ge r_\star$，由式~\eqref{eq:three-value}，每种补全的最优保证都是 $p_\star$。若 $\beta<r_\star$，可构造 $b=\beta$ 的补全。令三票全错的概率为零，在每个已查模型对的双错状态 $\{i,j\}$ 上放置质量 $d_{ij}$，将剩余的双错质量 $\beta-b_Q$ 全部分给任一未查模型对。对每个模型 $i$，已分配给其错误事件的质量至多为 $\beta<r_\star\le r_i$，用单错状态补足 $r_i$ 即可。最后给全对状态分配 $1-R+\beta\ge0$。这个联合分布既保留已有回答，也达到式~\eqref{eq:three-gap} 的差值。
+\paragraph{阈值为何精确}
+对每个可行补全，都有 $b\ge b_Q$。若一次有 $k$ 个模型出错，就有 $\binom{k}{2}\ge k-1$ 个模型对同时出错，取期望得 $b\ge R-1$。记 $\beta=\max\{b_Q,R-1\}$。若 $\beta\ge r_\star$，则由式~\eqref{eq:three-value}，每种补全的最优保证都是 $p_\star$。若 $\beta<r_\star$，可以构造一个 $b=\beta$ 的补全。令三票全错的概率为零，给每个已查模型对的双错状态分配质量 $d_{ij}$，把剩余的双错质量 $\beta-b_Q$ 全部分给任一未查模型对。每个模型已分到的错误质量至多为 $\beta<r_\star\le r_i$，用单错状态补足其边际即可。全对状态分得 $1-R+\beta\ge0$。这就得到式~\eqref{eq:three-gap}。取 $Q=\varnothing$，再代入 $r_\star-(R-1)=p_{(2)}+p_{(3)}-1$，即得式~\eqref{eq:three-initial-gap}。
 
-\paragraph{最坏查询次数}
-把准确率排成 $p_{(1)}\ge p_{(2)}\ge p_{(3)}$。由于 $r_\star-(R-1)=p_{(2)}+p_{(3)}-1$，由式~\eqref{eq:three-gap} 得到首次查询前的最大可能提升
-\begin{equation}
- \Gamma_\varnothing=\min\{1-p_{(1)},\ (p_{(2)}+p_{(3)}-1)_+\}.
- \label{eq:three-initial-gap}
-\end{equation}
-要求精确认证（$\varepsilon=0$）时，零次查询足够，当且仅当 $p_{(1)}=1$ 或 $p_{(2)}+p_{(3)}\le1$。对任意 $\varepsilon\ge\Gamma_\varnothing$，直接返回最强单模型就满足式~\eqref{eq:query-stop}，查询次数为零。否则令 $h=r_\star-\varepsilon$，此时 $h>\max(0,R-1)$。由式~\eqref{eq:three-gap}，在尚未查全时，可以返回最强单模型当且仅当 $b_Q\ge h$。三对查全后，若 $b<r_\star$ 就选等权多数票，否则选最强单模型。上述构造在 $Q=\varnothing$ 时给出 $b=\max(0,R-1)<h$ 的输入。在这个输入上，任何尚未查全的前缀都满足 $b_Q<h$，所以任何有效策略都必须查询三次。综上，在全部可行输入上，最优最坏查询次数只能是零或三，容差等于分界值时零次即可。
+当 $\varepsilon<\Gamma_\varnothing$ 时，$h>\max(0,R-1)$，所以未查全时式~\eqref{eq:three-gap} 给出的停止条件恰为 $b_Q\ge h$。上述构造在 $Q=\varnothing$ 时给出一个 $b=\max(0,R-1)<h$ 的输入，其任一真子集都满足 $b_Q\le b<h$，因而必须查全三对。综上，最优最坏查询次数在这一情形下为三，否则为零。当 $\varepsilon=0$ 时，零次查询足够的条件是 $p_{(1)}=1$ 或 $p_{(2)}+p_{(3)}\le1$。
 
-\paragraph{权重已确定，保证值仍待认证}
-设 $p_i=3/4$，且已知 $d_{12}=d_{13}=0$。多数票恰在模型 2 和 3 同时出错时判错。两者各自的错误集合均占总体的 $1/4$，都位于模型 1 判对的样本中，重叠大小可取 $d_{23}\in[0,1/4]$ 中的任意值。由式~\eqref{eq:three-value}，每种补全下，等权多数票均达到最优值 $1-d_{23}$，因此两次查询后就可选定权重。此时能保证的准确率只有 $3/4$，而一种补全可使准确率达到 1。只要 $\varepsilon<1/4$，式~\eqref{eq:query-stop} 就要求再查最后一对。
+有时权重已经选定，保证值仍需查询才能确定。例如 $p_i=3/4$ 且 $d_{12}=d_{13}=0$ 时，等权多数票在每种补全下都最优，且恰在模型 2、3 同时出错时判错。两者的错误集合都在模型 1 判对的区域中，重叠可取 $d_{23}\in[0,1/4]$ 内的任意值。查全时的最优保证为 $1-d_{23}$，所以当前 $V_Q=3/4$、$U_Q=1$。容差小于 $1/4$ 时仍须查最后一对。
 
-\paragraph{最小平均查询次数}
-考虑最坏需要三次查询的情形，取单位成本，设完整成对矩向量服从 $\nu$。若第一对 $e$ 返回 $\delta<h$，接着查询 $f$，则需要第三次查询当且仅当 $d_f<h-\delta$。因此式~\eqref{eq:query-cost} 中的最小平均成本满足
+\paragraph{根据第一问选择第二问}
+取 $\mathbf p=(.80,.60,.50)$、$\varepsilon=0$，此时 $h=.20$。三个输入等可能，其共同错误概率 $(d_{12},d_{13},d_{23})$ 依次为 $(.05,.15,0)$、$(.15,0,.05)$、$(0,0,.10)$，均可在式~\eqref{eq:three-u-range} 中取 $u=0$ 实现。图~\ref{fig:three-query-tree} 从模型对 $12$ 查起。若 $d_{12}=.05$，第二问查 $13$，再加 $.15$。若 $d_{12}=.15$，第二问查 $23$，再加 $.05$。两条分支都在两问后达到阈值 $.20$，返回模型 1。
+
+% Keep the decision tree between its worked example and the mean-cost formula.
+\begin{center}
+\begin{minipage}{\linewidth}
+ \makeatletter\def\@captype{figure}\makeatother
+ \centering
+ \includegraphics[width=\linewidth]{task_b2/research_extension/figures/three_model_query_tree.pdf}
+ \caption{Optimal query tree for three equally likely inputs at $\varepsilon=0$. Arrows give joint errors. Each node shows $(V_Q,U_Q)$, the current guarantee and the best full-information value still possible. A branch stops when the two agree.}
+ \label{fig:three-query-tree}
+\end{minipage}
+\end{center}
+
+若 $d_{12}=0$，则依次查 $13$ 和 $23$，得到 $0$ 和 $.10$。尽管第一问返回零就能在先验中认出该输入，它的任一真子集都达不到阈值 $.20$，所以仍须查全。此时 $b=.10$，选等权多数票可保证 $.90$。这棵树在三个输入上分别查 $2,2,3$ 次，且没有一个输入能在第一问后停止。固定顺序的前两问至多能在一个输入上凑足 $.20$，顺序 $12,13,23$ 分别查 $2,3,3$ 次。因此自适应策略与固定顺序的最优平均次数分别为 $7/3$ 和 $8/3$。在同一先验上训练的 tabular Q-learning~\cite{watkins} 也达到 $7/3$（附录~\ref{app:query-evidence}）。
+
+\paragraph{一般先验下的平均查询次数}
+仍取单位查询成本和 $\varepsilon<\Gamma_\varnothing$，令完整输入服从任意分布 $\nu$。若首问 $e$ 得到 $d_e=\delta<h$，就选一个最不容易触发第三问的模型对 $f$。只有当 $d_f<h-\delta$ 时才需要第三问。对 $\nu$ 下几乎处处的首问回答，记这一条件概率的最小值为 $\ell_e(\delta)$，则
 \begin{equation}
  \begin{aligned}
  \ell_e(\delta)&=\min_{f\in\mathcal E\setminus\{e\}}\Pr_\nu(d_f<h-\delta\mid d_e=\delta),\\
@@ -275,39 +295,26 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
  \end{aligned}
  \label{eq:three-mean}
 \end{equation}
-条件概率只需对 $\nu$ 下几乎处处的回答定义。
-三项依次对应第一、第二、第三次查询的平均成本。若 $\delta\ge h$，由于 $d_f\ge0$，上式中的条件概率为零。先选使第二行取到最小值的 $e$，需要继续时，再根据回答选使第一行取到最小值的 $f$。两步均只需在有限个选项中比较，故该策略达到最小平均次数。固定顺序预先选定第一对 $e$ 和第二对 $f$。需要第二次查询的条件是 $d_e<h$，需要第三次的条件是 $d_e+d_f<h$，故其最小平均次数为
+三项分别计入首问的成本、需要第二问的概率和仍需第三问的概率。若 $\delta\ge h$，则因共同错误概率非负而有 $\ell_e(\delta)=0$。若事先固定前两对 $e,f$，最优平均次数为（推导见附录~\ref{app:query-evidence}）
 \begin{equation}
  C_{\nu,\mathrm{fixed}}^\star
  =1+\min_{e\ne f}\bigl\{\Pr_\nu(d_e<h)+\Pr_\nu(d_e+d_f<h)\bigr\}.
  \label{eq:three-fixed-mean}
 \end{equation}
 
-\paragraph{为什么第二问取决于第一问}
-取 $\mathbf p=(.80,.60,.50)$ 和 $\varepsilon=0$。三个等可能输入的共同错误概率 $(d_{12},d_{13},d_{23})$ 分别为 $(.05,.15,0)$、$(.15,0,.05)$、$(0,0,.10)$。它们均可在式~\eqref{eq:three-u-range} 中取 $u=0$ 实现。第一个输入中，两问达到阈值 $h=.20$ 的唯一方式是查 $12$ 和 $13$。第二个输入则须查 $12$ 和 $23$。先查 $12$，就能根据回答选中下一对（图~\ref{fig:three-query-tree}）。
-
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=\linewidth]{task_b2/research_extension/figures/three_model_query_tree.pdf}
- \caption{Optimal query tree on three equally likely inputs. Arrows give the observed joint error. Each node shows the current guarantee $V_Q$ and the highest compatible full-information optimum $U_Q$, in that order. The policy stops when they agree.}
- \label{fig:three-query-tree}
-\end{figure}
-
-第一问回答为零，就能在给定先验中认出第三个输入。即使第二问也得到零，认证仍须考虑所有可行的 $d_{23}$。模型 2、3 的错误事件分别占总体的 $.40$ 和 $.50$，都落在模型 1 判对的 $.80$ 内，重叠大小可取 $[.10,.40]$ 中的任意值。若 $d_{23}=.10$，多数票保证 $.90$。若为 $.30$，单选模型 1 最优，保证为 $.80$。第三个输入上任意未查全的子集均满足 $b_Q<h$，故三问缺一不可。查询树在三个输入上依次查 $2,2,3$ 次。固定顺序至多能在前两个输入中的一个上提前停止，顺序 $12,13,23$ 依次查 $2,3,3$ 次。两种策略的最优平均次数分别为 $7/3$ 和 $8/3$。同一先验上训练的 tabular Q-learning~\cite{watkins} 也达到 $7/3$（附录~\ref{app:query-evidence}）。
-
 \section{五模型查询策略的泛化能力}\label{sec:five-queries}
-设五个模型的准确率均为 $.75$。隐藏三元组内部有 $d_{ij}=0$，其余模型对有 $d_{ij}=1/12$。查询返回 $q_{ij}=1/2$ 即表示 $d_{ij}=0$，从而确定三元组的两个成员。当 $0\le\varepsilon<1/8$ 且十个位置等可能时，最优自适应策略平均查 $5.1$ 次，最佳固定顺序查 $7.6$ 次（附录~\ref{app:five-details}）。在此容差范围内，同一任务族推广到 $K\ge3$ 时，最优最坏次数为 $\lfloor K^2/4\rfloor+1$（附录~\ref{app:general-queries}）。取 $\varepsilon=.01$，Graph DQN 在一次训练中对同样十个位置取得的开发集均值为 $5.2$ 次~\cite{double-dqn,graph-query-dev}。下面考察策略在新依赖结构上的表现。
+设五个模型的准确率均为 $.75$。某个隐藏三元组内部的三对模型均有 $d_{ij}=0$，其余对均有 $d_{ij}=1/12$。查得三个零后，便可确认三者中至少两个判对的概率为 1，给它们各 $1/3$ 的权重即可保证投票正确。查到第一个零即可确定两个成员，接下来只需针对第三个成员发问。十个位置等可能且 $0\le\varepsilon<1/8$ 时，固定顺序平均最少查 $7.6$ 次，自适应查询只需 $5.1$ 次。对隐藏位置取最坏情况，最优策略最多查七次，推广至 $K\ge3$ 时为 $\lfloor K^2/4\rfloor+1$（附录~\ref{app:five-details}、\ref{app:general-queries}）。如果连错误机制也未知，自适应查询还能省多少次？
 
 \paragraph{任务和评估}
-取 $\mathbf p=(.70,.725,.75,.80,.85)$ 和 $\varepsilon=.01$。四类机制在 120 个等概率样本上生成嵌套错误、随机错误、互补三元组或组内嵌套错误（附录~\ref{app:query-evidence}）。依次抽取 96 个训练、32 个验证和 64 个测试任务，各集合内四类等额。遇到已抽到的完整矩向量则重新抽取。训练时可用全部机制，也可每折留出一类，使用 72 个任务训练、24 个调参、16 个测试。两种评估使用相同的 64 个测试任务，策略看不到机制标签。
+取 $\mathbf p=(.70,.725,.75,.80,.85)$ 和 $\varepsilon=.01$。每个合成任务在 120 个等概率结果上定义各模型的错误事件，分别由嵌套、随机、互补三元组或组内嵌套机制生成（附录~\ref{app:query-evidence}）。查询直接返回该分布的精确成对矩。依次抽取 96 个训练、32 个验证和 64 个测试任务，各集合内四类等额。遇到已抽到的完整矩向量则重新抽取。训练时可用全部机制，也可每折留出一类，使用 72 个任务训练、24 个调参、16 个测试。两种评估使用相同的 64 个测试任务，策略看不到机制标签。
 
 \paragraph{如何选择下一对}
-在训练任务 $a$ 上，记 $h_a(B)$ 为包含 $B$ 的最短证书所需的查询数。训练任务的共同错误概率与已查结果越接近，其核权重 $\lambda_a(\eta)$ 越大。近邻策略查询
+训练任务 $a$ 的全部回答已知。对一组模型对 $B$，记 $h_a(B)$ 为包含 $B$ 且足以在该任务上完成认证的最小集合大小。近邻策略尝试加入每个候选模型对，比较加入后各训练任务的 $h_a$。已查模型对的共同错误概率越接近当前观测，该训练任务的核权重 $\lambda_a(\eta)$ 就越大。下一次查询选择
 \begin{equation}
  e^\star\in\arg\min_{e\in\mathcal E\setminus Q}\sum_a \lambda_a(\eta)\,h_a(Q\cup\{e\}) .
  \label{eq:neighbor-query}
 \end{equation}
-在新任务上，masked Double DQN 用多层感知机（MLP）估计动作价值~\cite{double-dqn}。Triangle 根据三模型投票可能获得的保证提升来选边。所有策略都按式~\eqref{eq:query-stop} 停止，固定顺序也允许提前停止，并在全部 $10!$ 种排列中择优。评分与认证算法见附录~\ref{app:query-evidence} 和~\ref{app:ten-witness}。
+在新任务上，masked Double DQN 用多层感知机（MLP）估计动作价值~\cite{double-dqn}。Triangle 无需训练，根据三模型投票可能获得的保证提升来选边。所有策略都按式~\eqref{eq:query-stop} 停止，固定顺序也允许提前停止，并在全部 $10!$ 种排列中择优。评分与认证算法见附录~\ref{app:query-evidence} 和~\ref{app:ten-witness}。
 
 \begin{table}[htbp]
  \centering
@@ -316,12 +323,10 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
  \HeldoutQueryTable
 \end{table}
 
-在一个测试任务上，近邻依次查询 $14,34,45,23,13,12,25,15$。最后三问给出 $d_{12}=d_{25}=d_{15}=0$。模型 $1,2,5$ 每次至多一个出错，故权重 $w=(1/3,1/3,0,0,1/3)$ 的准确率保证为 1，且 $V_Q=U_Q=1$。策略在第八问首次满足停止条件（附录~\ref{app:query-evidence}）。
+用四类机制训练后，近邻在一个互补三元组测试任务上依次查询 $14,34,45,23,13,12,25,15$。第七问后，认证差距仍至少为 $.05$。第八问确认 $d_{15}=0$，与已知的 $d_{12}=d_{25}=0$ 合在一起，说明模型 $1,2,5$ 两两不会同时出错。三者各赋权 $1/3$，就得到 $V_Q=U_Q=1$（附录~\ref{app:query-evidence}）。若在训练时留出这类机制，近邻在同一任务上要查满十对。
 
 \paragraph{平均查询次数}
-两种评估的验证集均选中近邻策略（表~\ref{tab:heldout-queries}）。在同类机制的新实例上，相对训练最优固定顺序，近邻平均省 $0.3125$ 次查询，配对 bootstrap 的 95\% 区间为 $[0.11,0.52]$。相对 Triangle 平均省 $0.18$ 次，区间为 $[-0.10,0.45]$。整类留出时，相对训练最优固定顺序的平均节省为 $-0.0625$ 次，区间为 $[-0.30,0.16]$。留出互补三元组时，Triangle 平均查 $8.56$ 次，近邻查 $9.44$ 次。
-
-整类留出时，近邻在 14 个任务上各省一问，在另 10 个任务上合计多查 18 次（图~\ref{fig:paired-query-savings}）。
+五次拟合中，验证集均在近邻与 Double DQN 之间选中了近邻。表~\ref{tab:heldout-queries} 给出各策略的平均查询次数。用训练集最优固定顺序的次数减去近邻的次数，正值表示近邻节省查询。在已见机制上，平均节省 $.31$ 次（配对 bootstrap 的 95\% 区间为 $[.11,.52]$）。整类留出时，平均节省量为 $-.06$ 次（$[-.30,.16]$）。近邻在 14 个任务上各省一问，在另 10 个任务上合计多查 18 次（图~\ref{fig:paired-query-savings}）。整类留出也使训练任务数从 96 降到 72。与 Triangle 相比，近邻在已见机制上平均少查 $.18$ 次（$[-.10,.45]$）。在留出的 16 个互补三元组任务上，Triangle 平均查 $8.56$ 次，近邻查 $9.44$ 次。
 
 \begin{figure}[htbp]
  \centering
@@ -331,10 +336,8 @@ $q_{ij}=p_ip_j+\rho_{ij}\sqrt{p_i(1-p_i)p_j(1-p_j)}$。
 \end{figure}
 
 \paragraph{最坏查询次数}
-64 个测试任务中有 14 个必须查全十对。其中一个输入即使查全，单选模型 5 仍然最优。但漏查任一对，都存在一种相容补全，使某个三元组的保证比九对信息下的保证至少高 $1/60>.01$（附录~\ref{app:ten-witness}）。因此，任何满足式~\eqref{eq:query-stop} 的策略在该输入上都必须查十次。十次总是足够，故在给定边际和容差下，最坏查询次数恰为十。
+64 个测试任务中有 14 个必须查全十对。其中一个任务在查全后仍以单选模型 5 为最优。只要漏查任何一对，就存在一种相容补全，使某个三元组的保证比九对信息下的保证至少高出 $1/60>.01$（附录~\ref{app:ten-witness}）。因此，对这组边际和容差，在所有可行输入上，最优策略的最坏查询次数为十。实验中，学习查询顺序带来的平均节省出现在已见机制上，整类留出时未观察到这一优势。
 
-\paragraph{结论的适用范围}
-在已见机制的新实例上，近邻策略比训练集选出的最佳固定顺序更省查询。整类留出时，数据未显示明确优势。留出机制同时将训练任务数从 96 减至 72，两种变化的影响无法单独估计。本文的认证假设总体矩已知。若从样本估计矩，式~\eqref{eq:polytope} 的约束需计入抽样误差。
 
 \clearpage
 \begin{thebibliography}{10}
@@ -400,12 +403,12 @@ Training and validation records, 2026.
  d_{ij}=\begin{cases}0 & i,j\in T,\\ 1/12 & \text{其他情形}.\end{cases}
  \label{eq:hidden-triangle}
 \end{equation}
-相应的 $q_{ij}$ 为 $1/2$ 和 $7/12$。实测三条内部边均为零后，给 $T$ 内各模型权重 $1/3$ 即可保证准确率为 1。下面证明当 $0\le\varepsilon<1/8$ 时三条边都必须查询，并对十个可能位置求出最优次数。
+相应的 $q_{ij}$ 为 $1/2$ 和 $7/12$。实测三条内部边均为零后，给 $T$ 内各模型权重 $1/3$ 即可保证准确率为 1。当 $0\le\varepsilon<1/8$ 时，这三条边都是认证所必需的。
 
 \paragraph{为什么必须实测第三条边}
 对式~\eqref{eq:hidden-triangle}，令 $U$ 以概率 $3/4$ 取 $1/3$，其余时候取零。给定 $U=u$，$T$ 内每种单错状态的概率为 $u$，全对的概率为 $1-3u$。两个外部模型各以概率 $u$ 出错，它们在此条件下彼此独立，也与 $D\cap T$ 独立。因此每个模型的错误率为 $\mathbb E[U]=1/4$。$T$ 内各对从不同时出错，其余各对的共同错误概率为 $\mathbb E[U^2]=1/12$。
 
-设 $T=\{a,b,c\}$，内部边 $bc$ 未查。令 $U$ 以概率 $1/4$ 取 $1/2$，其余时候取 $1/6$，保留外部模型的条件分布。给定 $U=u$，令 $D\cap T$ 以概率 $u,u,1-2u$ 分别取 $\{a\},\{b,c\},\varnothing$。$U$ 的前两阶矩与原构造相同，只有 $d_{bc}$ 变为 $1/4$。在 $U=1/2$ 的分支上，$T$ 内的两种互补状态等可能，外部错误是独立的公平随机位，故 $Z$ 与 $\mathbf1-Z$ 条件同分布。由 $g_w(z)+g_w(\mathbf1-z)\le1$，任何权重的条件失败概率都至少为 $1/2$，总失败概率至少为 $(1/4)(1/2)=1/8$。原输入查全后的保证为 1，故当 $\varepsilon<1/8$ 时，式~\eqref{eq:query-stop} 要求实测三条零边。
+设 $T=\{a,b,c\}$，内部边 $bc$ 未查。令 $U$ 以概率 $1/4$ 取 $1/2$，其余时候取 $1/6$，保留外部模型的条件分布。给定 $U=u$，令 $D\cap T$ 以概率 $u,u,1-2u$ 分别取 $\{a\},\{b,c\},\varnothing$。$U$ 的前两阶矩与原构造相同，只有 $d_{bc}$ 变为 $1/4$。在 $U=1/2$ 的分支上，$T$ 内的两种互补状态等可能，外部错误是独立的公平随机位，故 $Z$ 与 $\mathbf1-Z$ 条件同分布。由 $g_w(z)+g_w(\mathbf1-z)\le1$，任何权重的条件失败概率都至少为 $1/2$，总失败概率至少为 $(1/4)(1/2)=1/8$。故在缺少 $bc$ 的历史上，$V_Q\le7/8$。原输入是一个保证为 1 的补全，给出 $U_Q=1$，从而 $\Gamma_Q\ge1/8>\varepsilon$。
 
 \paragraph{达到最优的查询策略}
 依次查 $12,34,35,45$ 直到首次得到零。这四条是 $\{1,2\}$ 和 $\{3,4,5\}$ 的全部组内边，每个三元组至少含一条。若首条零边是 $ab$（$a<b$），按编号递增尝试仍可能为第三个顶点的 $v$。先查 $av$，若为零，再实测 $bv$，确认后返回 $a,b,v$ 上的等权投票（图~\ref{fig:triangle-query-path}）。若回答排除了全部基准位置，可查完其余模型对再选择权重。
@@ -425,7 +428,7 @@ Training and validation records, 2026.
 
 \clearpage
 \section{隐藏三元组的查询次数界}\label{app:general-queries}
-将 $T$ 放在 $K\ge3$ 个模型中的任意三个位置，保留式~\eqref{eq:hidden-triangle}、$p_i=3/4$ 和 $0\le\varepsilon<1/8$。令 $\tau_\pi(T)$ 为满足式~\eqref{eq:query-stop} 的确定性策略 $\pi$ 在位置 $T$ 上的查询次数。本族内的最优最坏次数及 $T$ 均匀时的最优平均次数满足
+将 $T$ 放在 $K\ge3$ 个模型中的任意三个位置，保留式~\eqref{eq:hidden-triangle}、$p_i=3/4$ 和 $0\le\varepsilon<1/8$。令 $\tau_\pi(T)$ 为满足式~\eqref{eq:query-stop} 的确定性策略 $\pi$ 在位置 $T$ 上的查询次数。记 $W_K$ 为在全部隐藏位置上的最优最坏次数，$M_K$ 为位置 $T$ 均匀时的最优平均次数，则
 \begin{equation}
  W_K:=\min_\pi\max_{|T|=3}\tau_\pi(T)=\lfloor K^2/4\rfloor+1,\qquad
  M_K:=\min_\pi\mathbb E_T[\tau_\pi(T)]=\Theta(K^2).
@@ -433,7 +436,7 @@ Training and validation records, 2026.
 \end{equation}
 在附录~\ref{app:five-details} 的两种分布中，给定 $U$，令 $K-3$ 个外部模型各以概率 $U$ 出错，彼此独立，也与 $D\cap T$ 独立。于是每个外部模型的错误率为 $\mathbb E[U]=1/4$，任何含外部成员的模型对同时出错的概率为 $\mathbb E[U^2]=1/12$。在反例的 $U=1/2$ 分支上，外部模型各以概率 $1/2$ 出错，$Z$ 与 $\mathbf1-Z$ 仍然条件同分布。因此漏查内部边时，任何权重都可能至少以 $1/8$ 的概率失败。实测三条零边后，三元组的等权投票则保证全对。
 
-记 $N=\binom K2$。每次查询返回精确值，故同一模型对只需查一次。固定随机种子后，随机策略即为确定性策略。随机化所得的平均次数是这些策略平均次数的加权平均，最坏次数则涵盖所有种子。
+记 $N=\binom K2$。精确回答可复用，每条边只需查一次。随机策略的平均次数是固定各随机种子后所得均值的加权平均。最坏次数则对隐藏位置和随机种子共同取上确界。
 
 \paragraph{达到上界的策略}
 两组的大小分别为 $s=\lfloor K/2\rfloor$ 和 $t=\lceil K/2\rceil$。先查大小为 $s$ 的组，再查另一组，从共计 $H=\binom{s}{2}+\binom{t}{2}$ 条组内边中找出首条零边 $uv$。此时设尚有 $r$ 条组内边未查，与 $uv$ 不同组的顶点有 $b$ 个。第三个成员至多有 $b+\lfloor r/2\rfloor$ 个候选，因为每个同组候选都需保留连向 $u,v$ 的两条未查边，不同候选占用的边互不重合。对每个候选 $x$ 查 $ux$，若为零，再查 $vx$。确认该边也为零后，返回 $u,v,x$ 上的等权投票。若回答排除了所有基准位置，可查完剩余模型对再选权重。在基准输入上，总次数至多为

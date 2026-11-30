@@ -107,7 +107,7 @@ def paired_savings(path):
     bins = range(min(min(c) for c in counts), max(max(c) for c in counts) + 1)
     fig, axes = plt.subplots(1, 2, figsize=(5.5, 1.60), sharey=True)
     fig.subplots_adjust(left=.085, right=.985, top=.82, bottom=.28, wspace=.17)
-    for ax, panel, freq in zip(axes, ("New instance", "Held-out family"), counts):
+    for ax, panel, freq in zip(axes, ("Familiar families", "Held-out family"), counts):
         heights = [freq[b] for b in bins]
         colors = ["#a55d3b" if b < 0 else "#838b90" if b == 0 else BLUE for b in bins]
         bars = ax.bar(bins, heights, width=.70, color=colors, zorder=3)
