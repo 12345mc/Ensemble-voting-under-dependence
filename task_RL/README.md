@@ -41,3 +41,12 @@ $Py = 'task_RL/.venv/Scripts/python.exe'
 ```
 
 单个试验可通过 `task_RL/tools/train_coverage.py --variant coverage --seed 11` 恢复。恢复要求同一代码、架构、数据和训练设置。运行目录的 `status.json` 提供已提交的波次计数；对应的 `last.pt` 绑定回合账本前缀。
+
+## R03 混合经验
+
+R02 通过后，`build_offline.py` 将已核验的训练路径构造成固定分片，`verify_offline.py` 复查数据并独立重放。将命令实际起止 UTC 和退出状态分别记入 `build-offline.log` 和 `verify-offline.log`。保持单 CUDA 学习器时，可由 `run_r03.py --resume` 顺序运行缺失试验并录入验收。已有独立批次运行时，待其写盘后用 `run_r03.py` 收集验收。
+
+```powershell
+$Py = 'task_RL/.venv/Scripts/python.exe'
+& $Py -B -u task_RL/tools/run_r03.py
+```

@@ -1,0 +1,19 @@
+﻿Started 2026-11-30T23:30:55.8640806+00:00
+r03-uniform-11: 2000 offline updates at 42.4s
+r03-uniform-11: 4000 offline updates at 69.4s
+r03-uniform-11: 6000 offline updates at 96.4s
+r03-uniform-11: 8000 offline updates at 123.0s
+r03-uniform-11: 10000 offline updates at 149.8s
+r03-uniform-11 0: certified 384, mean 293/32, 10000 updates, unique 0
+r03-uniform-11 wave 10: queries 8105, updates 17108, unique tasks 896, elapsed 375.5s
+r03-uniform-11 wave 15: queries 13771, updates 22772, unique tasks 1536, elapsed 519.2s
+r03-uniform-11 wave 16: queries 14915, updates 23916, unique tasks 1536, elapsed 546.6s
+r03-uniform-11 wave 17: queries 16088, updates 25092, unique tasks 1536, elapsed 577.1s
+r03-uniform-11 wave 18: queries 17239, updates 26240, unique tasks 1536, elapsed 607.8s
+r03-uniform-11 wave 19: queries 18360, updates 27364, unique tasks 1536, elapsed 635.7s
+r03-uniform-11 wave 20: queries 19470, updates 28472, unique tasks 1536, elapsed 663.0s
+r03-uniform-11 wave 21: queries 19950, updates 28952, unique tasks 1536, elapsed 678.5s
+r03-uniform-11 wave 22: queries 19992, updates 28996, unique tasks 1536, elapsed 681.8s
+r03-uniform-11 wave 23: queries 20002, updates 29004, unique tasks 1536, elapsed 682.8s
+r03-uniform-11 20000: certified 384, mean 3445/384, 29004 updates, unique 1536
+Finished 2026-11-30T23:43:09.4102811+00:00 with exit 0

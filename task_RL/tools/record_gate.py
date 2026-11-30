@@ -8,7 +8,7 @@ from audit_inputs import save
 from rl_stage2.adapters.legacy import PROTOCOL_ID, digest, local_path, read_json
 
 
-def record(stage, *, scope, checks, inputs, outputs, blockers=(), next_action, research_outcome=None):
+def record(stage, *, scope, checks, inputs, outputs, blockers=(), next_action, research_outcome=None, subgates=None):
     if not checks:
         raise ValueError("A gate requires completed checks")
     number = int(stage.removeprefix("RG"))
@@ -31,5 +31,7 @@ def record(stage, *, scope, checks, inputs, outputs, blockers=(), next_action, r
     }
     if research_outcome is not None:
         gate["research_outcome"] = research_outcome
+    if subgates is not None:
+        gate["subgates"] = subgates
     save(Path("docs/gates") / f"{stage}.json", gate)
     print(json.dumps({"gate_id": stage, "status": status}))

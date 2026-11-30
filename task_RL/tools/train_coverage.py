@@ -143,6 +143,7 @@ class Trial:
             setattr(self, name, state[name])
         self.visits = Counter(state["visits"])
         self.families = Counter(state["families"])
+        self.restore_extras(state.get("trial_extras", {}))
         self.clock = perf_counter()
 
     def snapshot(self):
@@ -152,7 +153,8 @@ class Trial:
         state.update(kind="rl2-training", visits=dict(self.visits), families=dict(self.families),
                      seconds=self.elapsed(), learner=self.learner.state_dict(), replay=self.replay.state_dict(),
                      schedule=self.schedule.state_dict(), rng=self.rng.bit_generator.state,
-                     torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state(self.device))
+                     torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state(self.device),
+                     trial_extras=self.snapshot_extras())
         atomic_torch(self.last, state)
         self.status()
 
@@ -168,6 +170,23 @@ class Trial:
         tick = self.fit["update_every"]
         goal = (queries // tick - (self.warm + tick - 1) // tick + 1) * self.fit["updates_per_interval"]
         return min(self.budget["updates"], max(0, goal))
+
+    def restore_extras(self, extras):
+        if extras:
+            raise ValueError("Unexpected extra training state")
+
+    def snapshot_extras(self):
+        return {}
+
+    def update_until(self, target):
+        if self.storage is None:
+            self.storage = BatchGather(self.replay, self.batch, self.device)
+        loss = None
+        while self.learner.steps < target:
+            positions = self.rng.choice(len(self.replay), self.batch, replace=False)
+            loss = self.learner.update(self.storage.gather(positions))
+        torch.cuda.synchronize()
+        return loss
 
     def handle_wave(self, workers, milestone, ledger):
         count = min(workers.max_tasks, max(1, (milestone - self.queries) // 10))
@@ -195,20 +214,15 @@ class Trial:
         self.replay.extend([row for episode in episodes for row in episode.transitions])
         before = self.learner.steps
         start = perf_counter()
+        loss = None
         if len(self.replay) >= max(self.batch, self.warm):
-            if self.storage is None:
-                self.storage = BatchGather(self.replay, self.batch, self.device)
-            target = self.update_target(min(milestone, self.queries))
-            while self.learner.steps < target:
-                positions = self.rng.choice(len(self.replay), self.batch, replace=False)
-                loss = self.learner.update(self.storage.gather(positions))
-            torch.cuda.synchronize()
+            loss = self.update_until(self.update_target(min(milestone, self.queries)))
         seconds = perf_counter() - start
         rows[-1]["wave_accounting"] = {"queries": self.queries, "updates": self.learner.steps,
                                        "updates_this_wave": self.learner.steps - before, "rollout_seconds": rollout_seconds,
                                        "learner_seconds": seconds, "unique_tasks": len(self.visits),
                                        "exploration": exploration, "cpu_policy_version": self.wave,
-                                       "last_loss": float(loss) if before < self.learner.steps else None}
+                                       "last_loss": float(loss) if loss is not None else None}
         self.ledger_sizes[Path(ledger.name).name] = commit_rows(ledger, rows)
         self.snapshot()
         if self.wave % 10 == 0 or self.queries >= milestone or len(self.visits) == len(self.schedule.bank.tasks):

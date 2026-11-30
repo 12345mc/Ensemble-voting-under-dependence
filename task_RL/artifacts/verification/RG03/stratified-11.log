@@ -1,0 +1,20 @@
+﻿Started 2026-11-30T23:05:15.2844892+00:00
+r03-stratified-11: 2000 offline updates at 42.2s
+r03-stratified-11: 4000 offline updates at 68.2s
+r03-stratified-11: 6000 offline updates at 93.6s
+r03-stratified-11: 8000 offline updates at 118.8s
+r03-stratified-11: 10000 offline updates at 144.4s
+r03-stratified-11 0: certified 384, mean 3551/384, 10000 updates, unique 0
+r03-stratified-11 wave 10: queries 8158, updates 17160, unique tasks 896, elapsed 387.6s
+r03-stratified-11 wave 15: queries 13893, updates 22896, unique tasks 1536, elapsed 540.1s
+r03-stratified-11 wave 16: queries 15032, updates 24036, unique tasks 1536, elapsed 569.1s
+r03-stratified-11 wave 17: queries 16192, updates 25196, unique tasks 1536, elapsed 600.1s
+r03-stratified-11 wave 18: queries 17349, updates 26352, unique tasks 1536, elapsed 629.6s
+r03-stratified-11 wave 19: queries 18467, updates 27468, unique tasks 1536, elapsed 658.9s
+r03-stratified-11 wave 20: queries 19589, updates 28592, unique tasks 1536, elapsed 687.7s
+r03-stratified-11 wave 21: queries 19953, updates 28956, unique tasks 1536, elapsed 697.8s
+r03-stratified-11 wave 22: queries 19987, updates 28988, unique tasks 1536, elapsed 699.8s
+r03-stratified-11 wave 23: queries 19996, updates 29000, unique tasks 1536, elapsed 700.1s
+r03-stratified-11 wave 24: queries 20005, updates 29004, unique tasks 1536, elapsed 700.7s
+r03-stratified-11 20000: certified 384, mean 3479/384, 29004 updates, unique 1536
+Finished 2026-11-30T23:17:54.0451594+00:00 with exit 0
