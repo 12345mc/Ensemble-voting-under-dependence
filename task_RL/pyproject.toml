@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==78.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-stage2"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.4", "scipy==1.18.1", "torch==2.12.1", "filelock==4.2.4"]
+
+[tool.setuptools.packages.find]
+include = ["rl_stage2*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

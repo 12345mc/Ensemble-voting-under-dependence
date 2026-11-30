@@ -1,0 +1,10 @@
+.cache/
+.venv/
+artifacts/*
+!artifacts/imports/
+artifacts/imports/*
+!artifacts/imports/manifest.json
+!artifacts/verification/
+__pycache__/
+.pytest_cache/
+*.egg-info/
