@@ -7,12 +7,13 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../}}
-\title{Ensemble Voting under Dependence:\\Sharp Accuracy Bounds and Robust Weights}
+\title{Ensemble Voting under Dependence:\\Sharp Accuracy Bounds and the Cost of Pair Queries}
 \author{Group 09\\DSAA2011, Fall 2026}
 % Retain the official review layout, with the correct recipient on page one.
 \makeatletter
 \renewcommand{\@noticestring}{DSAA2011 course project. Task B, Project 2.}
 \makeatother
+\input{query_experiment_tables}
 \begin{document}
 \maketitle
 \input{report_body}
@@ -50,9 +51,31 @@ A.~R.~Masegosa, S.~S.~Lorenzen, C.~Igel, and Y.~Seldin.
 E.~Delage and Y.~Ye.
 \href{https://doi.org/10.1287/opre.1090.0741}{Distributionally robust optimization under moment uncertainty with application to data-driven problems}.
 \emph{Operations Research}, 58(3), 2010.
+\bibitem{mantel}
+W.~Mantel. Vraagstuk XXVIII. \emph{Wiskundige Opgaven}, 10, 60--61, 1907.
+\bibitem{watkins}
+C.~J.~C.~H. Watkins and P.~Dayan.
+\href{https://doi.org/10.1007/BF00992698}{Q-learning}.
+\emph{Machine Learning}, 8, 279--292, 1992.
+\bibitem{double-dqn}
+H.~van Hasselt, A.~Guez, and D.~Silver.
+\href{https://arxiv.org/abs/1509.06461}{Deep reinforcement learning with Double Q-learning}.
+\emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 30, 2094--2100, 2016.
+\bibitem{graph-query-dev}
+Group 09.
+\href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/b377641245ee04621ba5e65152210df8f9db91a8/task_extention/artifacts/verification/G06/reference.json}{Graph DQN development runs on finite-prior pair-query benchmarks}.
+Training and validation records, 2026.
 \end{thebibliography}
 
-\section*{Contribution and AI-use statements}
+\section*{Contribution and AI use}
 \paragraph{Contributions.} Group 09 will provide individual contribution statements before submission.
 \paragraph{AI use.} The project used OpenAI Codex for literature searches, mathematical exploration and proof review, implementation, verification, and manuscript editing. Cursor assisted with code, packaging, and drafting. The group is responsible for the submitted work.
+
+\clearpage
+\appendix
+\input{query_experiment_details}
+\clearpage
+\input{five_query_details}
+\clearpage
+\input{general_query_details}
 \end{document}

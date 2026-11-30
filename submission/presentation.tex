@@ -27,7 +27,7 @@
 \vspace*{17mm}
 \rule{\linewidth}{1.6pt}\par\vspace{2pt}
 {\fontsize{30}{34}\selectfont\bfseries Ensemble Voting under Dependence\par}
-{\fontsize{21}{25}\selectfont Sharp Accuracy Bounds and Robust Weights\par}
+{\fontsize{21}{25}\selectfont Sharp Accuracy Bounds and the Cost of Pair Queries\par}
 \vspace{2pt}\rule{\linewidth}{0.55pt}\par\vspace{8mm}
 Group 09 \quad DSAA2011, Fall 2026 \quad Task B, Project 2
 
@@ -41,10 +41,10 @@ For odd \(K=2n+1\), the majority threshold is \(m=n+1\). Its accuracy is
                          A=\Pr(S\ge m).
 \]
 The marginal accuracies \(\mathbf p\) allow many joint laws for \(Z\). We bound \(A\) over
-those laws, then ask what pair information can guarantee after reweighting.
+those laws, then ask how many pair moments we need to certify a weighted vote.
 
 \slide{Adding voters under two dependence assumptions}
-\point{Independent votes.} For common accuracy \(p\), only votes one step from the threshold can change the outcome when two voters join.
+\point{Independent correctness indicators.} For common accuracy \(p\), only votes one step from the threshold can change the outcome when two voters join.
 \[
  A_{K+2}^{\mathrm{ind}}(p)-A_K^{\mathrm{ind}}(p)
    =\binom{2n+1}{n}\bigl[p(1-p)\bigr]^{n+1}(2p-1).
@@ -80,78 +80,80 @@ Majority accuracy is \(A=3q-2t\). Both endpoints are attainable.
 \plotpage{task_b2/part3/results/correlation_accuracy_bounds.png}{At \(p=0.7\) and \(\rho=0\), majority accuracy ranges from \(0.73\) to \(0.91\). Mutual independence gives \(0.784\).}
 
 \slide{Sharp bounds from a moment linear program}
-Let \(x_z=\Pr(Z=z)\), let \(\mathcal E\) be the observed pairs, and let \(c_z=\mathbf 1\{\sum_i z_i\ge m\}\). Optimize \(\sum_z c_z x_z\) in both directions under
+Let \(x_z=\Pr(Z=z)\), let \(Q\) be the set of observed pairs, and let \(c_z=\mathbf 1\{\sum_i z_i\ge m\}\). Optimize \(\sum_z c_z x_z\) in both directions under
 \[
 \begin{aligned}
  x_z&\ge0, & \sum_z x_z&=1,\\
  \sum_z z_i x_z&=p_i, &
- \sum_z z_i z_j x_z&=q_{ij} \quad ((i,j)\in\mathcal E).
+ \sum_z z_i z_j x_z&=q_{ij} \quad ((i,j)\in Q).
 \end{aligned}
 \]
 A feasible joint law and a dual solution with the same objective certify a sharp bound. With symmetric data and payoff, grouping states by \(S\) reduces \(2^K\) variables to \(K+1\).
 
-\slide{Robust weights and the best singleton}
-For \(w_i\ge0\) and \(\sum_i w_i=1\), use strict majority. A tie receives zero guaranteed credit.
+\slide{When can we stop measuring pairs?}
+A query reveals \(q_{ij}=\Pr(Z_i=1,Z_j=1)\). Let \(\mathcal P_Q\) contain the joint laws compatible with the known marginals and the answers on \(Q\).
 \[
- g_w(z)=\mathbf 1\{w^\top z>1/2\},\qquad
- V(\mathcal P)=\max_w\min_{P\in\mathcal P}\mathbb E_P[g_w(Z)] .
+ V_Q=\max_{w_i\ge0,\,\sum_iw_i=1}\;\min_{P\in\mathcal P_Q}
+                  \Pr_P(w^\top Z>1/2).
 \]
-\point{Marginals alone.} Set \(Z_i=\mathbf 1\{U<p_i\}\) for one uniform \(U\). Every rule fails when \(U\ge p_{\max}\), and the best singleton attains \(p_{\max}=\max_i p_i\).
+A tie counts as a loss. With no pairs, \(V_\varnothing=p_\star=\max_i p_i\).
+With all pairs, the optimum is \(V_{\rm full}(\mathbf q)\).
 
-\point{Specified pair moments.} In the five-model star example, \(w=(1,1,3,1,1)/7\) guarantees \(37/38\). The best odd equal-weight subset guarantees \(18/19\). After reducing to tie-free rules, the search covers 4 rules for \(K=3\) and 81 for \(K=5\).
+\point{Stopping rule.} Let \(U_Q\) be the largest \(V_{\rm full}(\mathbf q)\) over compatible completions. Stop when \(U_Q-V_Q\le\varepsilon\) and return weights attaining \(V_Q\). Each query costs one.
 
-\slide{What can a single pair reveal?}
-Starting with marginals alone, every feasible answer \(q_{ab}\) leaves
+\slide{Three classifiers with arbitrary accuracies}
+Write \(r_i=1-p_i\), \(r_\star=\min_i r_i\), \(R=\sum_i r_i\). Let \(b_Q\) sum the observed joint error probabilities \(d_{ij}=1-p_i-p_j+q_{ij}\).
+
+\point{While any pair is missing.} A best individual classifier attains \(V_Q=p_\star\). The exact gap is
 \[
-                         V\bigl(\mathcal P_{\{(a,b)\}}(q_{ab})\bigr)=p_{\max}.
+       U_Q-V_Q=\max\{0,\,r_\star-\max(b_Q,R-1)\}.
 \]
-\point{Construction.} Put the queried intersection inside an event \(C\) of mass \(p_{\max}\). Place each other voter's correct event inside \(C\). Outside \(C\), at most one voter is correct.
+\point{After all three queries.} The optimum is \(\max\{p_\star,1-b_Q\}\). If \(1-b_Q>p_\star\), give each classifier weight \(1/3\).
 
-If all weights are at most \(1/2\), the rule loses outside \(C\). Any weight above \(1/2\) selects a singleton. The common-\(U\) law also supplies worst-case answers at every step of an adaptive query policy.
+The optimal worst-case count is zero if the initial gap is at most \(\varepsilon\), and three otherwise. Some answers allow an earlier stop.
 
-\slide{Two query objectives select different pairs}
-For \(\mathbf p=(0.60,0.65,0.70,0.75,0.80)\), compare all 120 three-pair batches. Evaluate the weighted guarantee at product responses \(q_{ij}=p_i p_j\).
+\slide{The first answer selects the second pair}
+For \(\mathbf p=(.80,.60,.50)\) and \(\varepsilon=0\), the three inputs are equally likely. Arrows give joint errors \(d_{ij}\), and nodes show \((V_Q,U_Q)\).
 \begin{center}
-\begin{tabular}{lcc}
-\toprule
-Queried pairs & Worst residual width & Conditional \(V\)\\
-\midrule
-\((1,2),(1,3),(1,4)\) & \(7/15\) & \(4/5\)\\
-\((3,4),(3,5),(4,5)\) & \(1/2\) & \(163/200\)\\
-\bottomrule
+ \includegraphics[width=.92\linewidth]{task_b2/research_extension/figures/three_model_query_tree.pdf}
+\end{center}
+The adaptive tree uses \(2,2,3\) queries. Its optimal mean is \(7/3\), compared with \(8/3\) for the best fixed order with early stopping.
+
+\slide{Finding a hidden triple}
+Five classifiers each have accuracy \(3/4\). A hidden triple has disjoint error events. Their internal edges have \(d_{ij}=0\), and every other edge has \(d_{ij}=1/12\).
+
+A reply \(q_{ij}=1/2\) identifies two members. Probe pairs incident to them to find the third. Three internal zeros certify accuracy \(1\) with weights \(1/3\) on the triple.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Query policy & Mean queries & Worst case\\ \midrule
+Optimal adaptive & 5.1 & 7\\
+Best fixed order & 7.6 & 10\\ \bottomrule
 \end{tabular}
 \end{center}
-The star minimizes the worst remaining width for fixed majority. Only the triangle improves the weighted guarantee, using \(w=(0,0,1/3,1/3,1/3)\). Three queries are the smallest improving budget for these answers.
+The ten locations are equally likely and \(0\le\varepsilon<1/8\). For this family at any \(K\ge3\), the optimal worst-case count is \(\lfloor K^2/4\rfloor+1\).
 
-\slide{When does the triangle's gain disappear?}
-For the same triangle, vary its three observed moments from product to upper Fr\'echet values. The other pairs remain unobserved.
-\[
- \begin{aligned}
- q_{ij}(\lambda)&=(1-\lambda)p_i p_j+\lambda\min\{p_i,p_j\},\\[2pt]
- V(\lambda)&=\max\!\left\{\frac45,\frac{163-93\lambda}{200}\right\},
-                              \qquad 0\le\lambda\le1 .
- \end{aligned}
-\]
-\point{Threshold.} The gain over \(4/5\) is positive exactly for \(\lambda<1/31\) on this path. A majority lower bound and common adverse laws at \(0,1/31,1\) certify the curve by linear interpolation.
-
-\point{Budget.} At product responses, 7 of 210 four-pair batches attain \(163/200\). Each adds one edge to the triangle.
-
-\slide{What the guarantees depend on}
-\point{Voting rule.} Adding accurate models can lower fixed majority's worst-case accuracy. With freely chosen weights and only marginals, the best singleton is optimal.
-
-\point{Observed moments.} Pairwise information can narrow an accuracy interval and, for particular answers, strictly improve robust weights.
-
-\point{Marginal profile.} For \(\mathbf p=(0.55,0.65,0.70,0.80,0.90)\), every three-pair product-response batch gives \(V=0.90\). Every width minimizer therefore also maximizes the weighted guarantee.
-
-The calculations assume population moments for fixed classifiers. Exhaustive weight enumeration here covers \(K=3,5\).
-
-\slide{Reproducing the results}
-From the extracted submission folder, run
+\slide{Mean queries on 64 new five-classifier tasks}
+Fix \(\mathbf p=(.70,.725,.75,.80,.85)\) and \(\varepsilon=.01\). Each family contributes 16 test tasks. The neighbor policy favors short certificates on similar training tasks.
 \begin{center}
-\texttt{python submission/reproduce.py --mode smoke}
+{\fontsize{15}{18}\selectfont
+\begin{tabular}{@{}lrr@{}}\toprule
+Policy & Familiar families & Held-out family\\ \midrule
+Kernel-weighted neighbor & 8.58 & 8.92\\
+Masked Double DQN & 8.93 & 9.12\\
+Triangle & 8.76 & 8.76\\
+Training-optimal fixed order & 8.89 & 8.86\\ \bottomrule
+\end{tabular}}
 \end{center}
-Smoke mode checks the course results and the rational certificates. Use \texttt{--mode full} to regenerate the experiments and figures. The ZIP includes the notebook, pinned dependencies, source code and witnesses.
+Neighbor savings over the fixed order are \(0.31\) queries (paired 95\% interval \([0.11,0.52]\)) and \(-0.06\) (\([-0.30,0.16]\)) when training excludes the test family.
 
-\smallskip
-\point{Selected references.} Hailperin (1965), Ramachandra and Natarajan (2021), Germain et al.\ (2015), and Masegosa et al.\ (2020). Full citations appear in the report.
+\slide{Why some tasks require every pair}
+Fourteen of the 64 test tasks require all ten queries. On one of them, classifier 5 is optimal even with all pair moments known. Its guarantee is \(0.85\) for every subset of the answers.
+
+\point{Omit any one pair.} The other nine answers admit a completion where a three-classifier vote guarantees at least \(0.85+1/60\). The gap exceeds the tolerance \(0.01\).
+
+Thus ten queries are sometimes necessary and always sufficient at these marginals and tolerance. The bound uses exact population moments. Estimated pair moments would require accounting for sampling uncertainty.
+
+{\fontsize{13}{16}\selectfont
+\point{Reproduce the query results.} \texttt{python submission/reproduce.py -{}-mode queries}\par}
 \end{document}

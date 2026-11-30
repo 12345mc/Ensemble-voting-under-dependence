@@ -1,0 +1,9 @@
+{
+  "tasks": 192,
+  "masks_per_task": 1024,
+  "distinct_public_states": 186519,
+  "exact_labels": 196608,
+  "unresolved": 0,
+  "independent_test_full_values": 64,
+  "independent_test_partial_stops": 144
+}

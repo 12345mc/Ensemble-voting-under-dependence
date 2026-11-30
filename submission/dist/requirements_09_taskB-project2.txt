@@ -49,3 +49,7 @@ wcwidth==0.9.2
 reportlab==4.4.9
 pypdf==6.21.4
 charset-normalizer==3.5.3
+
+# Frozen policy replay uses the NumPy version above.
+# Optional exact-label regeneration on Python 3.12: pycddlib==3.0.2 (GMP).
+# Optional CPU training environment: Python 3.14.6, torch==2.14.1, numpy==2.4.6.

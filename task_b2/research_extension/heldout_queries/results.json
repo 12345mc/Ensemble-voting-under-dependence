@@ -1,0 +1,2920 @@
+{
+  "n_test": 64,
+  "unavoidable_ten": 14,
+  "hindsight_fixed_order": [
+    0,
+    6,
+    7,
+    4,
+    1,
+    9,
+    2,
+    8,
+    5,
+    3
+  ],
+  "validation_selected": "Neighbor",
+  "methods": {
+    "Fixed (train)": {
+      "mean": 8.890625,
+      "maximum": 10,
+      "by_family": {
+        "F1": 8.0,
+        "F2": 9.625,
+        "F3": 9.3125,
+        "F4": 8.625
+      }
+    },
+    "Fixed (test oracle)": {
+      "mean": 8.65625,
+      "maximum": 10,
+      "by_family": {
+        "F1": 7.625,
+        "F2": 9.625,
+        "F3": 9.0,
+        "F4": 8.375
+      }
+    },
+    "Double DQN": {
+      "mean": 8.925,
+      "maximum": 10,
+      "by_family": {
+        "F1": 7.9750000000000005,
+        "F2": 9.7125,
+        "F3": 9.2375,
+        "F4": 8.775000000000002
+      }
+    },
+    "Neighbor": {
+      "mean": 8.578125,
+      "maximum": 10,
+      "by_family": {
+        "F1": 7.375,
+        "F2": 9.5,
+        "F3": 9.0,
+        "F4": 8.4375
+      }
+    },
+    "Triangle": {
+      "mean": 8.7625,
+      "maximum": 10,
+      "by_family": {
+        "F1": 8.5,
+        "F2": 9.75,
+        "F3": 8.5625,
+        "F4": 8.2375
+      }
+    },
+    "StrongThree": {
+      "mean": 8.953125,
+      "maximum": 10,
+      "by_family": {
+        "F1": 8.0,
+        "F2": 9.75,
+        "F3": 9.5,
+        "F4": 8.5625
+      }
+    },
+    "VWQ": {
+      "mean": 9.087500000000002,
+      "maximum": 10,
+      "by_family": {
+        "F1": 8.2125,
+        "F2": 9.875,
+        "F3": 9.162500000000001,
+        "F4": 9.1
+      }
+    },
+    "Random (exact mean)": {
+      "mean": 9.110441468253969,
+      "maximum": null,
+      "by_family": {
+        "F1": 8.330208333333333,
+        "F2": 9.90486111111111,
+        "F3": 9.198958333333334,
+        "F4": 9.007738095238096
+      }
+    },
+    "Instance oracle": {
+      "mean": 7.6875,
+      "maximum": 10,
+      "by_family": {
+        "F1": 7.0,
+        "F2": 9.375,
+        "F3": 7.0625,
+        "F4": 7.3125
+      }
+    }
+  },
+  "comparisons": {
+    "Double DQN vs Fixed (train)": {
+      "saving": -0.034375,
+      "win_tie_loss": [
+        16,
+        28,
+        20
+      ],
+      "paired_ci95": [
+        -0.13125000000000003,
+        0.05937500000000004
+      ]
+    },
+    "Double DQN vs Fixed (test oracle)": {
+      "saving": -0.26875000000000004,
+      "win_tie_loss": [
+        18,
+        24,
+        22
+      ]
+    },
+    "Double DQN vs StrongThree": {
+      "saving": 0.028124999999999997,
+      "win_tie_loss": [
+        20,
+        26,
+        18
+      ],
+      "paired_ci95": [
+        -0.17812499999999998,
+        0.22187499999999993
+      ]
+    },
+    "Double DQN vs Triangle": {
+      "saving": -0.1625,
+      "win_tie_loss": [
+        19,
+        25,
+        20
+      ],
+      "paired_ci95": [
+        -0.421875,
+        0.07499999999999998
+      ]
+    },
+    "Double DQN vs VWQ": {
+      "saving": 0.1625,
+      "win_tie_loss": [
+        27,
+        26,
+        11
+      ],
+      "paired_ci95": [
+        0.037499999999999895,
+        0.28750000000000003
+      ]
+    },
+    "Neighbor vs Fixed (train)": {
+      "saving": 0.3125,
+      "win_tie_loss": [
+        20,
+        38,
+        6
+      ],
+      "paired_ci95": [
+        0.109375,
+        0.515625
+      ]
+    },
+    "Neighbor vs Fixed (test oracle)": {
+      "saving": 0.078125,
+      "win_tie_loss": [
+        14,
+        42,
+        8
+      ]
+    },
+    "Neighbor vs StrongThree": {
+      "saving": 0.375,
+      "win_tie_loss": [
+        22,
+        36,
+        6
+      ],
+      "paired_ci95": [
+        0.171875,
+        0.578125
+      ]
+    },
+    "Neighbor vs Triangle": {
+      "saving": 0.184375,
+      "win_tie_loss": [
+        19,
+        33,
+        12
+      ],
+      "paired_ci95": [
+        -0.096875,
+        0.45
+      ]
+    },
+    "Neighbor vs VWQ": {
+      "saving": 0.5093749999999999,
+      "win_tie_loss": [
+        36,
+        21,
+        7
+      ],
+      "paired_ci95": [
+        0.284375,
+        0.740625
+      ]
+    }
+  },
+  "dqn_seed_means": [
+    8.921875,
+    8.984375,
+    8.84375,
+    8.8125,
+    9.0625
+  ],
+  "by_task": [
+    {
+      "id": "63a95ef29aced11b20842fef",
+      "family": "F1",
+      "index": 0,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 8.8,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.2,
+        "Random (exact mean)": 9.433333333333334,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          8,
+          8,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          9,
+          9,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "ffc803cfc8c03642700927ef",
+      "family": "F2",
+      "index": 1,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.0,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.8,
+        "Random (exact mean)": 9.7,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "c9f46c9fc4ee20bc6ec4c1ef",
+      "family": "F3",
+      "index": 2,
+      "costs": {
+        "Fixed (train)": 7.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 7.6,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 10.0,
+        "VWQ": 6.8,
+        "Random (exact mean)": 8.25,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          7,
+          8,
+          5,
+          8,
+          10
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          6,
+          7,
+          10,
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "id": "0a6ee26323de3ba8ff299477",
+      "family": "F4",
+      "index": 3,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "03c4f64172880c04e7bbb273",
+      "family": "F1",
+      "index": 4,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "f861c6094ba14660c97faf7c",
+      "family": "F2",
+      "index": 5,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "43b04ee8c75ce6ad68e6a6b7",
+      "family": "F3",
+      "index": 6,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "6fda134d5cc4a837751e21d9",
+      "family": "F4",
+      "index": 7,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.2,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 8.8,
+        "Random (exact mean)": 9.777777777777779,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          8,
+          9,
+          9
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          9,
+          9,
+          8,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "id": "6caffaec7a9a44edb30f4632",
+      "family": "F1",
+      "index": 8,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.4,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.4,
+        "Random (exact mean)": 9.677777777777777,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          9,
+          9,
+          10
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          9,
+          9,
+          10,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "8c3b4b2c5ab71fe515287f5f",
+      "family": "F2",
+      "index": 9,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.4,
+        "Neighbor": 8.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.4,
+        "Random (exact mean)": 9.777777777777779,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          8,
+          9,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          9,
+          9,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "6aff628dc9caf287cd1b0767",
+      "family": "F3",
+      "index": 10,
+      "costs": {
+        "Fixed (train)": 8.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 9.0,
+        "Neighbor": 8.0,
+        "Triangle": 8.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.6,
+        "Random (exact mean)": 9.38888888888889,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          8,
+          8,
+          9
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          10,
+          10,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "4c17cee2b26b626c6e8585f8",
+      "family": "F4",
+      "index": 11,
+      "costs": {
+        "Fixed (train)": 8.0,
+        "Fixed (test oracle)": 6.0,
+        "Double DQN": 7.6,
+        "Neighbor": 9.0,
+        "Triangle": 5.0,
+        "StrongThree": 9.0,
+        "VWQ": 8.2,
+        "Random (exact mean)": 8.167857142857143,
+        "Instance oracle": 5.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          7,
+          7,
+          7,
+          7
+        ],
+        "Triangle": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          6,
+          9,
+          8,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "id": "e60436c985b258ce63315563",
+      "family": "F1",
+      "index": 12,
+      "costs": {
+        "Fixed (train)": 5.0,
+        "Fixed (test oracle)": 4.0,
+        "Double DQN": 5.2,
+        "Neighbor": 4.0,
+        "Triangle": 7.0,
+        "StrongThree": 5.0,
+        "VWQ": 6.0,
+        "Random (exact mean)": 5.711507936507937,
+        "Instance oracle": 4.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          5,
+          5,
+          6,
+          4,
+          6
+        ],
+        "Triangle": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "StrongThree": [
+          5
+        ],
+        "VWQ": [
+          6,
+          5,
+          5,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "id": "7416568e43e626f8b4cc2e3b",
+      "family": "F2",
+      "index": 13,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.6,
+        "Neighbor": 10.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          10,
+          10,
+          10,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "01f3781caef66fff1bcd7ad2",
+      "family": "F3",
+      "index": 14,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.6,
+        "Neighbor": 8.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.677777777777777,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "1d15ef3597d315118af483c4",
+      "family": "F4",
+      "index": 15,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 9.0,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.677777777777777,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "96767ab720f6e9c19ef55687",
+      "family": "F1",
+      "index": 16,
+      "costs": {
+        "Fixed (train)": 8.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 8.0,
+        "Neighbor": 7.0,
+        "Triangle": 8.0,
+        "StrongThree": 7.0,
+        "VWQ": 8.4,
+        "Random (exact mean)": 9.022222222222222,
+        "Instance oracle": 7.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          7
+        ],
+        "VWQ": [
+          8,
+          9,
+          8,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "id": "3e3cbcb1aa219c0fbfab16a6",
+      "family": "F2",
+      "index": 17,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "0fb1e7a9b85d1ceae8b60cb1",
+      "family": "F3",
+      "index": 18,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.6,
+        "Neighbor": 9.0,
+        "Triangle": 8.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.4,
+        "Random (exact mean)": 9.366666666666667,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          10,
+          10,
+          10,
+          9
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          9,
+          10,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "f21cefdc628e31288bf45e24",
+      "family": "F4",
+      "index": 19,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 8.8,
+        "Neighbor": 8.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.8,
+        "Random (exact mean)": 9.502777777777778,
+        "Instance oracle": 7.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          8,
+          8,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          9,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "14f6ed177e5181995a66a429",
+      "family": "F1",
+      "index": 20,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 8.4,
+        "Neighbor": 8.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.0,
+        "Random (exact mean)": 9.122222222222224,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          8,
+          9,
+          8,
+          8,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "id": "989f7d8bbe091cc17dc49ac5",
+      "family": "F2",
+      "index": 21,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "2929723d321a8603d7d18a07",
+      "family": "F3",
+      "index": 22,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 9.4,
+        "Neighbor": 8.0,
+        "Triangle": 9.0,
+        "StrongThree": 10.0,
+        "VWQ": 8.8,
+        "Random (exact mean)": 9.07777777777778,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          9,
+          9,
+          10
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          9,
+          9,
+          9,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "f1fb319273714b20f2afc486",
+      "family": "F4",
+      "index": 23,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "1abac1bbf6a6bee724f24567",
+      "family": "F1",
+      "index": 24,
+      "costs": {
+        "Fixed (train)": 5.0,
+        "Fixed (test oracle)": 4.0,
+        "Double DQN": 5.4,
+        "Neighbor": 4.0,
+        "Triangle": 7.0,
+        "StrongThree": 6.0,
+        "VWQ": 5.2,
+        "Random (exact mean)": 5.446428571428572,
+        "Instance oracle": 4.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          5,
+          6,
+          6,
+          4,
+          6
+        ],
+        "Triangle": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "StrongThree": [
+          6
+        ],
+        "VWQ": [
+          5,
+          6,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "id": "c9b37fb3aa2a7cc36828cb2e",
+      "family": "F2",
+      "index": 25,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "1d80dba97fd04d5f0b8c5ca3",
+      "family": "F3",
+      "index": 26,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.6,
+        "Neighbor": 8.0,
+        "Triangle": 8.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.2,
+        "Random (exact mean)": 8.916666666666668,
+        "Instance oracle": 7.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          8,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "id": "26a080a3577d9887da4095f9",
+      "family": "F4",
+      "index": 27,
+      "costs": {
+        "Fixed (train)": 7.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 7.6,
+        "Neighbor": 8.0,
+        "Triangle": 8.0,
+        "StrongThree": 7.0,
+        "VWQ": 8.2,
+        "Random (exact mean)": 7.974603174603174,
+        "Instance oracle": 6.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          7,
+          7,
+          8,
+          8,
+          8
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          7
+        ],
+        "VWQ": [
+          9,
+          9,
+          7,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "id": "9324556d184f3230ebeaa3e5",
+      "family": "F1",
+      "index": 28,
+      "costs": {
+        "Fixed (train)": 6.0,
+        "Fixed (test oracle)": 4.0,
+        "Double DQN": 5.4,
+        "Neighbor": 4.0,
+        "Triangle": 7.0,
+        "StrongThree": 7.0,
+        "VWQ": 5.8,
+        "Random (exact mean)": 5.887301587301588,
+        "Instance oracle": 4.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          5,
+          6,
+          6,
+          5,
+          5
+        ],
+        "Triangle": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "StrongThree": [
+          7
+        ],
+        "VWQ": [
+          6,
+          5,
+          6,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "id": "7df80078ec8ac3df5f9ab023",
+      "family": "F2",
+      "index": 29,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "b5fa7a33fd6c3e3c18424e86",
+      "family": "F3",
+      "index": 30,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "12f3afb6b89b2634244c0051",
+      "family": "F4",
+      "index": 31,
+      "costs": {
+        "Fixed (train)": 4.0,
+        "Fixed (test oracle)": 6.0,
+        "Double DQN": 5.2,
+        "Neighbor": 4.0,
+        "Triangle": 4.8,
+        "StrongThree": 5.0,
+        "VWQ": 7.2,
+        "Random (exact mean)": 6.469444444444445,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          4,
+          5,
+          5,
+          6,
+          6
+        ],
+        "Triangle": [
+          5,
+          4,
+          5,
+          5,
+          5
+        ],
+        "StrongThree": [
+          5
+        ],
+        "VWQ": [
+          7,
+          8,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "id": "e06f66f99b397df60473eacf",
+      "family": "F1",
+      "index": 32,
+      "costs": {
+        "Fixed (train)": 8.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 8.4,
+        "Neighbor": 8.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 8.6,
+        "Random (exact mean)": 8.75,
+        "Instance oracle": 7.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          8,
+          8,
+          9,
+          8,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          8,
+          9,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "id": "bee2d76ce521ef544d3a98e6",
+      "family": "F2",
+      "index": 33,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.6,
+        "Neighbor": 9.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.6,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          9,
+          9,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          9,
+          10,
+          10,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "0b8375508829fb6cf4c561db",
+      "family": "F3",
+      "index": 34,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.4,
+        "Neighbor": 9.0,
+        "Triangle": 6.0,
+        "StrongThree": 9.0,
+        "VWQ": 8.0,
+        "Random (exact mean)": 8.25,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          7,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          4,
+          10,
+          6,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "c658f7125f6aa15e7cf06c8d",
+      "family": "F4",
+      "index": 35,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "0b62dea88e894361401b8b52",
+      "family": "F1",
+      "index": 36,
+      "costs": {
+        "Fixed (train)": 7.0,
+        "Fixed (test oracle)": 4.0,
+        "Double DQN": 6.2,
+        "Neighbor": 5.0,
+        "Triangle": 7.0,
+        "StrongThree": 6.0,
+        "VWQ": 6.2,
+        "Random (exact mean)": 6.197222222222222,
+        "Instance oracle": 4.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          5,
+          7,
+          7,
+          6,
+          6
+        ],
+        "Triangle": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "StrongThree": [
+          6
+        ],
+        "VWQ": [
+          6,
+          6,
+          6,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "085d23c0c9198ef2276695dd",
+      "family": "F2",
+      "index": 37,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 9.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.4,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          9,
+          10,
+          9,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "5b55abe0e36fe522c63580ef",
+      "family": "F3",
+      "index": 38,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 9.2,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.2,
+        "Random (exact mean)": 9.555555555555555,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          8,
+          9,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          9,
+          9,
+          9,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "5ae763e9d3a54d3bbc949de9",
+      "family": "F4",
+      "index": 39,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 9.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "5c8b7929eb0d2ecd8850624c",
+      "family": "F1",
+      "index": 40,
+      "costs": {
+        "Fixed (train)": 8.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 8.6,
+        "Neighbor": 7.0,
+        "Triangle": 10.0,
+        "StrongThree": 7.0,
+        "VWQ": 9.0,
+        "Random (exact mean)": 9.052777777777779,
+        "Instance oracle": 7.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          8,
+          8,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          7
+        ],
+        "VWQ": [
+          8,
+          10,
+          9,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "id": "540c5a124cd594a107314732",
+      "family": "F2",
+      "index": 41,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.2,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.8,
+        "Random (exact mean)": 9.8,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          10,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "7b766bc91818680cc64e15c7",
+      "family": "F3",
+      "index": 42,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.6,
+        "Neighbor": 8.0,
+        "Triangle": 6.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.0,
+        "Random (exact mean)": 8.25,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          8,
+          8,
+          9,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "6dd76e08aef6d3a24e414025",
+      "family": "F4",
+      "index": 43,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 9.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "6f44122f9216dc624ed88345",
+      "family": "F1",
+      "index": 44,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "94c10e5151675eb8f0b4f321",
+      "family": "F2",
+      "index": 45,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "5c956fc71a88317269eaf907",
+      "family": "F3",
+      "index": 46,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 5.0,
+        "Double DQN": 7.8,
+        "Neighbor": 10.0,
+        "Triangle": 8.0,
+        "StrongThree": 10.0,
+        "VWQ": 8.2,
+        "Random (exact mean)": 8.25,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          6,
+          8,
+          7
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          6,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "81f3a50b1535cf2e481e834b",
+      "family": "F4",
+      "index": 47,
+      "costs": {
+        "Fixed (train)": 8.0,
+        "Fixed (test oracle)": 3.0,
+        "Double DQN": 8.8,
+        "Neighbor": 5.0,
+        "Triangle": 5.0,
+        "StrongThree": 5.0,
+        "VWQ": 7.6,
+        "Random (exact mean)": 7.28531746031746,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "StrongThree": [
+          5
+        ],
+        "VWQ": [
+          6,
+          8,
+          9,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "id": "f5cbd4a656e360dd3b346aa7",
+      "family": "F1",
+      "index": 48,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 8.8,
+        "Neighbor": 9.0,
+        "Triangle": 8.0,
+        "StrongThree": 8.0,
+        "VWQ": 9.2,
+        "Random (exact mean)": 9.38888888888889,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          8,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          8
+        ],
+        "VWQ": [
+          9,
+          9,
+          9,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "4ed0f1e02d764374136f90de",
+      "family": "F2",
+      "index": 49,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.2,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.7,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "ca17c7eb05aead09c789e16d",
+      "family": "F3",
+      "index": 50,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.0,
+        "Neighbor": 9.0,
+        "Triangle": 8.0,
+        "StrongThree": 8.0,
+        "VWQ": 9.2,
+        "Random (exact mean)": 9.38888888888889,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "StrongThree": [
+          8
+        ],
+        "VWQ": [
+          10,
+          9,
+          9,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "8ea5fcf9219af61e7ce92556",
+      "family": "F4",
+      "index": 51,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "9e5f8a3798a7ed6f8b21d395",
+      "family": "F1",
+      "index": 52,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.8,
+        "Neighbor": 10.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.8,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "6d5647f17281659af0772d15",
+      "family": "F2",
+      "index": 53,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "50e4069e688df994c6d5389b",
+      "family": "F3",
+      "index": 54,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 8.0,
+        "Double DQN": 9.0,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.4,
+        "Random (exact mean)": 9.311111111111112,
+        "Instance oracle": 8.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          10,
+          10,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "daebf7f808db991d996f8248",
+      "family": "F4",
+      "index": 55,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 9.6,
+        "Neighbor": 10.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.8,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          10,
+          10,
+          10,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "e9a2aa5560b6df2320fb33d4",
+      "family": "F1",
+      "index": 56,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "71229151d9d922b1b36b7a89",
+      "family": "F2",
+      "index": 57,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.4,
+        "Neighbor": 9.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          9,
+          9,
+          9,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "2e26400ee07caa0bd320f4cf",
+      "family": "F3",
+      "index": 58,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.0,
+        "Neighbor": 9.0,
+        "Triangle": 9.0,
+        "StrongThree": 9.0,
+        "VWQ": 9.8,
+        "Random (exact mean)": 9.6,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "Triangle": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "StrongThree": [
+          9
+        ],
+        "VWQ": [
+          9,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "9e384dfc38005866c6b38bfb",
+      "family": "F4",
+      "index": 59,
+      "costs": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 9.0,
+        "Double DQN": 9.6,
+        "Neighbor": 9.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 9.4,
+        "Random (exact mean)": 9.9,
+        "Instance oracle": 9.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          9,
+          9,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          9,
+          9,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "8d9637865a13608a705c34ea",
+      "family": "F1",
+      "index": 60,
+      "costs": {
+        "Fixed (train)": 5.0,
+        "Fixed (test oracle)": 4.0,
+        "Double DQN": 5.2,
+        "Neighbor": 4.0,
+        "Triangle": 7.0,
+        "StrongThree": 6.0,
+        "VWQ": 5.6,
+        "Random (exact mean)": 5.693650793650794,
+        "Instance oracle": 4.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          5,
+          5,
+          6,
+          4,
+          6
+        ],
+        "Triangle": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "StrongThree": [
+          6
+        ],
+        "VWQ": [
+          5,
+          5,
+          6,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "id": "fde3ffa66dbf12aa40413784",
+      "family": "F2",
+      "index": 61,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "c08c2eb579cfc9fa713fa728",
+      "family": "F3",
+      "index": 62,
+      "costs": {
+        "Fixed (train)": 10.0,
+        "Fixed (test oracle)": 10.0,
+        "Double DQN": 10.0,
+        "Neighbor": 10.0,
+        "Triangle": 10.0,
+        "StrongThree": 10.0,
+        "VWQ": 10.0,
+        "Random (exact mean)": 10.0,
+        "Instance oracle": 10.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "Triangle": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "StrongThree": [
+          10
+        ],
+        "VWQ": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "75f1980b032cea394cf47ce1",
+      "family": "F4",
+      "index": 63,
+      "costs": {
+        "Fixed (train)": 5.0,
+        "Fixed (test oracle)": 6.0,
+        "Double DQN": 5.0,
+        "Neighbor": 4.0,
+        "Triangle": 3.0,
+        "StrongThree": 4.0,
+        "VWQ": 6.4,
+        "Random (exact mean)": 5.9682539682539675,
+        "Instance oracle": 3.0
+      },
+      "by_seed": {
+        "Double DQN": [
+          5,
+          5,
+          6,
+          4,
+          5
+        ],
+        "Triangle": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "StrongThree": [
+          4
+        ],
+        "VWQ": [
+          8,
+          8,
+          6,
+          6,
+          4
+        ]
+      }
+    }
+  ]
+}

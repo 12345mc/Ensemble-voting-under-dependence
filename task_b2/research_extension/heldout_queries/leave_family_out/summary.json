@@ -1,0 +1,171 @@
+{
+  "n_test": 64,
+  "train_per_fold": 72,
+  "validation_per_fold": 24,
+  "test_per_fold": 16,
+  "methods": {
+    "Fixed (train)": 8.859375,
+    "Fixed (test oracle)": 8.421875,
+    "Double DQN": 9.11875,
+    "Neighbor": 8.921875,
+    "Triangle": 8.7625,
+    "StrongThree": 8.953125,
+    "VWQ": 9.087499999999999,
+    "Random (exact mean)": 9.110441468253969,
+    "Instance oracle": 7.6875,
+    "Validation-selected": 8.921875
+  },
+  "differences": {
+    "Double DQN vs Fixed (train)": {
+      "saving": -0.259375,
+      "paired_ci95": [
+        -0.46562499999999996,
+        -0.08750000000000006
+      ]
+    },
+    "Double DQN vs Fixed (test oracle)": {
+      "saving": -0.6968749999999999
+    },
+    "Double DQN vs StrongThree": {
+      "saving": -0.165625,
+      "paired_ci95": [
+        -0.37500000000000006,
+        0.031250000000000056
+      ]
+    },
+    "Double DQN vs Triangle": {
+      "saving": -0.35624999999999996,
+      "paired_ci95": [
+        -0.6343749999999999,
+        -0.09687500000000002
+      ]
+    },
+    "Double DQN vs VWQ": {
+      "saving": -0.031249999999999986,
+      "paired_ci95": [
+        -0.16562499999999997,
+        0.10000000000000002
+      ]
+    },
+    "Neighbor vs Fixed (train)": {
+      "saving": -0.0625,
+      "paired_ci95": [
+        -0.296875,
+        0.15625
+      ]
+    },
+    "Neighbor vs Fixed (test oracle)": {
+      "saving": -0.5
+    },
+    "Neighbor vs StrongThree": {
+      "saving": 0.03125,
+      "paired_ci95": [
+        -0.171875,
+        0.21875
+      ]
+    },
+    "Neighbor vs Triangle": {
+      "saving": -0.159375,
+      "paired_ci95": [
+        -0.421875,
+        0.090625
+      ]
+    },
+    "Neighbor vs VWQ": {
+      "saving": 0.16562500000000002,
+      "paired_ci95": [
+        -0.0031250000000000305,
+        0.337578124999999
+      ]
+    },
+    "Validation-selected vs Fixed (train)": {
+      "saving": -0.0625,
+      "paired_ci95": [
+        -0.296875,
+        0.15625
+      ]
+    },
+    "Validation-selected vs Fixed (test oracle)": {
+      "saving": -0.5
+    },
+    "Validation-selected vs StrongThree": {
+      "saving": 0.03125,
+      "paired_ci95": [
+        -0.171875,
+        0.21875
+      ]
+    },
+    "Validation-selected vs Triangle": {
+      "saving": -0.159375,
+      "paired_ci95": [
+        -0.421875,
+        0.090625
+      ]
+    },
+    "Validation-selected vs VWQ": {
+      "saving": 0.16562500000000002,
+      "paired_ci95": [
+        -0.0031250000000000305,
+        0.337578124999999
+      ]
+    }
+  },
+  "by_family": {
+    "F1": {
+      "validation_selected": "Neighbor",
+      "means": {
+        "Fixed (train)": 8.1875,
+        "Fixed (test oracle)": 7.4375,
+        "Double DQN": 8.424999999999999,
+        "Neighbor": 8.0625,
+        "Triangle": 8.5,
+        "StrongThree": 8.0,
+        "VWQ": 8.2125,
+        "Random (exact mean)": 8.330208333333333,
+        "Instance oracle": 7.0
+      }
+    },
+    "F2": {
+      "validation_selected": "Neighbor",
+      "means": {
+        "Fixed (train)": 9.5625,
+        "Fixed (test oracle)": 9.5625,
+        "Double DQN": 9.6375,
+        "Neighbor": 9.5625,
+        "Triangle": 9.75,
+        "StrongThree": 9.75,
+        "VWQ": 9.875,
+        "Random (exact mean)": 9.90486111111111,
+        "Instance oracle": 9.375
+      }
+    },
+    "F3": {
+      "validation_selected": "Neighbor",
+      "means": {
+        "Fixed (train)": 9.0,
+        "Fixed (test oracle)": 8.5625,
+        "Double DQN": 9.412500000000001,
+        "Neighbor": 9.4375,
+        "Triangle": 8.5625,
+        "StrongThree": 9.5,
+        "VWQ": 9.162500000000001,
+        "Random (exact mean)": 9.198958333333334,
+        "Instance oracle": 7.0625
+      }
+    },
+    "F4": {
+      "validation_selected": "Neighbor",
+      "means": {
+        "Fixed (train)": 8.6875,
+        "Fixed (test oracle)": 8.125,
+        "Double DQN": 9.0,
+        "Neighbor": 8.625,
+        "Triangle": 8.2375,
+        "StrongThree": 8.5625,
+        "VWQ": 9.1,
+        "Random (exact mean)": 9.007738095238096,
+        "Instance oracle": 7.3125
+      }
+    }
+  }
+}

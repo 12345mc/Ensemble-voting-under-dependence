@@ -9,10 +9,49 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def query_experiment():
+    """Replay the two test protocols from frozen checkpoints without altering saved results."""
+    from math import isclose
+
+    source = ROOT / "task_b2/research_extension/heldout_queries"
+    print(run_child([str(source / "verify_ten_query_witness.py")]).strip())
+    print(run_child([str(source / "verify_neighbor_example.py")]).strip())
+    with tempfile.TemporaryDirectory(prefix="group09_query_eval_") as scratch:
+        target = Path(scratch)
+        for family in (None, "F1", "F2", "F3", "F4"):
+            subdir = Path("leave_family_out", family) if family else Path()
+            stored, dest = source / subdir, target / subdir
+            dest.mkdir(parents=True, exist_ok=True)
+            for filename in ("training.json", "checkpoints.npz"):
+                shutil.copyfile(stored / filename, dest / filename)
+            args = [str(source / "experiment.py"), "test", "--data", str(source / "tasks.json"),
+                    "--structured", str(source / "structured_paths.json"), "--out", str(dest)]
+            if family:
+                args.extend(("--hold-family", family))
+            run_child(args)
+            expected = json.loads((stored / "results.json").read_text(encoding="utf8"))
+            actual = json.loads((dest / "results.json").read_text(encoding="utf8"))
+            for saved, replay in zip(expected["by_task"], actual["by_task"], strict=True):
+                if saved["id"] != replay["id"] or any(
+                    not isclose(value, replay["costs"][method], abs_tol=1e-10)
+                    for method, value in saved["costs"].items()
+                ):
+                    raise ValueError(f"Policy replay disagrees on task {saved['id']}")
+        run_child([str(source / "compare_families.py"), str(target)])
+        new = json.loads((target / "results.json").read_text(encoding="utf8"))
+        held = json.loads((target / "leave_family_out/summary.json").read_text(encoding="utf8"))
+        print("Mean queries                            New instance   Held-out family")
+        for method in ("Neighbor", "Double DQN", "Triangle", "Fixed (train)", "Fixed (test oracle)"):
+            print(f"{method:36s} {new['methods'][method]['mean']:11.4f} {held['methods'][method]:16.4f}")
+        print(f"Test inputs requiring ten queries: {new['unavoidable_ten']} of {new['n_test']}.")
 
 
 def smoke():
@@ -59,6 +98,8 @@ def smoke():
                    for name in ("top_triangle_rule_certificates.json", "star_rule_certificates.json")]
     batch_audit = verify_batches(json.loads((directory / "batch_certificates.json").read_text(encoding="utf-8")))
     extended = verify_pipeline(json.loads((directory / "pipeline_exact_witnesses.json").read_text(encoding="utf-8")))
+    print(run_child([str(ROOT / "task_b2/research_extension/verify_three_model_queries.py")]).strip())
+    print(run_child([str(ROOT / "task_b2/research_extension/learn_three_model_queries.py")]).strip())
     print("Fresh smoke verification: PASSED")
     print("Part I independence: exact enumeration, increment identity, and 5,050 grid checks passed")
     print("Marginal-only bounds: 674 general construction/LP comparisons passed")
@@ -107,9 +148,12 @@ def run_child(arguments, log_name=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("smoke", "full"), default="smoke")
+    parser.add_argument("--mode", choices=("smoke", "full", "queries"), default="smoke")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.mode == "queries":
+        query_experiment()
+        return
     if args.worker:
         smoke()
         return

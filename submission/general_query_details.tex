@@ -1,0 +1,32 @@
+\section{Query bounds for a hidden triple}\label{app:general-queries}
+Place $T$ at any three of $K\ge3$ positions, retaining~\eqref{eq:hidden-triangle}, $p_i=3/4$ and $0\le\varepsilon<1/8$. Let $\tau_\pi(T)$ count queries by a deterministic policy $\pi$ satisfying~\eqref{eq:query-stop}. In this family, its optimal worst-case count and optimal mean under uniform $T$ satisfy
+\begin{equation}
+ W_K:=\min_\pi\max_{|T|=3}\tau_\pi(T)=\lfloor K^2/4\rfloor+1,\qquad
+ M_K:=\min_\pi\mathbb E_T[\tau_\pi(T)]=\Theta(K^2).
+ \label{eq:general-triple-cost}
+\end{equation}
+
+In each law of Appendix~\ref{app:five-details}, given $U$, take the $K-3$ outside errors to be independent Bernoulli$(U)$ variables independent of $D\cap T$. Each outside error has probability $\mathbb E[U]=1/4$, and each pair with an outside member errs together with probability $\mathbb E[U^2]=1/12$. On the adverse branch $U=1/2$, the outside errors are fair bits, so $Z$ and $\mathbf1-Z$ retain the same conditional law. The $1/8$ failure lower bound for a missing internal edge and the accuracy-one guarantee for three measured zeros both follow as in Appendix~\ref{app:five-details}.
+
+Put $N=\binom K2$. An exact pair answer can be reused throughout the search. We therefore count distinct queries. It suffices to consider deterministic policies. A randomized policy averages their mean costs, and its hard worst case covers every seed.
+
+\paragraph{A policy attaining the upper bound.}
+Use groups of sizes $s=\lfloor K/2\rfloor$ and $t=\lceil K/2\rceil$. Query the $H=\binom{s}{2}+\binom{t}{2}$ within-group edges, starting with the group of size $s$, until a pair $uv$ returns zero. Suppose $r$ within-group edges remain unqueried and the group opposite $uv$ has $b$ vertices. There are at most $b+\lfloor r/2\rfloor$ candidates for the third member. Each same-group candidate needs two unqueried edges to $u,v$, distinct across candidates. Test each candidate $x$ via $ux$. On a zero, measure $vx$ and return equal weights on $u,v,x$ if this edge also gives zero. If the answers rule out every benchmark location, query the remaining pairs and use the full-information optimum. On the benchmark the total cost is at most
+\[
+ (H-r)+b+\lfloor r/2\rfloor+1=H+b+1-\lceil r/2\rceil .
+\]
+If $b>s$, then $b=s+1$ and $r\ge1$ because the larger group is searched last. Thus the cost is at most $H+s+1=st+1=\lfloor K^2/4\rfloor+1$.
+
+\paragraph{A matching lower bound.}
+Follow the path of $1/12$ replies to the first query $uv$ whose removal leaves the graph of unqueried pairs triangle-free. Before this query a hidden triple is still possible. Let $G$ be the graph after removal, $e$ its edge count, and $c\ge1$ the number of common neighbors of $u,v$ in $G$. If $uv$ returns zero, each of these $c$ vertices is a possible third member. Only $ux$ or $vx$ tests a given candidate $x$, so a nonzero reply can eliminate at most one. On the input where the last candidate is correct, both its edges to $u,v$ must be measured. Some input thus costs at least $(N-e)+(c-1)+2$ queries.
+
+We show $e-c\le\lfloor(K-1)^2/4\rfloor$. By Mantel's theorem~\cite{mantel}, a triangle-free graph on $n$ vertices has at most $\lfloor n^2/4\rfloor$ edges. Indeed, adjacent degrees sum to at most $n$, so for $m$ edges Cauchy--Schwarz gives $4m^2\le n\sum_x\deg(x)^2\le n^2m$. Merge $u$ and $v$, keeping one copy of each edge. The resulting graph has $K-1$ vertices and $e-c$ edges. If it is triangle-free, the bound follows directly. Otherwise the new triangle uses the merged vertex and an edge $xy$. Its endpoints must attach to different vertices $u,v$ in $G$, or $G$ would already contain a triangle. The path $u,x,y,v$ and a common neighbor of $u,v$ form a five-cycle. Since $G$ is triangle-free, the cycle has no chord and each outside vertex has at most two neighbors on it. Applying Mantel's bound to the other $K-5$ vertices gives
+\[
+ e\le 5+2(K-5)+\lfloor(K-5)^2/4\rfloor
+   =1+\lfloor(K-1)^2/4\rfloor .
+\]
+Now $c\ge1$ gives the claimed bound. Thus every policy has worst-case cost at least $N-\lfloor(K-1)^2/4\rfloor+1=\lfloor K^2/4\rfloor+1$.
+
+\paragraph{Uniform mean.}
+Let $J$ be the first query returning zero. Before $J$ the query order is fixed, and a uniform triple contains any given edge with probability $3/N$. A union bound gives $\Pr(J>j)\ge(1-3j/N)_+$. Two more internal edges must then be measured. Summing the tail and bounding the sum below by its integral yields $M_K\ge2+\sum_{j\ge0}(1-3j/N)_+\ge 2+N/6$. Together with $M_K\le W_K$, this proves~\eqref{eq:general-triple-cost}.
+For $0\le\varepsilon<1/8$, the worst case over all feasible marginals and pair moments is at least $W_K$ and at most $\binom K2$, so it too grows quadratically in $K$.

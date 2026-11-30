@@ -22,6 +22,10 @@ DIST = SUBMISSION / "dist"
 STEM = "09_taskB-project2"
 MODULES = ("part1", "part2", "part3", "part4", "part5", "part5_validation",
            "research_extension", "part6_joint_design")
+QUERY_FIGURES = {
+    "task_b2/research_extension/figures/three_model_query_tree.pdf",
+    "task_b2/research_extension/figures/paired_query_savings.pdf",
+}
 
 
 def main_text_page_count(reader):
@@ -115,100 +119,63 @@ def build_notebook(execute=True):
     import nbformat as nbf
     m, c = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
     notebook = nbf.v4.new_notebook(cells=[
-        m("# Ensemble Voting Beyond Independence\n\nDSAA2011 Task B Project 2, Group 09.\n\n"
-          "Extract the **whole ZIP** and install the pinned requirements. Fresh checks run in "
-          "a separate process. Later cells explicitly label frozen tables. Experiments need no LaTeX.\n\n"
-          "Prose uses one-based model labels; raw module keys use zero-based indices."),
-        c("from pathlib import Path\nfrom fractions import Fraction\nimport csv, json, os, subprocess, sys\n"
+        m("# Ensemble Voting under Dependence\n\n"
+          "Sharp Accuracy Bounds and the Cost of Pair Queries. DSAA2011, Group 09.\n\n"
+          "Extract the complete course ZIP and install the supplied requirements. "
+          "The first cells follow Sections 1–5 of the report. Model numbers in the text start at one."),
+        c("from pathlib import Path\nimport csv, os, subprocess, sys\n\n"
           "ROOT = next((p for p in (Path.cwd(), *Path.cwd().parents) "
           "if (p/'task_b2/part1').is_dir() and (p/'submission/reproduce.py').is_file()), None)\n"
-          "if ROOT is None:\n    raise RuntimeError('Extract the complete ZIP and run from its root.')\n"
-          "print('Python:', sys.version.split()[0])\nprint('Found the packaged experiment source in task_b2/.')"),
-        m("## Fresh verification\n\nRecompute Part I–II checks, complete K=3/5 rule counts, "
-          "and the rational certificates for the triangle, star, and query experiments. "
-          "This smoke run does not regenerate every experiment."),
-        c("def rerun(mode):\n"
-          "    result = subprocess.run([sys.executable, '-B', str(ROOT/'submission/reproduce.py'), "
+          "if ROOT is None:\n    raise RuntimeError('Extract the complete ZIP and run from its root.')\n\n"
+          "def rerun(mode):\n"
+          "    result = subprocess.run([sys.executable, '-X', 'utf8', '-B', str(ROOT/'submission/reproduce.py'), "
           "'--mode', mode], cwd=ROOT, text=True, encoding='utf-8', errors='replace', "
           "stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\n"
-          "    print(result.stdout)\n    result.check_returncode()\nrerun('smoke')"),
-        m("## Frozen course results\n\nFull mode below regenerates these supplied tables."),
+          "    print(result.stdout)\n    result.check_returncode()\n\n"
+          "print('Python', sys.version.split()[0])"),
+        m("## Sections 1–3. Accuracy bounds for equal-weight majority\n\n"
+          "The supplied tables compare independent votes with the sharp marginal bound and "
+          "show how much uncertainty remains after fixing pair moments. "
+          "The next section's smoke run verifies the underlying formulas."),
         c("def table(relative):\n"
           "    with (ROOT/relative).open(encoding='utf-8', newline='') as stream:\n"
-          "        return list(csv.DictReader(stream))\n"
+          "        return list(csv.DictReader(stream))\n\n"
           "for row in table('task_b2/part2/results/equal_accuracy_comparison.csv'):\n"
-          "    if float(row['p']) == 0.6:\n"
-          "        print({key:row[key] for key in ('K','independent_accuracy','sharp_worst_accuracy')})\n"
-          "print('K=3 examples:')\n"
+          "    if float(row['p']) == 0.7 and int(row['K']) in (1, 3, 5, 9):\n"
+          "        print({key: row[key] for key in ('K','independent_accuracy','sharp_worst_accuracy')})\n"
+          "print('Three classifiers with specified pair moments')\n"
           "for row in table('task_b2/part3/results/example_bounds.csv'):\n"
-          "    print({key:row[key] for key in ('case','p','rho','A_min','A_max')})"),
-        m("## Frozen weighted and query results\n\nThe triangle value 163/200 conditions on "
-          "specified product responses. It does not improve the ex-ante worst-case query value. "
-          "Exact certificates establish all 175 conditional batch values and all 120 three-pair widths."),
-        c("for row in table('task_b2/part5/results/design_comparison.csv'):\n"
-          "    if row['scenario'] in ('equal70_K5_marginals','constructed_star_example'):\n"
-          "        print({key:row[key] for key in ('scenario','best_single','best_odd_subset_lower','optimal_lower_exact')})\n"
-          "p6=ROOT/'task_b2/part6_joint_design/results'\n"
-          "bundle=json.loads((p6/'batch_certificates.json').read_text(encoding='utf-8'))\n"
-          "audit=json.loads((p6/'verification.json').read_text(encoding='utf-8'))['batch_certificate_audit']\n"
-          "print('Batch size | count | best conditional guarantee')\n"
-          "for size in (1,2,3):\n"
-          "    rows=[r for r in bundle['batches'] if len(r['batch'].split(';'))==size]\n"
-          "    print(size, '|', len(rows), '|', str(max(Fraction(r['maximin_product']) for r in rows)))\n"
-          "print('Exactly verified widths:', audit['width_certificates'])\n"
-          "print('Width minimizer (1-based): {(1,2),(1,3),(1,4)}; width =', audit['minimum_width'])\n"
-          "print('Gain batch (1-based): {(3,4),(3,5),(4,5)}; width =', audit['triangle_width'])\n"
-          "tri=json.loads((p6/'top_triangle_certificate.json').read_text(encoding='utf-8'))\n"
-          "print('Triangle:', tri['exact_guarantee'], '; weights:', ','.join(tri['weights']), "
-          "'; rule certificates:', tri['independent_certificate_audit']['rule_certificates'])"),
-        m("## Frozen budget and marginal-profile comparison\n\n"
-          "With the original marginals and product responses, exactly 7 of 210 four-pair batches "
-          "improve. They contain the top triangle **{(3,4),(3,5),(4,5)}** plus any one of the "
-          "seven remaining pairs. Their optimal guarantee stays **163/200**; all other "
-          "four-pair batches give **4/5**.\n\n"
-          "For the spread marginals **(11/20,13/20,7/10,4/5,9/10)**, every one of the 120 "
-          "three-pair product-response batches gives **9/10**. All batches tie for reweighting. "
-          "Every width minimizer is also reweighting-optimal, so there is no strict objective "
-          "conflict. The exact archive includes a common adverse law for each "
-          "batch and primal/dual width certificates."),
-        c("pipeline=json.loads((p6/'pipeline_exact_witnesses.json').read_text(encoding='utf-8'))\n"
-          "def one_based_batch(key):\n"
-          "    return '{' + ','.join('(' + ','.join(str(int(i)+1) for i in edge.split('-')) + ')' "
-          "for edge in key.split(';')) + '}'\n"
-          "for group in ('het_linear_b4','het_spread_b3'):\n"
-          "    info=pipeline['audit']['groups'][group]\n"
-          "    print(group, ': batches =', len(pipeline['groups'][group]['batches']))\n"
-          "    print('Exact conditional values and counts:', info['maximin_values'])\n"
-          "    print('Best conditional guarantee:', info['maximum_product_value'])\n"
-          "    print('Strict-gain batches:', [one_based_batch(key) for key in info['strict_gain_batches']])\n"
-          "    print('Minimum worst-response width:', info['minimum_width'])\n"
-          "    print('Width minimizers:', [one_based_batch(key) for key in info['width_minimizers']])\n"
-          "    print('Width and reweighting optimal sets intersect:', info['optimal_sets_intersect'])"),
-        m("## Exact dependence sensitivity\n\n"
-          "Return to **p=(3/5,13/20,7/10,3/4,4/5)** and query only the top triangle. "
-          "For **0 <= lambda <= 1**, set **q_ij(lambda)=(1-lambda)p_i p_j + lambda min(p_i,p_j)** "
-          "on those three pairs; all other pairs remain unobserved. Then\n\n"
-          "**V(lambda)=max{4/5,(163-93 lambda)/200}**.\n\n"
-          "Strict improvement holds exactly for **0 <= lambda < 1/31**. The polynomial "
-          "**-2+2(Z3+Z4+Z5)-(Z3 Z4+Z3 Z5+Z4 Z5)** lies below the three-model majority payoff "
-          "and has expectation **(163-93 lambda)/200**. Singleton 5 supplies the other lower bound. "
-          "Three compatible rational laws at **lambda=0,1/31,1** simultaneously bound all 81 rules "
-          "by **163/200,4/5,4/5**. Interpolating neighboring laws linearly preserves the prescribed "
-          "moments and gives the matching upper bound on each entire interval. Thus this is a "
-          "continuum result, not an inference from a sampled curve. It remains conditional on "
-          "the specified response path."),
-        c("path_audit=pipeline['audit']['lambda_path']\n"
-          "print('Exact response-path formula:', path_audit['formula'])\n"
-          "print('Certified knots:', path_audit['knots'])\n"
-          "print('Values at knots:', path_audit['node_values'])\n"
-          "print('Strict-gain interval:', path_audit['strict_gain_interval'])"),
-        m("## Full regeneration\n\nSet `RUN_FULL=True`, or launch with `TASK_B_FULL_REPRO=1`. "
-          "Every module and the independent validation scripts run in separate processes. "
-          "Results are updated; process logs go under `submission/reproduction_logs/`. "
-          "Runtime may be several minutes."),
+          "    print({key: row[key] for key in ('case','p','rho','A_min','A_max')})"),
+        m("## Section 4. When can three classifiers stop querying?\n\n"
+          "The smoke run checks the sharp guarantees and stopping gaps against enumerated "
+          "joint laws. On the paper's three equally likely inputs it compares the optimal "
+          "fixed order, adaptive dynamic program, and tabular Q-learning under three cost schedules. "
+          "The output also includes checks of the archived weighting and batch experiments."),
+        c("rerun('smoke')"),
+        m("## Section 5. Hidden triple with five classifiers\n\n"
+          "All ten locations are equally likely and each classifier has accuracy 3/4. "
+          "For tolerance below 1/8, all three internal pairs must be measured. "
+          "Compute the optimal mean and worst-case query counts from the decision trees."),
+        c("sys.path.insert(0, str(ROOT/'task_b2/research_extension'))\n"
+          "from hidden_triangle_queries import query_costs, verify_population\n\n"
+          "verify_population(5)\n"
+          "adaptive_mean, _, adaptive_worst, fixed_mean, fixed_worst = query_costs(5)\n"
+          "print('Adaptive mean and worst case:', adaptive_mean, adaptive_worst)\n"
+          "print('Fixed-order mean and worst case:', fixed_mean, fixed_worst)"),
+        m("## Section 5. Query policies on new tasks\n\n"
+          "Each policy uses the same stopping rule with tolerance 0.01. Replay the stored policies "
+          "on 64 distinct test moment vectors, balanced across four dependence mechanisms. "
+          "The second column pools four fits, each tested on the family excluded from its "
+          "training and validation data. The replay also identifies the weights certified after "
+          "eight queries on one test input and checks a second input that requires all ten pairs."),
+        c("rerun('queries')"),
+        m("## Optional. Regenerate earlier experiments\n\n"
+          "Set RUN_FULL=True in the cell below to regenerate the archived Part 1–6 modules, "
+          "including fixed-rule queries, batch selection, and dependence paths. The logs are "
+          "written to submission/reproduction_logs/. To regenerate certification labels or "
+          "retrain the Section 5 policies, follow task_b2/research_extension/heldout_queries/实验说明.txt."),
         c("RUN_FULL = os.environ.get('TASK_B_FULL_REPRO') == '1'\n"
-          "if RUN_FULL:\n    rerun('full')\n"
-          "else:\n    print('Full regeneration not requested. Fresh smoke verification ran above.')"),
+          "if RUN_FULL:\n    rerun('full')"),
     ])
     notebook.metadata.kernelspec = {"display_name": "Python 3", "language": "python", "name": "python3"}
     notebook.metadata.language_info = {"name": "python", "version": sys.version.split()[0]}
@@ -231,6 +198,9 @@ def build_requirements():
     requirements = (ROOT / "task_b2/part5/requirements.txt").read_text(encoding="utf-8")
     requirements += ("\n# Document-build extras; experiment reruns do not need LaTeX.\n"
                      "reportlab==4.4.9\npypdf==6.21.4\ncharset-normalizer==3.5.3\n")
+    requirements += ("\n# Frozen policy replay uses the NumPy version above.\n"
+                     "# Optional exact-label regeneration on Python 3.12: pycddlib==3.0.2 (GMP).\n"
+                     "# Optional CPU training environment: Python 3.14.6, torch==2.14.1, numpy==2.4.6.\n")
     destination = DIST / f"requirements_{STEM}.txt"
     destination.write_text(requirements, encoding="utf-8")
     return destination
@@ -245,8 +215,12 @@ def archive_sources():
         module_root = ROOT / "task_b2" / module
         for path in sorted(module_root.rglob("*")):
             relative_parts = {part.lower() for part in path.relative_to(module_root).parts}
-            if path.is_file() and path.suffix in allowed and not excluded.intersection(relative_parts):
-                yield path, path.relative_to(ROOT).as_posix()
+            archive_name = path.relative_to(ROOT).as_posix()
+            query_evidence = ("heldout_queries" in relative_parts and
+                              path.name in {"checkpoints.npz", "exrl_solver_source.zip"})
+            if path.is_file() and not excluded.intersection(relative_parts):
+                if path.suffix in allowed or query_evidence or archive_name in QUERY_FIGURES:
+                    yield path, archive_name
     for path in sorted(SUBMISSION.iterdir()):
         if path.is_file() and path.suffix in {".py", ".tex", ".sty", ".bib", ".txt", ".md"}:
             yield path, path.relative_to(ROOT).as_posix()
@@ -268,6 +242,13 @@ def build_zip(paths):
             raise RuntimeError(f"Corrupt archive member: {bad}")
         required = {"submission/reproduce.py", "submission/report.tex", "submission/presentation.tex", "task_b2/part5/search_example.json",
                     "task_b2/part4/ensemble_lp.py", "task_b2/research_extension/pair_query.py"}
+        required.update(QUERY_FIGURES)
+        required.add("task_b2/research_extension/results/graph_dqn_development.json")
+        query_dir = "task_b2/research_extension/heldout_queries/"
+        required.update(query_dir + name for name in (
+            "tasks.json", "exrl_solver_source.zip", "checkpoints.npz",
+            "verify_ten_query_witness.py", "verify_neighbor_example.py",
+            *(f"leave_family_out/F{i}/checkpoints.npz" for i in range(1, 5))))
         if missing := sorted(required - set(archive.namelist())):
             raise RuntimeError(f"Archive incomplete: {missing}")
     print(f"ZIP: {len(sources)} files plus SHA-256 manifest")

@@ -1,0 +1,24 @@
+% Shared numerical tables for the English paper and its Chinese edition.
+\newcommand{\HeldoutQueryTable}{%
+ \begin{tabular}{@{}lrr@{}}\toprule
+ Query policy & New instance & Held-out family\\ \midrule
+ Kernel-weighted neighbor & 8.58 & 8.92\\
+ Masked Double DQN (MLP)  & 8.93 & 9.12\\
+ Triangle                 & 8.76 & 8.76\\
+ Training-optimal fixed order & 8.89 & 8.86\\ \midrule
+ Hindsight fixed order    & 8.66 & 8.42\\ \bottomrule
+ \end{tabular}}
+
+\newcommand{\TenQueryWitnessTable}{%
+ \begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+ Omitted $e$ & $12$ & $13$ & $14$ & $15$ & $23$ & $24$ & $25$ & $34$ & $35$ & $45$\\ \midrule
+ $240(q_e-q'_e)$ & 20 & 13 & 15 & 10 & 16 & 15 & 6 & 16 & 16 & 14\\
+ Triple $T_e$ & 125 & 135 & 145 & 125 & 235 & 245 & 245 & 345 & 235 & 245\\
+ $240\,\Delta_e$ & 18 & 9 & 11 & 8 & 12 & 13 & 4 & 4 & 12 & 12\\ \bottomrule
+ \end{tabular}}
+
+\newcommand{\TenQueryAtomCounts}{%
+ \begin{aligned}
+ (N_0,\ldots,N_{15})&=(0,3,0,6,0,7,1,5,0,3,2,0,2,1,5,37),\\
+ (N_{16},\ldots,N_{31})&=(1,5,1,2,0,2,3,30,5,1,7,24,6,12,3,66).
+ \end{aligned}}

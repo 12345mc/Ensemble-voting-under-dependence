@@ -1,0 +1,167 @@
+{
+  "task": "f861c6094ba14660c97faf7c",
+  "p": [
+    "7/10",
+    "29/40",
+    "3/4",
+    "4/5",
+    "17/20"
+  ],
+  "q": [
+    "31/60",
+    "61/120",
+    "17/30",
+    "71/120",
+    "11/20",
+    "3/5",
+    "3/5",
+    "5/8",
+    "2/3",
+    "17/24"
+  ],
+  "epsilon": "1/100",
+  "edge_order": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "nine_query_witnesses": [
+    {
+      "omitted_pair": [
+        1,
+        2
+      ],
+      "public_value": "17/20",
+      "replacement_q": "17/40",
+      "completion_value": "14/15",
+      "gap": "1/12"
+    },
+    {
+      "omitted_pair": [
+        1,
+        3
+      ],
+      "public_value": "17/20",
+      "replacement_q": "9/20",
+      "completion_value": "107/120",
+      "gap": "1/24"
+    },
+    {
+      "omitted_pair": [
+        1,
+        4
+      ],
+      "public_value": "17/20",
+      "replacement_q": "1/2",
+      "completion_value": "9/10",
+      "gap": "1/20"
+    },
+    {
+      "omitted_pair": [
+        1,
+        5
+      ],
+      "public_value": "17/20",
+      "replacement_q": "11/20",
+      "completion_value": "53/60",
+      "gap": "1/30"
+    },
+    {
+      "omitted_pair": [
+        2,
+        3
+      ],
+      "public_value": "17/20",
+      "replacement_q": "19/40",
+      "completion_value": "109/120",
+      "gap": "7/120"
+    },
+    {
+      "omitted_pair": [
+        2,
+        4
+      ],
+      "public_value": "17/20",
+      "replacement_q": "21/40",
+      "completion_value": "11/12",
+      "gap": "1/15"
+    },
+    {
+      "omitted_pair": [
+        2,
+        5
+      ],
+      "public_value": "17/20",
+      "replacement_q": "23/40",
+      "completion_value": "13/15",
+      "gap": "1/60"
+    },
+    {
+      "omitted_pair": [
+        3,
+        4
+      ],
+      "public_value": "17/20",
+      "replacement_q": "11/20",
+      "completion_value": "7/8",
+      "gap": "1/40"
+    },
+    {
+      "omitted_pair": [
+        3,
+        5
+      ],
+      "public_value": "17/20",
+      "replacement_q": "3/5",
+      "completion_value": "9/10",
+      "gap": "1/20"
+    },
+    {
+      "omitted_pair": [
+        4,
+        5
+      ],
+      "public_value": "17/20",
+      "replacement_q": "13/20",
+      "completion_value": "9/10",
+      "gap": "1/20"
+    }
+  ]
+}
