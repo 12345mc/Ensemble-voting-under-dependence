@@ -10,7 +10,7 @@
 | M5 外部基准 | G05 | `PASS` | [门禁记录](gates/G05.json) · [来源与冻结任务库](../artifacts/verification/G05/reference.json) |
 | M6 Double DQN | G06 | `PASS` | [门禁记录](gates/G06.json) · [训练与验证曲线](../artifacts/verification/G06/reference.json) |
 | M7 认证 Pilot 与正式协议 | G07 | `conservative-R PASS` · `exact BLOCKED` | [门禁记录](gates/G07.json) · [冻结协议](protocol_g07.md) |
-| M8 正式训练与选型 | G08 | `RUNNING` | [运行说明](m8_m9_runs.md) · [现场清单](workspace_snapshot.json) |
+| M8 正式训练与选型 | G08 | 五个种子已核验，基线准备暂停 | [训练结果与运行说明](m8_m9_runs.md#已核验的训练结果) · [现场清单](workspace_snapshot.json) |
 | M9 配对评测 | G09 | E0 与 E1 已复核，正式测试等待 G08 | [门禁状态](gates/G09.json) · [现场清单](workspace_snapshot.json) |
 
 | 精确基准 | 自适应最优均值 | 固定顺序最优均值 | 最坏查询次数（自适应 / 固定） |
@@ -26,7 +26,7 @@ G06 在官方 CPU 版 PyTorch 上通过 40 项测试。初轮未达到学习门�
 
 G07 保守协议通过全部 256 个 pilot 任务的证书核验，冻结正式任务库、外部协议和五种子训练预算。一般五模型的两个精确预算探针均遇到 5 个未判定状态，精确支路保留为 BLOCKED。正式训练属于 M8。
 
-M8 五模型训练 smoke 完成 1,106 次交互和 108 次梯度更新。四个首批验证网格试验各记录约 2,000 次正常交互，仍在完成该步的验证。现场提交记录已保存日志及当时可恢复的 checkpoint，二进制副本保存在本地，由 Git 中的 SHA-256 清单标识。M9 已重跑 E0 数学交叉核验与 E1 两个精确基准，主测试和真实外部策略评测待 G08 冻结。
+M8 五模型训练 smoke 完成 1,106 次交互和 108 次梯度更新。正式训练选定隐藏宽度 32、学习率 0.0003，五个种子共完成 30,026 次正常交互。已核验每个种子的验证曲线及恢复、推理 checkpoint。基线验证正在按当前预算尝试收尾，G08 待完整基线结果。M9 的 E0、E1 已复核，主测试和真实外部评测待 G08 冻结。
 
 本机 RTX 5070 已通过原生 CUDA/cuBLAS 计算检查。GPU wheel 的发布校验和分段下载均已核实，正式 CPU 运行继续按 G07 配置进行。[GPU 调查与配置](local_gpu.md) · [七模型适用性](n7_feasibility.md)
 

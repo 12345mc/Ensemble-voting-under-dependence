@@ -6,11 +6,13 @@ from fractions import Fraction as F
 from hashlib import sha256
 from importlib import import_module
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from rl_query.experiments.evidence import encode
 from rl_query.tasks import TaskBank, TaskSpec
+from rl_query.tasks.model import task_payload
 
 
 EXTENSION = Path(__file__).resolve().parents[1]
@@ -66,6 +68,46 @@ def test_validation_profile_has_one_writer(monkeypatch, tmp_path):
     with validation.FileLock(directory / "profile.lock"):
         assert validation.evaluate_profile(job) == ("profile", False)
     assert validation.evaluate_profile(job) == ("profile", True)
+
+
+def test_validation_drain_prevents_new_profile_work(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(EXTENSION / "tools"))
+    validation = import_module("m8_validation")
+    monkeypatch.setattr(validation, "WORK", tmp_path)
+    monkeypatch.setattr(validation, "evaluate_locked_profile", lambda *args: pytest.fail("Paused run started"))
+    monkeypatch.setattr("sys.argv", ["m8_validation.py", "--drain"])
+    assert validation.main() == 0
+    assert validation.drain_requested()
+    assert validation.evaluate_profile(("dataset", "profile", [])) == ("profile", False)
+    assert not (tmp_path / "validation").exists()
+    monkeypatch.setattr("sys.argv", ["m8_validation.py"])
+    assert validation.main() == 2
+
+
+def test_validation_drain_saves_the_episode_already_running(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(EXTENSION / "tools"))
+    validation = import_module("m8_validation")
+    monkeypatch.setattr(validation, "WORK", tmp_path)
+    monkeypatch.setattr(validation, "BASELINES", ("fixed", "random"))
+    monkeypatch.setattr(validation, "frozen_settings", lambda: ({"certification": {}, "mode": "conservative", "seed": 1}, None, None))
+    task = TaskSpec.from_law((F(1, 4),) + (F(0),) * 30 + (F(3, 4),), 5, "a")
+    payload = task_payload(task, F(1))
+    payload.pop("probability")
+    attempts = []
+
+    def run_inflight(*args, **kwargs):
+        attempts.append(1)
+        validation.save(tmp_path / "validation_drain.json", {"requested_utc": "during-episode"})
+        return SimpleNamespace(status="solver_failed", failure_detail="test", cost=0, unresolved_count=0,
+                               hypothetical_calls=0, seconds=1)
+
+    monkeypatch.setattr(validation, "EpisodeRunner", lambda *args, **kwargs: SimpleNamespace(run=run_inflight))
+    profile = task.profile_id
+    assert validation.evaluate_profile(("dataset", profile, [payload])) == (profile, False)
+    ledger = validation.load(tmp_path / "validation" / f"{profile}.json")
+    assert len(attempts) == 1
+    assert [(row["policy"], row["status"]) for row in ledger["rows"]] == [("fixed", "solver_failed")]
+    assert not ledger["complete"]
 
 
 def test_validation_continues_from_written_rows_and_stops_when_stalled(monkeypatch, tmp_path):

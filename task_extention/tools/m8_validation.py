@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from datetime import datetime, timezone
 from fractions import Fraction as F
 from hashlib import sha256
 import json
@@ -26,8 +27,14 @@ BASELINES = tuple(name for name in policy_names() if name not in {"finite_dp", "
 RUNTIME = 8 * 3600
 
 
+def drain_requested():
+    return (WORK / "validation_drain.json").is_file()
+
+
 def evaluate_profile(job):
     dataset, profile, rows = job
+    if drain_requested():
+        return profile, False
     target = WORK / "validation" / f"{profile}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     lock = FileLock(target.with_suffix(".lock"), timeout=0)
@@ -65,7 +72,7 @@ def evaluate_locked_profile(dataset, profile, rows, target):
             for repetition in range(10 if name == "random" else 1):
                 if (name, task.task_id, repetition) in completed:
                     continue
-                if perf_counter() - start >= RUNTIME:
+                if drain_requested() or perf_counter() - start >= RUNTIME:
                     save(target, evidence)
                     return False
                 policy = build_policy(name, planning)
@@ -159,7 +166,7 @@ def run_profiles(dataset, profiles, workers, attempts_per_profile):
                     print(f"Validation profile {profile}: {error!r}", flush=True)
                     complete = False
                     continue
-                if not status and attempt < attempts_per_profile and committed(profile) > before:
+                if not status and not drain_requested() and attempt < attempts_per_profile and committed(profile) > before:
                     print(f"Validation profile {profile}: continuing after attempt {attempt}", flush=True)
                     submit(profile, attempt + 1)
                     continue
@@ -173,7 +180,16 @@ def main():
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--profile", nargs="+", help="Run only these frozen validation profiles")
     parser.add_argument("--attempts-per-profile", type=int, default=1, help="Bounded continuation after a saved partial run")
+    parser.add_argument("--drain", action="store_true", help="Stop starting work and save in-flight results at a safe boundary")
     args = parser.parse_args()
+    if args.drain:
+        if not drain_requested():
+            save(WORK / "validation_drain.json", {"requested_utc": datetime.now(timezone.utc).isoformat()})
+        print("Validation drain requested.", flush=True)
+        return 0
+    if drain_requested():
+        print("Validation is draining. No profiles started.", flush=True)
+        return 2
     if args.workers <= 0 or args.attempts_per_profile <= 0:
         parser.error("Worker and attempt counts must be positive")
     config, _, _ = frozen_settings()
