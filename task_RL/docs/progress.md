@@ -7,3 +7,9 @@
 首次运行在旧目录哈希期间撤销。第二次使用六线程读取文件并按路径排序汇总。复核命令为 `task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/audit_inputs.py --report <第三版 PDF 路径>`。原仓库 ZIP 与第三版 PDF 的附件哈希一致。另一个本地扩展 ZIP 与预设的 ZIP 字节有差异，来源锚点及差异已登记。原 G07 到 G09 的证据和状态沿用资源清单。
 
 R00 通过后进入 R01，在共同训练样本上实测 CPU 与 CUDA 路径。[RG00](gates/RG00.json) · [资源清单](source_manifest.json) · [审计日志](../artifacts/verification/RG00/attempt-002.txt)
+
+## R01 CUDA 正确性和性能基线
+
+2026-11-30，128 个冻结训练任务的四档 worker 对照均得到 1,086 个认证后的正常转移。8 workers 的首次轨迹对照出现浮点动作差异，逐步验证参考动作的复跑成功。最大近并列差为 $1.91\times10^{-6}$。遗留 CPU 与 CUDA 学习器、固定页 CUDA 和常驻 CUDA 共同完成 30 个 500-update 测量窗。选型配置为 8 workers、CPU 批量选边、batch 128 固定页 CUDA 和 UTD 1。
+
+三项测试均通过。CUDA 上实际梯度更新及恢复后的下一步逐位一致。在共享经验和更新预算下，固定页 CUDA 耗时 17.109 秒，旧 CUDA 36.099 秒，旧 CPU 15.513 秒。执行命令、原始日志、哈希及 CPU 认证时间保存在门禁和性能记录中。R02 以这些设置进入覆盖训练和旧模型验证重放。[RG01](gates/RG01.json) · [性能记录](gpu_profile.md)
