@@ -1,0 +1,210 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "1920 certified held-out episodes; weighted mean matched every original result",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_old_n5.py",
+          "exit_code": 0,
+          "expected": "Five original inference weights reproduce 384 costs each in the old protocol",
+          "finished_at": "2026-11-30T21:38:46.7157746+00:00",
+          "id": "original-replay",
+          "log_path": "artifacts/verification/RG02/legacy-replay.log",
+          "sha256": "e1e3840ecf211644e38579970a010b9f52c48bba5a580ca0ab95ed764e039d7e",
+          "started_at": "2026-11-30T21:27:07.6307404+00:00"
+        },
+        {
+          "actual": "Selected 16 measured CPU workers",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_r02_resources.py",
+          "exit_code": 0,
+          "expected": "Same 128 mixed training trajectories under each probed CPU count",
+          "finished_at": "2026-11-30T21:42:13.0942735+00:00",
+          "id": "resource-scale",
+          "log_path": "artifacts/verification/RG02/resources.log",
+          "sha256": "e555722bea008a4fdcaeb106af6a1fa971f23508742f42d2d74986b30d6c2c34",
+          "started_at": "2026-11-30T21:40:19.0657740+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant coverage --seed 11",
+          "exit_code": 0,
+          "expected": "Bounded 30k CUDA trial; three full validation points",
+          "finished_at": "2026-11-30T22:04:03.093094+00:00",
+          "id": "coverage-11",
+          "log_path": "artifacts/verification/RG02/coverage-11.log",
+          "sha256": "e6cce11e5bc9bba370ab64256a12ba3ff9a18a5754ebb2d472ab915bb6eb9d57",
+          "started_at": "2026-11-30T21:42:27.703102+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant coverage --seed 22",
+          "exit_code": 0,
+          "expected": "Bounded 30k CUDA trial; three full validation points",
+          "finished_at": "2026-11-30T22:23:10.865399+00:00",
+          "id": "coverage-22",
+          "log_path": "artifacts/verification/RG02/coverage-22.log",
+          "sha256": "c8b5a48900bf0a2a200e5cc2242664f0661ed05c36080fb7109009cf029f3c38",
+          "started_at": "2026-11-30T22:04:03.094094+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant replacement --seed 11",
+          "exit_code": 0,
+          "expected": "Bounded 30k CUDA trial; three full validation points",
+          "finished_at": "2026-11-30T22:41:09.939088+00:00",
+          "id": "replacement-11",
+          "log_path": "artifacts/verification/RG02/replacement-11.log",
+          "sha256": "80aff75029a64e7f9863614e7067c2591aa62e74bb7b644acb5deb59d65a32a6",
+          "started_at": "2026-11-30T22:23:10.865399+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant replacement --seed 22",
+          "exit_code": 0,
+          "expected": "Bounded 30k CUDA trial; three full validation points",
+          "finished_at": "2026-11-30T22:57:28.431054+00:00",
+          "id": "replacement-22",
+          "log_path": "artifacts/verification/RG02/replacement-22.log",
+          "sha256": "1a8e0c71724015c3d8c444bf508efdabcbbbaa6d167980459e1bc68f422f9cd3",
+          "started_at": "2026-11-30T22:41:09.941116+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+          "exit_code": 0,
+          "expected": "Scheduler, public replay, certificate isolation, and batching tests",
+          "finished_at": "2026-11-30T22:57:39.052965+00:00",
+          "id": "tests",
+          "log_path": "artifacts/verification/RG02/tests.log",
+          "sha256": "5f981976fba8695e778a5e9de4b0a52f91f9a9244c1cfd3cfe73a54da11deb98",
+          "started_at": "2026-11-30T22:57:28.431054+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_coverage.py",
+          "exit_code": 0,
+          "expected": "Full coverage, matched budgets, model hashes, and exact paired validation",
+          "finished_at": "2026-11-30T22:58:01.279756+00:00",
+          "id": "verify",
+          "log_path": "artifacts/verification/RG02/verify.log",
+          "sha256": "d942f67f4af6e1187125b8c970af1cfe47044a63435ecf456702e7aab378042e",
+          "started_at": "2026-11-30T22:57:39.052965+00:00"
+        }
+      ],
+      "recorded_utc": "2026-11-30T22:58:01.322204+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "1920 certified held-out episodes; weighted mean matched every original result",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_old_n5.py",
+      "exit_code": 0,
+      "expected": "Five original inference weights reproduce 384 costs each in the old protocol",
+      "finished_at": "2026-11-30T21:38:46.7157746+00:00",
+      "id": "original-replay",
+      "log_path": "artifacts/verification/RG02/legacy-replay.log",
+      "sha256": "e1e3840ecf211644e38579970a010b9f52c48bba5a580ca0ab95ed764e039d7e",
+      "started_at": "2026-11-30T21:27:07.6307404+00:00"
+    },
+    {
+      "actual": "Selected 16 measured CPU workers",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_r02_resources.py",
+      "exit_code": 0,
+      "expected": "Same 128 mixed training trajectories under each probed CPU count",
+      "finished_at": "2026-11-30T21:42:13.0942735+00:00",
+      "id": "resource-scale",
+      "log_path": "artifacts/verification/RG02/resources.log",
+      "sha256": "e555722bea008a4fdcaeb106af6a1fa971f23508742f42d2d74986b30d6c2c34",
+      "started_at": "2026-11-30T21:40:19.0657740+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant coverage --seed 11",
+      "exit_code": 0,
+      "expected": "Bounded 30k CUDA trial; three full validation points",
+      "finished_at": "2026-11-30T22:04:03.093094+00:00",
+      "id": "coverage-11",
+      "log_path": "artifacts/verification/RG02/coverage-11.log",
+      "sha256": "e6cce11e5bc9bba370ab64256a12ba3ff9a18a5754ebb2d472ab915bb6eb9d57",
+      "started_at": "2026-11-30T21:42:27.703102+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant coverage --seed 22",
+      "exit_code": 0,
+      "expected": "Bounded 30k CUDA trial; three full validation points",
+      "finished_at": "2026-11-30T22:23:10.865399+00:00",
+      "id": "coverage-22",
+      "log_path": "artifacts/verification/RG02/coverage-22.log",
+      "sha256": "c8b5a48900bf0a2a200e5cc2242664f0661ed05c36080fb7109009cf029f3c38",
+      "started_at": "2026-11-30T22:04:03.094094+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant replacement --seed 11",
+      "exit_code": 0,
+      "expected": "Bounded 30k CUDA trial; three full validation points",
+      "finished_at": "2026-11-30T22:41:09.939088+00:00",
+      "id": "replacement-11",
+      "log_path": "artifacts/verification/RG02/replacement-11.log",
+      "sha256": "80aff75029a64e7f9863614e7067c2591aa62e74bb7b644acb5deb59d65a32a6",
+      "started_at": "2026-11-30T22:23:10.865399+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_coverage.py --variant replacement --seed 22",
+      "exit_code": 0,
+      "expected": "Bounded 30k CUDA trial; three full validation points",
+      "finished_at": "2026-11-30T22:57:28.431054+00:00",
+      "id": "replacement-22",
+      "log_path": "artifacts/verification/RG02/replacement-22.log",
+      "sha256": "1a8e0c71724015c3d8c444bf508efdabcbbbaa6d167980459e1bc68f422f9cd3",
+      "started_at": "2026-11-30T22:41:09.941116+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+      "exit_code": 0,
+      "expected": "Scheduler, public replay, certificate isolation, and batching tests",
+      "finished_at": "2026-11-30T22:57:39.052965+00:00",
+      "id": "tests",
+      "log_path": "artifacts/verification/RG02/tests.log",
+      "sha256": "5f981976fba8695e778a5e9de4b0a52f91f9a9244c1cfd3cfe73a54da11deb98",
+      "started_at": "2026-11-30T22:57:28.431054+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_coverage.py",
+      "exit_code": 0,
+      "expected": "Full coverage, matched budgets, model hashes, and exact paired validation",
+      "finished_at": "2026-11-30T22:58:01.279756+00:00",
+      "id": "verify",
+      "log_path": "artifacts/verification/RG02/verify.log",
+      "sha256": "d942f67f4af6e1187125b8c970af1cfe47044a63435ecf456702e7aab378042e",
+      "started_at": "2026-11-30T22:57:39.052965+00:00"
+    }
+  ],
+  "dependencies": [
+    "RG01"
+  ],
+  "gate_id": "RG02",
+  "input_hashes": {
+    "ARCHITECTURE.md": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+    "configs/n5/coverage.json": "455d9417fcbaa16b419e9935ae8e0c078dd57b55f1fa109c6f59698779c48495",
+    "configs/n5/frozen_resources.json": "45b4db2542439dbf47a7809ea95b8f0d5b334d353b33676856bed3aa59d05e4d",
+    "configs/performance/profile.json": "f94033772bc2bf73d190d13a8248d9cab97d8ef635c57b1111c31edd1b97a87e",
+    "configs/performance/r02_resources.json": "9d9f1405aedb97975ddc5ea3cd4d9ae6390aac010534aacd10da56061d7f185c",
+    "docs/gates/RG01.json": "7cc9123b94df9338c76cdca39eb93fb1e0aa3c13c07d8a96d80a2afb04d8ff55"
+  },
+  "next_action": "R03 training-only offline experience and matched hybrid replay",
+  "outputs": {
+    "artifacts/verification/RG02/coverage.json": "4d821e4b2e5c84ae89efd7dbf9d80be9953808eedcf92c5bc735988e6798915a",
+    "artifacts/verification/RG02/legacy-replay.json": "d1dbf5178bb8b051ff56bb792de843a846826b902c0637973021c8cc84b17c90",
+    "artifacts/verification/RG02/resources.json": "036609ca57d1ee2f93a94492bf2da32ae63f02f030c2168025ceeeb4cb143d5d"
+  },
+  "protocol_id": "RL2-20261130",
+  "research_outcome": "IMPROVED",
+  "scope": "Covered train bank and matched RL comparison",
+  "status": "PASS"
+}

@@ -53,6 +53,11 @@ def test_illegal_action_and_terminal_bootstrap():
                              tensors["terminal"])
     torch.testing.assert_close(new, old)
     assert new[-1].item() == -1
+    terminal_only = tensors["terminal"]
+    terminal_targets = double_targets(None, None, tuple(x[terminal_only] for x in inputs),
+                                      tensors["next_mask"][terminal_only], tensors["rewards"][terminal_only],
+                                      torch.ones(1, dtype=torch.bool))
+    assert terminal_targets.tolist() == [-1.0]
 
 
 def test_spawned_rollout_keeps_policy_versions_and_public_transitions():
@@ -67,3 +72,14 @@ def test_spawned_rollout_keeps_policy_versions_and_public_transitions():
     assert first.task == successor.task and first.queries == successor.queries
     for row in successor.transitions:
         row.validate()
+
+
+def test_validation_workers_have_a_fixed_cost_only_interface():
+    old = read_json(local_path("artifacts/imports/manifest.json"))["checkpoints"][0]
+    policy, _ = load_old_policy(old["path"], old["sha256"], seed=old["seed"])
+    with RolloutWaves(1, tasks_per_worker=1, split="validation") as workers:
+        with pytest.raises(ValueError):
+            workers.run(policy.network, "train", [(0, 9181)], version=0)
+        record, = workers.run(policy.network, "validation", [(0, 9181)], version=0)
+    assert 0 <= record.cost <= 10 and len(record.proof_ref) == 64
+    assert not hasattr(record, "transitions")

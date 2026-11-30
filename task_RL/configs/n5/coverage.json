@@ -1,0 +1,15 @@
+{
+  "protocol_id": "RL2-20261130",
+  "protocol": "A5-C",
+  "stage": "R02",
+  "seeds": [11, 22],
+  "variants": ["coverage", "replacement"],
+  "model": {"name": "graph", "n": 5, "width": 32, "layers": 2},
+  "feature_schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+  "reward_schema": "negative-unit-cost",
+  "replay": {"strategy": "uniform", "capacity": 50000, "warmup": 1000, "batch": 128},
+  "learner": {"lr": 0.0003, "target_sync": 500, "update_every": 4, "updates_per_interval": 4},
+  "budget": {"checkpoints": [6000, 15000, 30000], "updates": 30000, "wall_seconds": 21600},
+  "exploration_steps": 3000,
+  "checkpoint_waves": 1
+}

@@ -1,0 +1,11 @@
+Started 2026-11-30T22:23:10.865399+00:00
+r02-replacement-11 wave 7: queries 6002, updates 5004, unique tasks 525, elapsed 196.4s
+r02-replacement-11 6000: certified 384, mean 593/64, 5004 updates, unique 525
+r02-replacement-11 wave 20: queries 14996, updates 14000, unique tasks 1012, elapsed 506.9s
+r02-replacement-11 wave 21: queries 15006, updates 14004, unique tasks 1012, elapsed 507.9s
+r02-replacement-11 15000: certified 384, mean 1167/128, 14004 updates, unique 1012
+r02-replacement-11 wave 30: queries 21826, updates 20828, unique tasks 1212, elapsed 764.9s
+r02-replacement-11 wave 40: queries 29991, updates 28992, unique tasks 1355, elapsed 1014.5s
+r02-replacement-11 wave 41: queries 30000, updates 29004, unique tasks 1355, elapsed 1017.0s
+r02-replacement-11 30000: certified 384, mean 1155/128, 29004 updates, unique 1355
+Finished 2026-11-30T22:41:09.939088+00:00 with exit 0

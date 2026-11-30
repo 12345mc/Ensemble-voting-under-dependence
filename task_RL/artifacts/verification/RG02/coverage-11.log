@@ -1,0 +1,26 @@
+Started 2026-11-30T21:42:27.703102+00:00
+r02-coverage-11 wave 7: queries 6003, updates 5004, unique tasks 653, elapsed 223.8s
+r02-coverage-11 6000: certified 384, mean 1775/192, 5004 updates, unique 653
+r02-coverage-11 wave 17: queries 14024, updates 13028, unique tasks 1536, elapsed 597.8s
+r02-coverage-11 wave 18: queries 14898, updates 13900, unique tasks 1536, elapsed 630.0s
+r02-coverage-11 wave 19: queries 14990, updates 13992, unique tasks 1536, elapsed 634.3s
+r02-coverage-11 wave 20: queries 15000, updates 14004, unique tasks 1536, elapsed 636.3s
+r02-coverage-11 15000: certified 384, mean 1171/128, 14004 updates, unique 1536
+r02-coverage-11 wave 24: queries 16176, updates 15180, unique tasks 1536, elapsed 756.4s
+r02-coverage-11 wave 25: queries 17358, updates 16360, unique tasks 1536, elapsed 794.5s
+r02-coverage-11 wave 26: queries 18499, updates 17500, unique tasks 1536, elapsed 833.0s
+r02-coverage-11 wave 27: queries 19633, updates 18636, unique tasks 1536, elapsed 869.9s
+r02-coverage-11 wave 28: queries 20778, updates 19780, unique tasks 1536, elapsed 907.2s
+r02-coverage-11 wave 29: queries 21909, updates 20912, unique tasks 1536, elapsed 944.8s
+r02-coverage-11 wave 30: queries 23046, updates 22048, unique tasks 1536, elapsed 981.6s
+r02-coverage-11 wave 31: queries 24197, updates 23200, unique tasks 1536, elapsed 1020.0s
+r02-coverage-11 wave 32: queries 25322, updates 24324, unique tasks 1536, elapsed 1057.5s
+r02-coverage-11 wave 33: queries 26486, updates 25488, unique tasks 1536, elapsed 1095.8s
+r02-coverage-11 wave 34: queries 27642, updates 26644, unique tasks 1536, elapsed 1134.3s
+r02-coverage-11 wave 35: queries 27835, updates 26836, unique tasks 1536, elapsed 1142.7s
+r02-coverage-11 wave 36: queries 28970, updates 27972, unique tasks 1536, elapsed 1178.0s
+r02-coverage-11 wave 37: queries 29906, updates 28908, unique tasks 1536, elapsed 1208.5s
+r02-coverage-11 wave 38: queries 29991, updates 28992, unique tasks 1536, elapsed 1212.9s
+r02-coverage-11 wave 39: queries 30000, updates 29004, unique tasks 1536, elapsed 1215.8s
+r02-coverage-11 30000: certified 384, mean 869/96, 29004 updates, unique 1536
+Finished 2026-11-30T22:04:03.093094+00:00 with exit 0

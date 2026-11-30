@@ -114,6 +114,8 @@ class BatchGather:
                 for_profile("h2d-start")
             index = indices.to(self.device)
             batch = {key: torch.index_select(values, 0, index) for key, values in self.resident.items()}
+            active = (~self.replay.columns["terminal"].index_select(0, indices)).nonzero().flatten()
+            batch["active"] = active.to(self.device, non_blocking=True)
             if for_profile:
                 for_profile("h2d-end")
             return batch
@@ -124,11 +126,13 @@ class BatchGather:
         for key, values in self.replay.columns.items():
             torch.index_select(values, 0, indices, out=host[key])
         self.slot = (slot + 1) % len(self.slots)
+        active = (~host["terminal"]).nonzero().flatten()
         if not self.events:
-            return host
+            return {**host, "active": active}
         if for_profile:
             for_profile("h2d-start")
         batch = {key: value.to(self.device, non_blocking=True) for key, value in host.items()}
+        batch["active"] = active.to(self.device, non_blocking=True)
         self.events[slot].record()
         if for_profile:
             for_profile("h2d-end")

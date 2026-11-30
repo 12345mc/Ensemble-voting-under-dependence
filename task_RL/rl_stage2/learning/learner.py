@@ -12,11 +12,16 @@ from rl_query.learning.networks import QNetwork
 
 
 @torch.no_grad()
-def double_targets(online, target, successor, mask, rewards, terminal):
-    # Terminal rows have no legal actions. Their gathered value is masked before addition.
-    action = online(*successor).masked_fill(~mask, -torch.inf).argmax(dim=1)
-    value = target(*successor).gather(1, action[:, None]).flatten()
-    return rewards + torch.where(terminal, 0, value)
+def double_targets(online, target, successor, mask, rewards, terminal, active=None):
+    if active is None:
+        active = (~terminal).nonzero().flatten()
+    if active.numel() == 0:
+        return rewards
+    inputs = tuple(value.index_select(0, active) for value in successor)
+    selected_mask = mask.index_select(0, active)
+    action = online(*inputs).masked_fill(~selected_mask, -torch.inf).argmax(dim=1)
+    value = target(*inputs).gather(1, action[:, None]).flatten()
+    return rewards.index_add(0, active, value)
 
 
 class Learner:
@@ -38,7 +43,7 @@ class Learner:
             mark("target-start")
         successor = batch["next_node"], batch["next_edge"], batch["next_global"]
         targets = double_targets(self.online, self.target, successor, batch["next_mask"], batch["rewards"],
-                                 batch["terminal"])
+                                 batch["terminal"], batch["active"])
         loss = nn.functional.smooth_l1_loss(values, targets)
         if mark:
             mark("backward-start")

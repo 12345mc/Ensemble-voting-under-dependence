@@ -29,3 +29,15 @@ $Code = $LASTEXITCODE
 "Finished $([DateTimeOffset]::UtcNow.ToString('o')) with exit $Code" | Add-Content -Encoding utf8 $Log
 if ($Code -eq 0) { & $Py -B -u task_RL/tools/run_r01_profiles.py }
 ```
+
+## R02 训练
+
+R01 通过后，使用 `prepare_coverage.py` 导出只含任务 ID 和权重的验证索引。运行 `replay_old_n5.py` 和 `profile_r02_resources.py` 时，将带 UTC 起止时间和退出状态的日志分别保存为 `artifacts/verification/RG02/legacy-replay.log` 和 `resources.log`。R02 编排器校验这两份结果后按顺序运行四个试验。
+
+```powershell
+$Py = 'task_RL/.venv/Scripts/python.exe'
+& $Py -B -u task_RL/tools/prepare_coverage.py
+& $Py -B -u task_RL/tools/run_r02.py
+```
+
+单个试验可通过 `task_RL/tools/train_coverage.py --variant coverage --seed 11` 恢复。恢复要求同一代码、架构、数据和训练设置。运行目录的 `status.json` 提供已提交的波次计数；对应的 `last.pt` 绑定回合账本前缀。

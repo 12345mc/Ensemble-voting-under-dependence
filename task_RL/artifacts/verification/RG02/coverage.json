@@ -1,0 +1,325 @@
+{
+  "complete": true,
+  "matched_comparisons": [
+    {
+      "budget": 6000,
+      "coverage_interactions": 6003,
+      "coverage_minus_replacement": "-1/48",
+      "coverage_wall": 306.66896060004365,
+      "replacement_interactions": 6002,
+      "replacement_wall": 245.37905160000082,
+      "seed": 11,
+      "updates_each": 5004
+    },
+    {
+      "budget": 15000,
+      "coverage_interactions": 15000,
+      "coverage_minus_replacement": "1/32",
+      "coverage_wall": 713.4708891999908,
+      "replacement_interactions": 15006,
+      "replacement_wall": 556.441196699976,
+      "seed": 11,
+      "updates_each": 14004
+    },
+    {
+      "budget": 30000,
+      "coverage_interactions": 30000,
+      "coverage_minus_replacement": "11/384",
+      "coverage_wall": 1289.5678420000477,
+      "replacement_interactions": 30000,
+      "replacement_wall": 1073.5794334000675,
+      "seed": 11,
+      "updates_each": 29004
+    },
+    {
+      "budget": 6000,
+      "coverage_interactions": 6009,
+      "coverage_minus_replacement": "-5/48",
+      "coverage_wall": 258.5947418999858,
+      "replacement_interactions": 6007,
+      "replacement_wall": 238.33765190001577,
+      "seed": 22,
+      "updates_each": 5004
+    },
+    {
+      "budget": 15000,
+      "coverage_interactions": 15005,
+      "coverage_minus_replacement": "-25/192",
+      "coverage_wall": 619.2794438999845,
+      "replacement_interactions": 15005,
+      "replacement_wall": 530.7932528000092,
+      "seed": 22,
+      "updates_each": 14004
+    },
+    {
+      "budget": 30000,
+      "coverage_interactions": 30005,
+      "coverage_minus_replacement": "-1/6",
+      "coverage_wall": 1141.800962600042,
+      "replacement_interactions": 30009,
+      "replacement_wall": 972.8847981999861,
+      "seed": 22,
+      "updates_each": 29004
+    }
+  ],
+  "new_trials": [
+    {
+      "accepted": 30000,
+      "attempted": 30000,
+      "checkpoints": [
+        {
+          "budget": 6000,
+          "certified": 384,
+          "cost": "1775/192",
+          "elapsed_seconds": 306.66896060004365,
+          "hash": "95fe9f5bda0592cb0805ac010d6b39316c575c53cb33feb69b9773341fa985bf",
+          "model": "artifacts/runs/n5/A5-C/r02-coverage-11/policy-6000.pt",
+          "queries": 6003,
+          "unique_tasks": 653,
+          "updates": 5004,
+          "validation": "artifacts/runs/n5/A5-C/r02-coverage-11/validation-6000.json",
+          "validation_sha256": "631033c29e25fcb923a5ec49434b45a8a049d05790cfa4f8a0d79d970486dc64"
+        },
+        {
+          "budget": 15000,
+          "certified": 384,
+          "cost": "1171/128",
+          "elapsed_seconds": 713.4708891999908,
+          "hash": "bd7e962c4252d7df0b858c075ee11694193a02390b8ce21b0ebd9fa51befb360",
+          "model": "artifacts/runs/n5/A5-C/r02-coverage-11/policy-15000.pt",
+          "queries": 15000,
+          "unique_tasks": 1536,
+          "updates": 14004,
+          "validation": "artifacts/runs/n5/A5-C/r02-coverage-11/validation-15000.json",
+          "validation_sha256": "aea31a7d49c04b47b758ae7a947fbd675ade2177030ee1e3c0baba602152d059"
+        },
+        {
+          "budget": 30000,
+          "certified": 384,
+          "cost": "869/96",
+          "elapsed_seconds": 1289.5678420000477,
+          "hash": "a5681ce8d55349ce6a6ca501b71a54d8442e50d1e8fa5a9915de0370c30b95d7",
+          "model": "artifacts/runs/n5/A5-C/r02-coverage-11/policy-30000.pt",
+          "queries": 30000,
+          "unique_tasks": 1536,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r02-coverage-11/validation-30000.json",
+          "validation_sha256": "815ccbc9ca371d56ed1c4857591694fa9b696bed0976c510c0ac02e018c593ca"
+        }
+      ],
+      "cuda_resume_next_update_bitwise": true,
+      "episodes": 3313,
+      "families": {
+        "F1": 823,
+        "F2": 831,
+        "F3": 830,
+        "F4": 829
+      },
+      "first_epoch_unique": 1536,
+      "last_sha256": "e320af5b125ec5db16ea01767344431225750e6d11c5d2b57ca37fceff653a24",
+      "seed": 11,
+      "unique": 1536,
+      "unresolved": 2618,
+      "updates": 29004,
+      "variant": "coverage",
+      "wall_seconds": 1291.444233300048,
+      "zero_cost": 0
+    },
+    {
+      "accepted": 30005,
+      "attempted": 30005,
+      "checkpoints": [
+        {
+          "budget": 6000,
+          "certified": 384,
+          "cost": "3529/384",
+          "elapsed_seconds": 258.5947418999858,
+          "hash": "24adf1bccd55a01de2f3c31fd52a1bd666c8ec7d20ba8ea2568bcc1a3928a531",
+          "model": "artifacts/runs/n5/A5-C/r02-coverage-22/policy-6000.pt",
+          "queries": 6009,
+          "unique_tasks": 649,
+          "updates": 5004,
+          "validation": "artifacts/runs/n5/A5-C/r02-coverage-22/validation-6000.json",
+          "validation_sha256": "93669f487acca7657a007885d84ecad47c10320a297397299ea70a4c50ddda03"
+        },
+        {
+          "budget": 15000,
+          "certified": 384,
+          "cost": "3499/384",
+          "elapsed_seconds": 619.2794438999845,
+          "hash": "37794b1b630afa0ed05417d773c7c10d75ae3e56556a3ef991f8d6a0fbe5275a",
+          "model": "artifacts/runs/n5/A5-C/r02-coverage-22/policy-15000.pt",
+          "queries": 15005,
+          "unique_tasks": 1536,
+          "updates": 14004,
+          "validation": "artifacts/runs/n5/A5-C/r02-coverage-22/validation-15000.json",
+          "validation_sha256": "62886785e11a4ee8f151ac3e6fe79529e60a3eb6dbc61991940f042784e1e5e2"
+        },
+        {
+          "budget": 30000,
+          "certified": 384,
+          "cost": "1165/128",
+          "elapsed_seconds": 1141.800962600042,
+          "hash": "706c208a14b03f5653849fe58cde5d16acbfef86076c968abe0372f19d97dfcd",
+          "model": "artifacts/runs/n5/A5-C/r02-coverage-22/policy-30000.pt",
+          "queries": 30005,
+          "unique_tasks": 1536,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r02-coverage-22/validation-30000.json",
+          "validation_sha256": "4a1c41ea269eac725362176c5b0fe55c54d33baba8b931db41bb25810f7237fc"
+        }
+      ],
+      "cuda_resume_next_update_bitwise": true,
+      "episodes": 3305,
+      "families": {
+        "F1": 825,
+        "F2": 826,
+        "F3": 830,
+        "F4": 824
+      },
+      "first_epoch_unique": 1536,
+      "last_sha256": "99a5cfaaa67a2b5a205671c02bc5365c14bf5adaeca1c7cf1c08a7ec41431708",
+      "seed": 22,
+      "unique": 1536,
+      "unresolved": 2356,
+      "updates": 29004,
+      "variant": "coverage",
+      "wall_seconds": 1143.4231827000622,
+      "zero_cost": 0
+    },
+    {
+      "accepted": 30000,
+      "attempted": 30000,
+      "checkpoints": [
+        {
+          "budget": 6000,
+          "certified": 384,
+          "cost": "593/64",
+          "elapsed_seconds": 245.37905160000082,
+          "hash": "34290623cec3758d76398c0f715391e3e20e049c57ccd0f6114d4a5486336876",
+          "model": "artifacts/runs/n5/A5-C/r02-replacement-11/policy-6000.pt",
+          "queries": 6002,
+          "unique_tasks": 525,
+          "updates": 5004,
+          "validation": "artifacts/runs/n5/A5-C/r02-replacement-11/validation-6000.json",
+          "validation_sha256": "e2c4ce0816a39bbcace95340c67fbbd2a1d31deb0fd815481f8813ef895e2574"
+        },
+        {
+          "budget": 15000,
+          "certified": 384,
+          "cost": "1167/128",
+          "elapsed_seconds": 556.441196699976,
+          "hash": "c9d7de4d9f2c43c11ca2451386e2a77cd5f33ed102657b53d7f33908749765bd",
+          "model": "artifacts/runs/n5/A5-C/r02-replacement-11/policy-15000.pt",
+          "queries": 15006,
+          "unique_tasks": 1012,
+          "updates": 14004,
+          "validation": "artifacts/runs/n5/A5-C/r02-replacement-11/validation-15000.json",
+          "validation_sha256": "4bef1a9cbae55e2bd4afb846d6bc7e118448fafed7373f8dae4a898986058efe"
+        },
+        {
+          "budget": 30000,
+          "certified": 384,
+          "cost": "1155/128",
+          "elapsed_seconds": 1073.5794334000675,
+          "hash": "1e5cb238c3fd572f6e3299ec0e900122da4354c1b4776c2a244d35fc5738c201",
+          "model": "artifacts/runs/n5/A5-C/r02-replacement-11/policy-30000.pt",
+          "queries": 30000,
+          "unique_tasks": 1355,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r02-replacement-11/validation-30000.json",
+          "validation_sha256": "d5b0ed7d0511569cc1cf67e4f3d780e7339c196c478236cfed122641d6c4cf30"
+        }
+      ],
+      "cuda_resume_next_update_bitwise": true,
+      "episodes": 3337,
+      "families": {
+        "F1": 880,
+        "F2": 840,
+        "F3": 777,
+        "F4": 840
+      },
+      "first_epoch_unique": 0,
+      "last_sha256": "a87cee85ae61609501087139b342a653bf8bb3046660027d2f5778970a322924",
+      "seed": 11,
+      "unique": 1355,
+      "unresolved": 2731,
+      "updates": 29004,
+      "variant": "replacement",
+      "wall_seconds": 1075.1402356000617,
+      "zero_cost": 0
+    },
+    {
+      "accepted": 30009,
+      "attempted": 30009,
+      "checkpoints": [
+        {
+          "budget": 6000,
+          "certified": 384,
+          "cost": "3569/384",
+          "elapsed_seconds": 238.33765190001577,
+          "hash": "f4333877af339bc003085b8a02aea696d86718a786d7c06f404e7dcbd6412f66",
+          "model": "artifacts/runs/n5/A5-C/r02-replacement-22/policy-6000.pt",
+          "queries": 6007,
+          "unique_tasks": 535,
+          "updates": 5004,
+          "validation": "artifacts/runs/n5/A5-C/r02-replacement-22/validation-6000.json",
+          "validation_sha256": "f070c1985ebafd61b842e6f973dca9cac8b79374af33682c12a2c753d584d4f3"
+        },
+        {
+          "budget": 15000,
+          "certified": 384,
+          "cost": "1183/128",
+          "elapsed_seconds": 530.7932528000092,
+          "hash": "25cb1301a7b1b27f8520aa23758a939dc65eb1c1c54bab13805836093a5fcd59",
+          "model": "artifacts/runs/n5/A5-C/r02-replacement-22/policy-15000.pt",
+          "queries": 15005,
+          "unique_tasks": 999,
+          "updates": 14004,
+          "validation": "artifacts/runs/n5/A5-C/r02-replacement-22/validation-15000.json",
+          "validation_sha256": "587eac2f15d7853ace4a7b423ec35bd7d4ee6806fe63bee9db1d9bc519268cb1"
+        },
+        {
+          "budget": 30000,
+          "certified": 384,
+          "cost": "3559/384",
+          "elapsed_seconds": 972.8847981999861,
+          "hash": "8b7369d0c66de14037848dbd46a47b0697744016f882b94c68130e2e48c30d90",
+          "model": "artifacts/runs/n5/A5-C/r02-replacement-22/policy-30000.pt",
+          "queries": 30009,
+          "unique_tasks": 1324,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r02-replacement-22/validation-30000.json",
+          "validation_sha256": "492e54f61bdbef86751a68ca9a42661a051699abb528de48e7915debabbdb361"
+        }
+      ],
+      "cuda_resume_next_update_bitwise": true,
+      "episodes": 3288,
+      "families": {
+        "F1": 803,
+        "F2": 844,
+        "F3": 832,
+        "F4": 809
+      },
+      "first_epoch_unique": 0,
+      "last_sha256": "5ccea57f815a16b010b6564d2f51b2c6d611fc983e1845b954c0100fc441eee2",
+      "seed": 22,
+      "unique": 1324,
+      "unresolved": 2395,
+      "updates": 29004,
+      "variant": "replacement",
+      "wall_seconds": 974.4075793999946,
+      "zero_cost": 0
+    }
+  ],
+  "original_means": {
+    "11": "1163/128",
+    "22": "1167/128",
+    "33": "3535/384",
+    "44": "3515/384",
+    "55": "1751/192"
+  },
+  "schema_version": 1,
+  "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+  "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+}

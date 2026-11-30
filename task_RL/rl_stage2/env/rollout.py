@@ -25,18 +25,26 @@ class Episode:
     unresolved: int
     queries: tuple
     policy_version: int
+    proof_ref: str | None
 
 
 class TimedPlanning(PublicPlanningService):
-    def __init__(self):
+    def __init__(self, cache=None):
         super().__init__(Certifier(profile="general", **CERTIFICATION), EPSILON)
+        self.storage = cache
         self.seconds = []
         self.hits = 0
 
     def assess(self, state):
         before = super().assess.cache_info().hits
         start = perf_counter()
-        result = super().assess(state)
+        result = self.storage.get(state) if self.storage is not None else None
+        if result is None:
+            result = super().assess(state)
+            if self.storage is not None:
+                self.storage.put(result)
+        else:
+            self.hits += 1
         self.seconds.append(perf_counter() - start)
         self.hits += super().assess.cache_info().hits - before
         return result
@@ -108,5 +116,6 @@ def collect(network, tasks, planning, *, policy_version, exploration=0.0, seeds=
         if reference is not None and len(answers[index]) != len(reference[index]):
             raise ValueError("The shared reference and replay terminated at different states")
     return tuple(Episode(task.task_id, task.family, task.profile_id, tuple(rows), env.unresolved_count,
-                         tuple(trace), policy_version)
+                         tuple(trace), policy_version,
+                         planning.storage.references[env.state.key()] if planning.storage is not None else None)
                  for task, rows, env, trace in zip(tasks, transitions, environments, answers, strict=True))
