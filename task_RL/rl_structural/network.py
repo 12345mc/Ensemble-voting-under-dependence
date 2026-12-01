@@ -2,9 +2,9 @@
 
 import torch
 
-from rl_stage2.core.edge_index import EdgeIndex
 from rl_stage2.learning.ablation import PilotGraph, PilotSpec, pilot_targets
 from rl_stage2.learning.learner import Learner
+from rl_structural.edge_index import EdgeIndex
 
 
 class StructuralGraph(PilotGraph):

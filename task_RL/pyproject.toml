@@ -9,7 +9,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.5.4", "scipy==1.18.1", "torch==2.12.1", "filelock==4.2.4"]
 
 [tool.setuptools.packages.find]
-include = ["rl_stage2*"]
+include = ["rl_stage2*", "rl_structural*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

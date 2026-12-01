@@ -7,9 +7,9 @@ from itertools import combinations
 
 import numpy as np
 
-from rl_stage2.adapters.pairbench import Fixture
-from rl_stage2.core.edge_index import EdgeIndex
 from rl_stage2.core.features import PublicFeatures, readonly
+from rl_structural.pairbench import Fixture
+from rl_structural.edge_index import EdgeIndex
 from pairbench import proofs
 from pairbench.core import QueryOracle
 

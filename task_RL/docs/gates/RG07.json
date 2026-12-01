@@ -1,0 +1,15 @@
+{
+  "gate_id": "RG07",
+  "protocol_id": "RL2-20261130",
+  "dependencies": ["RG06"],
+  "status": "PASS",
+  "scope": "Matched seven-model direct training, frozen zero-shot transfer and fine-tuning",
+  "checks": [
+    {"command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_structural_training.py r07", "exit_code": 0, "output": "artifacts/verification/RG07/training.json"},
+    {"command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests", "exit_code": 0, "passed": 18}
+  ],
+  "seeds": [11, 22, 33, 44, 55],
+  "certified_evaluations": 1325,
+  "targets": {"reference": "8", "validation": "8.8", "challenge": "8.4"},
+  "next_action": "R08 mixed-size training and prior transfer"
+}

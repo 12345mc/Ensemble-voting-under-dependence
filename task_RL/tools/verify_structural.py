@@ -9,11 +9,11 @@ import torch
 
 from audit_inputs import save
 from rl_stage2.adapters.legacy import local_path, read_json
-from rl_stage2.adapters.pairbench import fixture
-from rl_stage2.core.edge_index import EdgeIndex
-from rl_stage2.env.structural import Episode, assess, verify_end
 from rl_stage2.learning.ablation import PilotGraph, PilotSpec
-from rl_stage2.learning.structural import StructuralLearner
+from rl_structural.pairbench import fixture
+from rl_structural.edge_index import EdgeIndex
+from rl_structural.environment import Episode, assess, verify_end
+from rl_structural.network import StructuralLearner
 from pairbench.laws import hidden
 
 
