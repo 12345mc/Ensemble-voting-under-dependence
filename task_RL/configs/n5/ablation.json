@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "protocol_id": "RL2-20261130",
+  "protocol": "A5-C",
+  "phase": "R04",
+  "budget": {"mode": "offline-only", "updates_per_seed": 10000, "wall_seconds": 7200, "batch_size": 128},
+  "seeds": [11, 22],
+  "stages": [
+    {"id": "A2-reference", "change": {}},
+    {"id": "A3", "change": {"certified_features": true}},
+    {"id": "A4", "change": {"nstep": 3}},
+    {"id": "A5", "change": {"triangles": true}},
+    {"id": "A6", "change": {"alpha": 5}},
+    {"id": "A8-MLP", "change": {"model": "mlp"}}
+  ],
+  "deferred": {"A7": "complete certificate cost labels unavailable", "A8-capacity": "the matched MLP is the required capacity comparison"},
+  "reward": {"raw": -1, "gamma": 1, "shaping_alpha_candidate": 5},
+  "validation": {"split": "validation", "seed": 9181, "tasks": 384},
+  "selection": "mean cost across both seeds and all tasks; equal values retain the earlier candidate"
+}

@@ -1,0 +1,14 @@
+﻿Started 2026-12-01T00:06:59.4649252+00:00
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL
+configfile: pyproject.toml
+collected 18 items
+
+task_RL\tests\test_ablation.py ........                                  [ 44%]
+task_RL\tests\test_batches.py ....                                       [ 66%]
+task_RL\tests\test_hybrid.py ....                                        [ 88%]
+task_RL\tests\test_schedule.py ..                                        [100%]
+
+============================= 18 passed in 9.77s ==============================
+Finished 2026-12-01T00:07:09.9759051+00:00 with exit 0

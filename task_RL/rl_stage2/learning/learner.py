@@ -45,6 +45,9 @@ class Learner:
         targets = double_targets(self.online, self.target, successor, batch["next_mask"], batch["rewards"],
                                  batch["terminal"], batch["active"])
         loss = nn.functional.smooth_l1_loss(values, targets)
+        return self.optimize(loss, mark=mark)
+
+    def optimize(self, loss, *, mark=None):
         if mark:
             mark("backward-start")
         self.optimizer.zero_grad(set_to_none=True)

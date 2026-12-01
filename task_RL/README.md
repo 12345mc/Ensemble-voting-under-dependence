@@ -50,3 +50,20 @@ R02 通过后，`build_offline.py` 将已核验的训练路径构造成固定分
 $Py = 'task_RL/.venv/Scripts/python.exe'
 & $Py -B -u task_RL/tools/run_r03.py
 ```
+
+## R04 等预算消融
+
+R03 通过后，从已经核验的训练分片构造连续轨迹。训练入口按预设的顺序完成两个种子的每个候选，随各组的完整验证更新选型。同一入口可恢复已有训练，恢复校验包含代码、预算、分片和候选配置的哈希。
+
+```powershell
+$Py = 'task_RL/.venv/Scripts/python.exe'
+& $Py -B -u task_RL/tools/build_ablation_data.py
+& $Py -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests
+& $Py -B -u task_RL/tools/train_ablation.py
+& $Py -B -u task_RL/tools/verify_ablation.py
+& $Py -B task_RL/tools/accept_ablation.py
+```
+
+依次执行并核对各条命令的退出状态。前四条分别保存为 `artifacts/verification/RG04` 下的 `build-data.log`、`tests.log`、`train.log`、`verify.log`，首行为 `Started <UTC>`，末行为 `Finished <UTC> with exit 0`。验收脚本校验日志及实测记录后写入门禁文件。候选预算、结果和性能采样分别见[配置](configs/n5/ablation.json)、[实验报告](docs/n5_report.md)和[性能记录](docs/gpu_profile.md)。
+
+CUDA 计算空闲时可运行 `& $Py -B -u task_RL/tools/profile_r04_concurrency.py`，对已完成的 A3 两种子执行并发基准。它从原检查点恢复，基准结果另存于 `artifacts/verification/RG04/gpu-concurrency-profile.json`。

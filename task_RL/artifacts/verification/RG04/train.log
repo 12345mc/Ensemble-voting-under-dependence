@@ -1,0 +1,68 @@
+﻿Started 2026-12-01T00:07:09.9831469+00:00
+r04-a2-reference-11: 2500/10000 updates, loss 0.097309
+r04-a2-reference-11: 5000/10000 updates, loss 0.379194
+r04-a2-reference-11: 7500/10000 updates, loss 0.101641
+r04-a2-reference-11: 10000/10000 updates, loss 0.120239
+r04-a2-reference-11: 384/384 certified, 293/32
+r04-a2-reference-22: 2500/10000 updates, loss 0.171736
+r04-a2-reference-22: 5000/10000 updates, loss 0.238016
+r04-a2-reference-22: 7500/10000 updates, loss 0.420962
+r04-a2-reference-22: 10000/10000 updates, loss 0.106411
+r04-a2-reference-22: 384/384 certified, 1759/192
+A2-reference: validation mean 3517/384; selected A2-reference
+r04-a3-11: 2500/10000 updates, loss 0.104984
+r04-a3-11: 5000/10000 updates, loss 0.096440
+r04-a3-11: 7500/10000 updates, loss 0.039056
+r04-a3-11: 10000/10000 updates, loss 0.074324
+r04-a3-11: 384/384 certified, 73/8
+r04-a3-22: 2500/10000 updates, loss 0.148408
+r04-a3-22: 5000/10000 updates, loss 0.093239
+r04-a3-22: 7500/10000 updates, loss 0.064266
+r04-a3-22: 10000/10000 updates, loss 0.060807
+r04-a3-22: 384/384 certified, 1739/192
+A3: validation mean 3491/384; selected A3
+r04-a4-11: 2500/10000 updates, loss 0.313451
+r04-a4-11: 5000/10000 updates, loss 0.202766
+r04-a4-11: 7500/10000 updates, loss 0.158499
+r04-a4-11: 10000/10000 updates, loss 0.164328
+r04-a4-11: 384/384 certified, 1167/128
+r04-a4-22: 2500/10000 updates, loss 0.214435
+r04-a4-22: 5000/10000 updates, loss 0.202772
+r04-a4-22: 7500/10000 updates, loss 0.127829
+r04-a4-22: 10000/10000 updates, loss 0.209270
+r04-a4-22: 384/384 certified, 3467/384
+A4: validation mean 871/96; selected A4
+r04-a5-11: 2500/10000 updates, loss 0.359975
+r04-a5-11: 5000/10000 updates, loss 0.230843
+r04-a5-11: 7500/10000 updates, loss 0.159250
+r04-a5-11: 10000/10000 updates, loss 0.144092
+r04-a5-11: 384/384 certified, 1733/192
+r04-a5-22: 2500/10000 updates, loss 0.199756
+r04-a5-22: 5000/10000 updates, loss 0.187725
+r04-a5-22: 7500/10000 updates, loss 0.131644
+r04-a5-22: 10000/10000 updates, loss 0.186079
+r04-a5-22: 384/384 certified, 1721/192
+A5: validation mean 1727/192; selected A5
+r04-a6-11: 2500/10000 updates, loss 0.386337
+r04-a6-11: 5000/10000 updates, loss 0.277406
+r04-a6-11: 7500/10000 updates, loss 0.220573
+r04-a6-11: 10000/10000 updates, loss 0.207827
+r04-a6-11: 384/384 certified, 3463/384
+r04-a6-22: 2500/10000 updates, loss 0.277958
+r04-a6-22: 5000/10000 updates, loss 0.224756
+r04-a6-22: 7500/10000 updates, loss 0.105346
+r04-a6-22: 10000/10000 updates, loss 0.180377
+r04-a6-22: 384/384 certified, 433/48
+A6: validation mean 2309/256; selected A5
+r04-a8-mlp-11: 2500/10000 updates, loss 0.262738
+r04-a8-mlp-11: 5000/10000 updates, loss 0.218505
+r04-a8-mlp-11: 7500/10000 updates, loss 0.111814
+r04-a8-mlp-11: 10000/10000 updates, loss 0.157210
+r04-a8-mlp-11: 384/384 certified, 3571/384
+r04-a8-mlp-22: 2500/10000 updates, loss 0.261622
+r04-a8-mlp-22: 5000/10000 updates, loss 0.210057
+r04-a8-mlp-22: 7500/10000 updates, loss 0.147408
+r04-a8-mlp-22: 10000/10000 updates, loss 0.146383
+r04-a8-mlp-22: 384/384 certified, 589/64
+A8-MLP: validation mean 7105/768; selected A5
+Finished 2026-12-01T00:37:54.4399713+00:00 with exit 0

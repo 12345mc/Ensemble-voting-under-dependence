@@ -57,7 +57,7 @@ def score(network, observations, *, device="cpu"):
 
 
 def collect(network, tasks, planning, *, policy_version, exploration=0.0, seeds=None, stable_ties=False,
-            reference=None, trace_comparison=None):
+            reference=None, trace_comparison=None, encode=None, score_batch=score):
     """Run one fixed policy wave. Returned replay contains only public tensors."""
     if seeds is None:
         seeds = (0,) * len(tasks)
@@ -73,8 +73,9 @@ def collect(network, tasks, planning, *, policy_version, exploration=0.0, seeds=
         pending = [index for index, env in enumerate(environments) if not env.terminated and not env.truncated]
         if not pending:
             break
-        public = [environments[index].observation for index in pending]
-        values = score(network, public)
+        public = [(environments[index].observation if encode is None else encode(environments[index].assessed))
+                  for index in pending]
+        values = score_batch(network, public)
         if stable_ties:
             chosen = (values >= values.max(dim=1, keepdim=True).values - 1e-6).to(torch.int8).argmax(dim=1)
         else:
