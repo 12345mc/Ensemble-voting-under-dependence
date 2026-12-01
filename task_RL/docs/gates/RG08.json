@@ -1,0 +1,18 @@
+{
+  "gate_id": "RG08",
+  "protocol_id": "RL2-20261130",
+  "dependencies": ["RG07"],
+  "status": "PASS",
+  "scope": "Five/seven-model structural learning, same-support prior shift and redundancy",
+  "checks": [
+    {"command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_structural_training.py r08", "exit_code": 0, "output": "artifacts/verification/RG08/training.json"},
+    {"command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/probe_general7.py", "exit_code": 0, "output": "artifacts/verification/RG08/general-seven.json"},
+    {"command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests", "exit_code": 0, "passed": 18}
+  ],
+  "seed_counts": {"mixed": 5, "biased": 2, "structural": 2},
+  "accepted_queries": 270023,
+  "updates": 270000,
+  "certified_evaluations": 1596,
+  "general_seven": {"Full7": "BLOCKED", "Restricted7": "DEFERRED"},
+  "next_action": "R08 complete"
+}

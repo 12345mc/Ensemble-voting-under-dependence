@@ -73,3 +73,20 @@ CUDA 计算空闲时可运行 `& $Py -B -u task_RL/tools/profile_r04_concurrency
 正式训练用 `task_RL/tools/train_n5_final.py`。`--smoke` 使用分开的运行目录和小预算。已有正式 checkpoint 时，可用 `task_RL/tools/run_n5_parallel.py` 在同一 CUDA 进程中恢复多个种子，训练与验证由隔离的 CPU 进程池执行。恢复时核对检查点身份并验证回合账本的已提交前缀。由调度状态记录各正式种子的累计预算。
 
 五个种子全部正常结束后，运行 `powershell -NoProfile -ExecutionPolicy Bypass -File task_RL/tools/run_r05_checks.ps1`。它依次复核训练、运行验证集评估冒烟、冻结 10 个模型，随后且只在冻结成功后启动独立评估和统计。若评估中断，可从 `-From evaluate` 恢复，也可用 `-EvaluationWorkers` 调整 CPU 并发。填写实测报告后执行 `task_RL/tools/accept_n5.py` 写入 RG05。[预算和选型](configs/n5/formal.json) · [进展记录](docs/progress.md)
+
+## R06–R08 结构训练与迁移
+
+从仓库根目录运行以下命令。R07 需要 RG06 通过，R08 需要 RG07 通过。以相同参数重新运行会从本地 `task_RL/artifacts/runs/structural/` 中的检查点继续。CUDA 训练按模型数量分桶，正式评估在 CPU 上逐回合重跑。
+
+```powershell
+$Py = 'task_RL/.venv/Scripts/python.exe'
+& $Py -B -u task_RL/tools/verify_structural.py
+& $Py -B -u task_RL/tools/train_structural.py pretrain direct transfer --seeds 11 22 33 44 55
+& $Py -B -u task_RL/tools/verify_structural_training.py r07
+& $Py -B -u task_RL/tools/train_structural.py mixed --seeds 11 22 33 44 55
+& $Py -B -u task_RL/tools/train_structural.py biased structural --seeds 11 22
+& $Py -B -u task_RL/tools/verify_structural_training.py r08
+& $Py -B -u task_RL/tools/probe_general7.py
+```
+
+各分组的初始化权重、查询与更新预算、逐位置结果和数学适用域见 [七模型报告](docs/n7_report.md)。

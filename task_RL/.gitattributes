@@ -1,5 +1,6 @@
-# R05 freeze records byte digests, including line endings, for these inputs.
+# Frozen evaluations and training checkpoints record these inputs by byte digest.
 configs/n5/formal.json text eol=lf
+configs/n7/structural.json text eol=lf
 docs/gates/RG04.json text eol=crlf
 docs/freeze_n5.json text eol=crlf
 tools/build_ablation_data.py text eol=lf
