@@ -1,0 +1,2 @@
+5 adaptive sum=51 over 10 fixed sum=76 over 10
+7 adaptive sum=280 over 35 fixed sum=511 over 35

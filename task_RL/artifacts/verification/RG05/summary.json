@@ -1,0 +1,15 @@
+{
+  "certified": 10440,
+  "completed_utc": "2026-12-01T02:46:21.022855+00:00",
+  "freeze_id": "7708e2666dfb40487334ba6d4748da3f53e19685290aa7c06cb95cb28ae6d812",
+  "research_outcome": "IMPROVED",
+  "statistics_sha256": "6a692cf20baa8be0c29be7635e81eb7f2afcd44a3314af799dea957b83ac5027",
+  "test_episodes": 10440,
+  "training_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ]
+}

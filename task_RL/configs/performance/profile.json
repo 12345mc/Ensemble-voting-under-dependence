@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "batch": 8,
+    "device": "cpu"
+  },
+  "fastest_matched_pipeline": "reference-cpu",
+  "learner_speedup_equal_batch": 1.2584530846478963,
+  "offline_candidate": {
+    "batch_size": 1024,
+    "path": "resident-cuda",
+    "peak_vram_bytes": 128045056,
+    "samples_per_second": 62984.057701368736,
+    "updates_per_second": 61.507868848992906
+  },
+  "online": {
+    "batch": 128,
+    "device": "cuda",
+    "replay_path": "pinned-cuda",
+    "update_to_data": 1
+  },
+  "performance_goal": "NOT_MET",
+  "pipeline_wall_improvement_equal_update_budget": 0.5260431287727042,
+  "profiled_windows": [
+    {
+      "batch_size": 128,
+      "path": "reference-cpu",
+      "peak_vram_bytes": 0,
+      "samples_per_second": 7847.929492983351,
+      "updates_per_second": 61.31194916393243
+    },
+    {
+      "batch_size": 128,
+      "path": "legacy-cuda",
+      "peak_vram_bytes": 75109376,
+      "samples_per_second": 6415.059994882687,
+      "updates_per_second": 50.11765621002099
+    },
+    {
+      "batch_size": 128,
+      "path": "pinned-cuda",
+      "peak_vram_bytes": 75182592,
+      "samples_per_second": 8073.052038761435,
+      "updates_per_second": 63.07071905282371
+    },
+    {
+      "batch_size": 128,
+      "path": "resident-cuda",
+      "peak_vram_bytes": 75646976,
+      "samples_per_second": 7934.347932209304,
+      "updates_per_second": 61.98709322038519
+    },
+    {
+      "batch_size": 256,
+      "path": "pinned-cuda",
+      "peak_vram_bytes": 82667520,
+      "samples_per_second": 16330.835370565876,
+      "updates_per_second": 63.79232566627295
+    },
+    {
+      "batch_size": 256,
+      "path": "resident-cuda",
+      "peak_vram_bytes": 83131904,
+      "samples_per_second": 15650.13325030598,
+      "updates_per_second": 61.133333009007735
+    },
+    {
+      "batch_size": 512,
+      "path": "pinned-cuda",
+      "peak_vram_bytes": 97638400,
+      "samples_per_second": 31277.881681163406,
+      "updates_per_second": 61.08961265852228
+    },
+    {
+      "batch_size": 512,
+      "path": "resident-cuda",
+      "peak_vram_bytes": 98102784,
+      "samples_per_second": 31796.481058488615,
+      "updates_per_second": 62.102502067360575
+    },
+    {
+      "batch_size": 1024,
+      "path": "pinned-cuda",
+      "peak_vram_bytes": 127580672,
+      "samples_per_second": 63700.35432909426,
+      "updates_per_second": 62.207377274506115
+    },
+    {
+      "batch_size": 1024,
+      "path": "resident-cuda",
+      "peak_vram_bytes": 128045056,
+      "samples_per_second": 62984.057701368736,
+      "updates_per_second": 61.507868848992906
+    }
+  ],
+  "protocol_id": "RL2-20261130",
+  "requested_stage": "R01",
+  "shard_sha256": "d01d09462733f898b4bced84e36856531bb97526cd548b49d371eb1fc9944e67",
+  "validation_timing_scope": "16 evenly spaced validation tasks for timing only",
+  "workers": 8
+}

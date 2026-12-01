@@ -1,0 +1,157 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/build_ablation_data.py",
+          "exit_code": 0,
+          "expected": "2048 contiguous training-only trajectory anchors",
+          "finished_at": "2026-12-01T00:02:45.9719934+00:00",
+          "id": "build-data",
+          "log_path": "artifacts/verification/RG04/build-data.log",
+          "sha256": "69849ea48ee6b3ab976dc50957a9872b2fe6a25a898e7ad331f0a5aaabfabaef",
+          "started_at": "2026-12-01T00:02:29.7482941+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+          "exit_code": 0,
+          "expected": "Public features, permutation equivariance, reward telescoping, legal and terminal targets",
+          "finished_at": "2026-12-01T00:07:09.9759051+00:00",
+          "id": "tests",
+          "log_path": "artifacts/verification/RG04/tests.log",
+          "sha256": "630a63de46f8e6b9cb8a873524ac6639d26bd3de527d6ba1c441741cd2c9792d",
+          "started_at": "2026-12-01T00:06:59.4649252+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_ablation.py",
+          "exit_code": 0,
+          "expected": "Six matched candidates with 10000 updates per seed and full validation",
+          "finished_at": "2026-12-01T00:37:54.4399713+00:00",
+          "id": "train",
+          "log_path": "artifacts/verification/RG04/train.log",
+          "sha256": "9e27554ef73a4849a37567570987dfbcdff9a4d29a1629e277835f0ee71e6b89",
+          "started_at": "2026-12-01T00:07:09.9831469+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_ablation.py",
+          "exit_code": 0,
+          "expected": "Hashes, matched budgets, next update replay, and sequential selection",
+          "finished_at": "2026-12-01T00:38:51.5495149+00:00",
+          "id": "verify",
+          "log_path": "artifacts/verification/RG04/verify.log",
+          "sha256": "0e7ad6ba74ea0f91f800e0464c35ddcd90bf353c77fcca129726ee2e4e3aebf7",
+          "started_at": "2026-12-01T00:38:24.9269421+00:00"
+        }
+      ],
+      "recorded_utc": "2026-12-01T00:38:51.728964+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/build_ablation_data.py",
+      "exit_code": 0,
+      "expected": "2048 contiguous training-only trajectory anchors",
+      "finished_at": "2026-12-01T00:02:45.9719934+00:00",
+      "id": "build-data",
+      "log_path": "artifacts/verification/RG04/build-data.log",
+      "sha256": "69849ea48ee6b3ab976dc50957a9872b2fe6a25a898e7ad331f0a5aaabfabaef",
+      "started_at": "2026-12-01T00:02:29.7482941+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+      "exit_code": 0,
+      "expected": "Public features, permutation equivariance, reward telescoping, legal and terminal targets",
+      "finished_at": "2026-12-01T00:07:09.9759051+00:00",
+      "id": "tests",
+      "log_path": "artifacts/verification/RG04/tests.log",
+      "sha256": "630a63de46f8e6b9cb8a873524ac6639d26bd3de527d6ba1c441741cd2c9792d",
+      "started_at": "2026-12-01T00:06:59.4649252+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_ablation.py",
+      "exit_code": 0,
+      "expected": "Six matched candidates with 10000 updates per seed and full validation",
+      "finished_at": "2026-12-01T00:37:54.4399713+00:00",
+      "id": "train",
+      "log_path": "artifacts/verification/RG04/train.log",
+      "sha256": "9e27554ef73a4849a37567570987dfbcdff9a4d29a1629e277835f0ee71e6b89",
+      "started_at": "2026-12-01T00:07:09.9831469+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_ablation.py",
+      "exit_code": 0,
+      "expected": "Hashes, matched budgets, next update replay, and sequential selection",
+      "finished_at": "2026-12-01T00:38:51.5495149+00:00",
+      "id": "verify",
+      "log_path": "artifacts/verification/RG04/verify.log",
+      "sha256": "0e7ad6ba74ea0f91f800e0464c35ddcd90bf353c77fcca129726ee2e4e3aebf7",
+      "started_at": "2026-12-01T00:38:24.9269421+00:00"
+    }
+  ],
+  "dependencies": [
+    "RG03"
+  ],
+  "gate_id": "RG04",
+  "input_hashes": {
+    "ARCHITECTURE.md": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+    "IMPLEMENTATION_PLAN.md": "c7bfa14d98d4e1eed1ca87c5a6e4d905f77fc145fb548d5016fdc2069375592d",
+    "configs/n5/ablation.json": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+    "docs/gates/RG00.json": "3d8ace38a3c98b8847019f76eabd6ffa838dc7fba94cb59bd9f7c9451befdc8e",
+    "docs/gates/RG01.json": "7cc9123b94df9338c76cdca39eb93fb1e0aa3c13c07d8a96d80a2afb04d8ff55",
+    "docs/gates/RG02.json": "98296ff31e8f7725f1df1cee63ab7c457ef3a218af894faa98c24d60bb82ed0b",
+    "docs/gates/RG03.json": "fbebc1deeee77d198d7750fbd756cc11637587335794cbd95cdacb5b9e6dbf99"
+  },
+  "next_action": "R04 complete. Selected A5 is recorded for a separately scoped R05",
+  "outputs": {
+    "artifacts/verification/RG04/ablation.json": "a0402ee3014351bddf5ea120b10f494076e1594abe97bf36b3f83edde9e390ae",
+    "artifacts/verification/RG04/trajectory-data.json": "4a853645458ee208c7c46ea8565fabfa5032ee476990d5b30c8972058075caef",
+    "artifacts/verification/RG04/verified.json": "d347ed689b4b2d7f0b9e3ce08d4335ce03a68177f64d0f39a2746c748b6d8012"
+  },
+  "protocol_id": "RL2-20261130",
+  "research_outcome": "IMPROVED",
+  "scope": "Validation-only selection of five-model RL2 feature, target, and architecture ablations",
+  "status": "PASS",
+  "subgates": {
+    "A2-reference": {
+      "scope": "Two matched seeds and full validation",
+      "status": "PASS"
+    },
+    "A3": {
+      "scope": "Two matched seeds and full validation",
+      "status": "PASS"
+    },
+    "A4": {
+      "scope": "Two matched seeds and full validation",
+      "status": "PASS"
+    },
+    "A5": {
+      "scope": "Two matched seeds and full validation",
+      "status": "PASS"
+    },
+    "A6": {
+      "scope": "Two matched seeds and full validation",
+      "status": "PASS"
+    },
+    "A7": {
+      "scope": "No complete verified certificate-cost labels",
+      "status": "DEFERRED"
+    },
+    "A8-MLP": {
+      "scope": "Two matched seeds and full validation",
+      "status": "PASS"
+    },
+    "A8-capacity": {
+      "scope": "Required matched MLP comparison completed",
+      "status": "DEFERRED"
+    }
+  }
+}

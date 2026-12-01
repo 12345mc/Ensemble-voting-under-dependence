@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "pairbench-external"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = []
+[project.scripts]
+pairbench = "pairbench.__main__:main"
+[tool.setuptools.packages.find]
+include = ["pairbench*"]
+[tool.setuptools.package-data]
+pairbench = ["fixtures/*/*.json", "fixtures/*/*.jsonl", "fixtures/*.json"]

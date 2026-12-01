@@ -1,0 +1,3 @@
+# Keep the exact contents named by the gate evidence digests.
+artifacts/verification/** -text whitespace=cr-at-eol
+source/rl_benchmark_suite/pairbench/fixtures/**/tasks.jsonl text eol=lf

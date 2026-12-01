@@ -1,0 +1,23 @@
+{
+  "finished_utc": "2026-12-01T11:38:20.914942+00:00",
+  "result": {
+    "cost_changes": 90,
+    "delta": "551/1920",
+    "episodes": 3840,
+    "interval": {
+      "ci": 0.95,
+      "clusters": 12,
+      "lower": 0.18748697916666665,
+      "replicates": 2000,
+      "seed": 20261201,
+      "unit": "profile_id",
+      "upper": 0.39897135416666657
+    },
+    "new_mean": "5667/640",
+    "new_proof_states": 2651,
+    "old_mean": "1097/120",
+    "tasks": 384,
+    "trace_changes": 1009
+  },
+  "started_utc": "2026-12-01T11:34:48.478163+00:00"
+}

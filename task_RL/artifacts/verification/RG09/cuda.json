@@ -1,0 +1,135 @@
+{
+  "a5_recovery": [
+    {
+      "bitwise": true,
+      "checkpoint": "artifacts/runs/n5/A5-C/r05-final-11/last.pt",
+      "seed": 11
+    },
+    {
+      "bitwise": true,
+      "checkpoint": "artifacts/runs/n5/A5-C/r05-final-22/last.pt",
+      "seed": 22
+    },
+    {
+      "bitwise": true,
+      "checkpoint": "artifacts/runs/n5/A5-C/r05-final-33/last.pt",
+      "seed": 33
+    },
+    {
+      "bitwise": true,
+      "checkpoint": "artifacts/runs/n5/A5-C/r05-final-44/last.pt",
+      "seed": 44
+    },
+    {
+      "bitwise": true,
+      "checkpoint": "artifacts/runs/n5/A5-C/r05-final-55/last.pt",
+      "seed": 55
+    }
+  ],
+  "cuda": "13.2",
+  "device": "NVIDIA GeForce RTX 5070",
+  "finished_utc": "2026-12-01T11:34:36.627464+00:00",
+  "mixed": {
+    "checkpoint": "artifacts/runs/structural/mixed-11/last.pt",
+    "checkpoint_sha256": "2384564c3890090f1f038272d35256176e857a672c744114f8757ab7ec211abf",
+    "medians": {
+      "eager": {
+        "seconds": 5.51662310003303,
+        "updates_per_second": 108.76218823004378,
+        "warmup_seconds": 0.2239801000105217
+      },
+      "graph": {
+        "seconds": 0.5085217000450939,
+        "updates_per_second": 1179.8906515627439,
+        "warmup_seconds": 0.03717010002583265
+      }
+    },
+    "updates_per_window": 600,
+    "warmup_updates": 24,
+    "windows": [
+      {
+        "eager": {
+          "loss": {
+            "5": 0.5227829813957214,
+            "7": 0.8933706283569336
+          },
+          "seconds": 5.642220200039446,
+          "updates_per_second": 106.34111727787675,
+          "warmup_seconds": 0.2239801000105217
+        },
+        "graph": {
+          "loss": {
+            "5": 0.518118143081665,
+            "7": 0.8948178291320801
+          },
+          "seconds": 0.5085217000450939,
+          "updates_per_second": 1179.8906515627439,
+          "warmup_seconds": 0.04004039999563247
+        },
+        "max_loss_abs_difference": 0.0046648383140563965,
+        "max_weight_abs_difference": 0.021593395620584488,
+        "order": [
+          "eager",
+          "graph"
+        ],
+        "weights_close_atol_1e_5_rtol_1e_4": false
+      },
+      {
+        "eager": {
+          "loss": {
+            "5": 0.5181168913841248,
+            "7": 0.8948249816894531
+          },
+          "seconds": 5.330645799986087,
+          "updates_per_second": 112.55671873782461,
+          "warmup_seconds": 0.20635110000148416
+        },
+        "graph": {
+          "loss": {
+            "5": 0.5089198350906372,
+            "7": 0.9046963453292847
+          },
+          "seconds": 0.5234110999153927,
+          "updates_per_second": 1146.3264728183785,
+          "warmup_seconds": 0.03717010002583265
+        },
+        "max_loss_abs_difference": 0.009871363639831543,
+        "max_weight_abs_difference": 0.008568212389945984,
+        "order": [
+          "graph",
+          "eager"
+        ],
+        "weights_close_atol_1e_5_rtol_1e_4": false
+      },
+      {
+        "eager": {
+          "loss": {
+            "5": 0.5127804279327393,
+            "7": 0.8896910548210144
+          },
+          "seconds": 5.51662310003303,
+          "updates_per_second": 108.76218823004378,
+          "warmup_seconds": 0.23266490001697093
+        },
+        "graph": {
+          "loss": {
+            "5": 0.513024091720581,
+            "7": 0.9107828140258789
+          },
+          "seconds": 0.5051929000765085,
+          "updates_per_second": 1187.6651471331713,
+          "warmup_seconds": 0.036747599951922894
+        },
+        "max_loss_abs_difference": 0.021091759204864502,
+        "max_weight_abs_difference": 0.006795287132263184,
+        "order": [
+          "eager",
+          "graph"
+        ],
+        "weights_close_atol_1e_5_rtol_1e_4": false
+      }
+    ]
+  },
+  "started_utc": "2026-12-01T11:33:57.291933+00:00",
+  "torch": "2.12.1+cu132"
+}

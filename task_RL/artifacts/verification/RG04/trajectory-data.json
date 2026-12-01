@@ -1,0 +1,22 @@
+{
+  "archive_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+  "audit": "artifacts/offline/A5-C/r04-trajectory-pilot/sequences.jsonl",
+  "audit_sha256": "a8a1c6b3c4417a121a0fe9490bac580a858e7f7e17966aa3773bc8cb757e0816",
+  "bank": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+  "length_counts": {
+    "1": 360,
+    "2": 341,
+    "3": 1347
+  },
+  "paths_with_original_continuation": 1950,
+  "phase": "R04",
+  "protocol": "A5-C",
+  "rows": 2048,
+  "schema_version": 1,
+  "seconds": 14.065172099974006,
+  "source_offline_id": "a124540555b0e1701423915d95fff5a2013f9dd2ba20ec87540b551e50697207",
+  "split": "train",
+  "tensors": "artifacts/offline/A5-C/r04-trajectory-pilot/tensors.npz",
+  "tensors_sha256": "a7ee242c01c1c970b03c28436603aba46488c741a9b0de727a2c0a3c0834db0b",
+  "terminal_paths": 1008
+}

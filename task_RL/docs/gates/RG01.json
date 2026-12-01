@@ -1,0 +1,211 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "128 certified episodes and identical trajectories in all four settings. 1/2/4 cold-warm windows retained from first attempt; 8 recovered with guarded trace replay",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_rollout.py --workers 8 --replay-reference",
+          "exit_code": 0,
+          "expected": "128 identical certified episodes with each worker count, cold and warm",
+          "finished_at": "2026-11-30T21:15:40.7517165+00:00",
+          "id": "rollout",
+          "log_path": "artifacts/verification/RG01/rollout-8-retry.log",
+          "previous_attempts": [
+            {
+              "exit_code": 1,
+              "finished_at": "2026-11-30T21:13:29.6864387+00:00",
+              "log_path": "artifacts/verification/RG01/rollout.log",
+              "sha256": "4d7b7892cfcf57dec1ebfd543ca7b0b13983319cd5830477dbf838e5eea826f2",
+              "started_at": "2026-11-30T21:00:28.6927474+00:00"
+            }
+          ],
+          "sha256": "9f661fa49fe7c2fe6ca224ecbf9578fb871e6313314d3ee6f8e6e2f67cea35ab",
+          "started_at": "2026-11-30T21:14:33.3301188+00:00"
+        },
+        {
+          "actual": "completed, see raw log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_learner.py",
+          "exit_code": 0,
+          "expected": "Real CUDA correctness and three 500-update windows per configuration",
+          "finished_at": "2026-11-30T21:20:20.955345+00:00",
+          "id": "learner",
+          "log_path": "artifacts/verification/RG01/learner.log",
+          "sha256": "135403c7dc025ff739ef069e270564c4e8e5550cd3ef6c24ebf69c729da1c08f",
+          "started_at": "2026-11-30T21:15:40.934215+00:00"
+        },
+        {
+          "actual": "completed, see raw log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_pipeline.py --include-rollout-profiles",
+          "exit_code": 0,
+          "expected": "Identical sequence and update budget in the common pipeline and UTD sweep",
+          "finished_at": "2026-11-30T21:23:08.397496+00:00",
+          "id": "pipeline",
+          "log_path": "artifacts/verification/RG01/pipeline.log",
+          "sha256": "a1193a1f2cc1cfb9cc749fe5d205925c02b27e10ed2b6abf91acb648925d1c98",
+          "started_at": "2026-11-30T21:20:20.956850+00:00"
+        },
+        {
+          "actual": "completed, see raw log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_rollout.py --validation-timing-only",
+          "exit_code": 0,
+          "expected": "Cold/warm certification timings on 16 validation tasks",
+          "finished_at": "2026-11-30T21:24:05.939953+00:00",
+          "id": "validation-timing",
+          "log_path": "artifacts/verification/RG01/validation-timing.log",
+          "sha256": "c5a33087dd57f697ecd07d5ce8d443d9b4945754fe70fcac850d66c06db0f109",
+          "started_at": "2026-11-30T21:23:08.398496+00:00"
+        },
+        {
+          "actual": "completed, see raw log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+          "exit_code": 0,
+          "expected": "Public replay and batched numerical contract tests pass",
+          "finished_at": "2026-11-30T21:24:17.643739+00:00",
+          "id": "tests",
+          "log_path": "artifacts/verification/RG01/tests.log",
+          "sha256": "b72e63bd945454f6ba9d51fed78dc9aca4a8139d37738e50ed84c7bc7687fec8",
+          "started_at": "2026-11-30T21:24:05.940953+00:00"
+        },
+        {
+          "actual": "completed, see raw log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_actor.py",
+          "exit_code": 0,
+          "expected": "CPU/CUDA masked actor timings on the same 128 public histories",
+          "finished_at": "2026-11-30T21:24:53.323689+00:00",
+          "id": "actor",
+          "log_path": "artifacts/verification/RG01/actor.log",
+          "sha256": "2e37623ec00566fec07d70edb7a4c9cce42af6540056ce25f428b6482da31e6f",
+          "started_at": "2026-11-30T21:24:30.132993+00:00"
+        },
+        {
+          "actual": "completed, see raw log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/select_profile.py",
+          "exit_code": 0,
+          "expected": "Complete R01 settings include measured actor",
+          "finished_at": "2026-11-30T21:25:50.315234+00:00",
+          "id": "selection",
+          "log_path": "artifacts/verification/RG01/selection-2.log",
+          "sha256": "09942dcdd83578978a0c625ec63755ccf07f2765e9e2df1366a06a98240fcf03",
+          "started_at": "2026-11-30T21:25:50.151245+00:00"
+        }
+      ],
+      "recorded_utc": "2026-11-30T21:25:50.323744+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "128 certified episodes and identical trajectories in all four settings. 1/2/4 cold-warm windows retained from first attempt; 8 recovered with guarded trace replay",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_rollout.py --workers 8 --replay-reference",
+      "exit_code": 0,
+      "expected": "128 identical certified episodes with each worker count, cold and warm",
+      "finished_at": "2026-11-30T21:15:40.7517165+00:00",
+      "id": "rollout",
+      "log_path": "artifacts/verification/RG01/rollout-8-retry.log",
+      "previous_attempts": [
+        {
+          "exit_code": 1,
+          "finished_at": "2026-11-30T21:13:29.6864387+00:00",
+          "log_path": "artifacts/verification/RG01/rollout.log",
+          "sha256": "4d7b7892cfcf57dec1ebfd543ca7b0b13983319cd5830477dbf838e5eea826f2",
+          "started_at": "2026-11-30T21:00:28.6927474+00:00"
+        }
+      ],
+      "sha256": "9f661fa49fe7c2fe6ca224ecbf9578fb871e6313314d3ee6f8e6e2f67cea35ab",
+      "started_at": "2026-11-30T21:14:33.3301188+00:00"
+    },
+    {
+      "actual": "completed, see raw log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_learner.py",
+      "exit_code": 0,
+      "expected": "Real CUDA correctness and three 500-update windows per configuration",
+      "finished_at": "2026-11-30T21:20:20.955345+00:00",
+      "id": "learner",
+      "log_path": "artifacts/verification/RG01/learner.log",
+      "sha256": "135403c7dc025ff739ef069e270564c4e8e5550cd3ef6c24ebf69c729da1c08f",
+      "started_at": "2026-11-30T21:15:40.934215+00:00"
+    },
+    {
+      "actual": "completed, see raw log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_pipeline.py --include-rollout-profiles",
+      "exit_code": 0,
+      "expected": "Identical sequence and update budget in the common pipeline and UTD sweep",
+      "finished_at": "2026-11-30T21:23:08.397496+00:00",
+      "id": "pipeline",
+      "log_path": "artifacts/verification/RG01/pipeline.log",
+      "sha256": "a1193a1f2cc1cfb9cc749fe5d205925c02b27e10ed2b6abf91acb648925d1c98",
+      "started_at": "2026-11-30T21:20:20.956850+00:00"
+    },
+    {
+      "actual": "completed, see raw log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_rollout.py --validation-timing-only",
+      "exit_code": 0,
+      "expected": "Cold/warm certification timings on 16 validation tasks",
+      "finished_at": "2026-11-30T21:24:05.939953+00:00",
+      "id": "validation-timing",
+      "log_path": "artifacts/verification/RG01/validation-timing.log",
+      "sha256": "c5a33087dd57f697ecd07d5ce8d443d9b4945754fe70fcac850d66c06db0f109",
+      "started_at": "2026-11-30T21:23:08.398496+00:00"
+    },
+    {
+      "actual": "completed, see raw log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+      "exit_code": 0,
+      "expected": "Public replay and batched numerical contract tests pass",
+      "finished_at": "2026-11-30T21:24:17.643739+00:00",
+      "id": "tests",
+      "log_path": "artifacts/verification/RG01/tests.log",
+      "sha256": "b72e63bd945454f6ba9d51fed78dc9aca4a8139d37738e50ed84c7bc7687fec8",
+      "started_at": "2026-11-30T21:24:05.940953+00:00"
+    },
+    {
+      "actual": "completed, see raw log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_actor.py",
+      "exit_code": 0,
+      "expected": "CPU/CUDA masked actor timings on the same 128 public histories",
+      "finished_at": "2026-11-30T21:24:53.323689+00:00",
+      "id": "actor",
+      "log_path": "artifacts/verification/RG01/actor.log",
+      "sha256": "2e37623ec00566fec07d70edb7a4c9cce42af6540056ce25f428b6482da31e6f",
+      "started_at": "2026-11-30T21:24:30.132993+00:00"
+    },
+    {
+      "actual": "completed, see raw log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/select_profile.py",
+      "exit_code": 0,
+      "expected": "Complete R01 settings include measured actor",
+      "finished_at": "2026-11-30T21:25:50.315234+00:00",
+      "id": "selection",
+      "log_path": "artifacts/verification/RG01/selection-2.log",
+      "sha256": "09942dcdd83578978a0c625ec63755ccf07f2765e9e2df1366a06a98240fcf03",
+      "started_at": "2026-11-30T21:25:50.151245+00:00"
+    }
+  ],
+  "dependencies": [
+    "RG00"
+  ],
+  "gate_id": "RG01",
+  "input_hashes": {
+    "docs/gates/RG00.json": "3d8ace38a3c98b8847019f76eabd6ffa838dc7fba94cb59bd9f7c9451befdc8e",
+    "requirements.lock": "e4e11967d4518016b81f371447ab8cd63a78371aadfa6e78a53ddc64846206bd"
+  },
+  "next_action": "R02 full training-bank coverage and legacy validation replay",
+  "outputs": {
+    "artifacts/verification/RG01/actor.json": "c3340e2b052664be163705798cd8cd76aea3fec262d089fb03518a8608dfedd6",
+    "artifacts/verification/RG01/correctness.json": "58581cbdbd9e7d11e0d8238f15c40d7964d450f48b24e0255834621793be8e03",
+    "artifacts/verification/RG01/gpu-samples.csv": "1e635954616271f21288b08ece569e7850f6d240fbe70aede9de9e4cf0bd28ab",
+    "artifacts/verification/RG01/learner.json": "3c064218b74bbde2acca8a6428c6b959641e97e0f6eb991093e40aaf380a9a29",
+    "artifacts/verification/RG01/pipeline.csv": "b00582ba17e0e624c385ce376f3abf703a08309a8529b181d8d15e1ec38cc091",
+    "artifacts/verification/RG01/pipeline.json": "68e71092046689d455145e216d272186f72bb0ad2cc53274f2d1a23c9411e60a",
+    "artifacts/verification/RG01/rollout-1.json": "ed75afb44d3501d02afdaf301258dbbb92b0dca13dd554c6124939594101f555",
+    "artifacts/verification/RG01/rollout-2.json": "cb846372f175eac300af0c9529d33102e211d4087cef2ff2f282adaef7d40e91",
+    "artifacts/verification/RG01/rollout-4.json": "cbeeb7d855a5947da3e88b485f29c32362b429fb88fc1bc85444f79778a77a24",
+    "artifacts/verification/RG01/rollout-8.json": "fe13b892cac8467c32bceb04fc71eaaf528dfe29fd6b27ed5fb15bccc50876d5",
+    "artifacts/verification/RG01/validation-timing.json": "39e93b50a37afc25708b25a7f58486583a85b35629849fe5ce11d5b3d1fe152f",
+    "configs/performance/profile.json": "f94033772bc2bf73d190d13a8248d9cab97d8ef635c57b1111c31edd1b97a87e"
+  },
+  "protocol_id": "RL2-20261130",
+  "research_outcome": "IMPROVED",
+  "scope": "Five-model GPU correctness and shared trajectory profiling",
+  "status": "PASS"
+}

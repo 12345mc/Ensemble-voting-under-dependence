@@ -1,0 +1,34 @@
+{
+  "python": "3.12.15",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.12.1+cu132",
+    "scikit-learn": "1.9.1",
+    "pytest": "9.2.0"
+  },
+  "platform": "Windows-11-10.0.26100-SP0",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "logical_cpus": 18,
+  "ram": {
+    "total_bytes": 25431490560,
+    "available_bytes": 4494176256
+  },
+  "workspace_free_bytes": 308918218752,
+  "gpus": [
+    "NVIDIA GeForce RTX 5060 Laptop GPU, 596.56, 12.0, 8151 MiB"
+  ],
+  "tensor_device": "cuda",
+  "torch_cuda_runtime": "13.2",
+  "cuda_toolkit": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+  "legacy_interfaces": {
+    "ensemble_lp.state_table": "(k)",
+    "robust_weighted.enumerate_rules": "(k)",
+    "robust_weighted.optimize_weights": "(ps, pair_moments=None, rules=None, certify=False)",
+    "robust_weighted.fixed_rule_bounds": "(ps, payoff, pair_moments=None, certify=False)",
+    "pair_query.moment_polytope": "(ps, known=None)",
+    "pair_query.worst_remaining_width": "(P, query_pairs=(), epsilon=0.0)",
+    "adaptive_policies.score_myopic_vwq": "(ps, known, edge, rules=None)",
+    "adaptive_policies.score_myopic_reweight_product": "(ps, known, edge, rules)"
+  }
+}

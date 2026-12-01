@@ -1,0 +1,4 @@
+﻿Started 2026-12-01T02:10:23.0448816+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/freeze_n5.py
+Frozen 7708e2666dfb40487334ba6d4748da3f53e19685290aa7c06cb95cb28ae6d812: 10 policy SHA-256 values, 4 banks, 10440 episodes
+Finished 2026-12-01T02:10:24.9838923+00:00 with exit 0

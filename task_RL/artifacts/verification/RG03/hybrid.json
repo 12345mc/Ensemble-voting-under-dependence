@@ -1,0 +1,261 @@
+{
+  "all_updates_matched": 29004,
+  "cost_label_subgate": "DEFERRED_PARTIAL_REACHABILITY_TABLE",
+  "exact_subgate": "BLOCKED_MISSING_VERIFIABLE_FACE_CATALOGUE",
+  "offline_id": "a124540555b0e1701423915d95fff5a2013f9dd2ba20ec87540b551e50697207",
+  "protocol": "A5-C",
+  "schema_version": 1,
+  "selected": "uniform",
+  "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+  "trials": [
+    {
+      "actual_queries": 20002,
+      "cuda_mixed_resume_next_update_bitwise": true,
+      "episodes": 2235,
+      "last_sha256": "447aad4ffe0bd59684da25ecd1f33fab619938c688d3341c2cc5877aebb2c7da",
+      "learner_seconds": {
+        "mixed": 262.9845130004687,
+        "offline": 149.62154050020035
+      },
+      "samples": {
+        "offline": {
+          "duplicates_within_batch": 0,
+          "early": 713043,
+          "late": 513112,
+          "middle": 832034,
+          "samples": 2496256,
+          "terminal": 438067
+        },
+        "online": {
+          "duplicates_within_batch": 0,
+          "early": 529341,
+          "late": 178177,
+          "middle": 374417,
+          "samples": 1216256,
+          "terminal": 134321
+        }
+      },
+      "seed": 11,
+      "strategy": "uniform",
+      "unique_train_tasks": 1536,
+      "updates": 29004,
+      "validation": [
+        {
+          "budget": 0,
+          "certified": 384,
+          "cost": "293/32",
+          "elapsed_seconds": 192.6491378999781,
+          "hash": "570beb752cadc0997e745939f84fa45bcf83b119ecdaeb6a03719aedbb6c6397",
+          "model": "artifacts/runs/n5/A5-C/r03-uniform-11/policy-0.pt",
+          "queries": 0,
+          "unique_tasks": 0,
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r03-uniform-11/validation-0.json",
+          "validation_sha256": "f91600413e10307f6fba628178b3d08e857720a89486c509834415a66f0265b6"
+        },
+        {
+          "budget": 20000,
+          "certified": 384,
+          "cost": "3445/384",
+          "elapsed_seconds": 726.9060524001252,
+          "hash": "447eb7dd3ce101309cf3274ff66b7b293cc4ecbd9cf8a734652418e98a4d7f82",
+          "model": "artifacts/runs/n5/A5-C/r03-uniform-11/policy-20000.pt",
+          "queries": 20002,
+          "unique_tasks": 1536,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r03-uniform-11/validation-20000.json",
+          "validation_sha256": "7e4bc7c8d6fdb9ac4e23753147d071e02d6191cf890bb34522eb318de350e354"
+        }
+      ],
+      "wall_seconds": 728.3938779000891
+    },
+    {
+      "actual_queries": 20003,
+      "cuda_mixed_resume_next_update_bitwise": true,
+      "episodes": 2223,
+      "last_sha256": "b82fe79d49a31e0226a5b83e559bc563cd48b6e626b7f728e9f887e444068162",
+      "learner_seconds": {
+        "mixed": 261.92132950003725,
+        "offline": 149.0170692000538
+      },
+      "samples": {
+        "offline": {
+          "duplicates_within_batch": 0,
+          "early": 712344,
+          "late": 512670,
+          "middle": 832499,
+          "samples": 2496256,
+          "terminal": 438743
+        },
+        "online": {
+          "duplicates_within_batch": 0,
+          "early": 526538,
+          "late": 186436,
+          "middle": 368820,
+          "samples": 1216256,
+          "terminal": 134462
+        }
+      },
+      "seed": 22,
+      "strategy": "uniform",
+      "unique_train_tasks": 1536,
+      "updates": 29004,
+      "validation": [
+        {
+          "budget": 0,
+          "certified": 384,
+          "cost": "1759/192",
+          "elapsed_seconds": 184.44086169998627,
+          "hash": "bbdfd4282807597431b92366155d93207f4f58c883b0c4389ed05c4d0cdc45f6",
+          "model": "artifacts/runs/n5/A5-C/r03-uniform-22/policy-0.pt",
+          "queries": 0,
+          "unique_tasks": 0,
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r03-uniform-22/validation-0.json",
+          "validation_sha256": "c807dbf36508b10c8317177d40469504973243269c1ecb745f2160e34d6b2b0e"
+        },
+        {
+          "budget": 20000,
+          "certified": 384,
+          "cost": "573/64",
+          "elapsed_seconds": 737.3273072000593,
+          "hash": "631708430fd74f0762943b5b11c9cf1d5f7073a28f41d54410ad1f4ce8e4d214",
+          "model": "artifacts/runs/n5/A5-C/r03-uniform-22/policy-20000.pt",
+          "queries": 20003,
+          "unique_tasks": 1536,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r03-uniform-22/validation-20000.json",
+          "validation_sha256": "1de7059155f6f2fea16e13e67bddb703e2437679cfe369e8ad60eead816cb1c1"
+        }
+      ],
+      "wall_seconds": 738.8361391001381
+    },
+    {
+      "actual_queries": 20005,
+      "cuda_mixed_resume_next_update_bitwise": true,
+      "episodes": 2223,
+      "last_sha256": "1993ee61ff78b460e5da1e35b05aa29ce3b040aa4705a36da19381bbaea09b1c",
+      "learner_seconds": {
+        "mixed": 246.25499010062777,
+        "offline": 144.21600779972505
+      },
+      "samples": {
+        "offline": {
+          "duplicates_within_batch": 0,
+          "early": 624064,
+          "late": 624064,
+          "middle": 868088,
+          "samples": 2496256,
+          "terminal": 380040
+        },
+        "online": {
+          "duplicates_within_batch": 0,
+          "early": 304064,
+          "late": 304064,
+          "middle": 418088,
+          "samples": 1216256,
+          "terminal": 190040
+        }
+      },
+      "seed": 11,
+      "strategy": "stratified",
+      "unique_train_tasks": 1536,
+      "updates": 29004,
+      "validation": [
+        {
+          "budget": 0,
+          "certified": 384,
+          "cost": "3551/384",
+          "elapsed_seconds": 195.63564049999695,
+          "hash": "f2ba45bda69f2a12bd13d89402721b0e1973fc9f8af8294a422ea2c9a01d0aff",
+          "model": "artifacts/runs/n5/A5-C/r03-stratified-11/policy-0.pt",
+          "queries": 0,
+          "unique_tasks": 0,
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r03-stratified-11/validation-0.json",
+          "validation_sha256": "e99e9b4c16515f50d6f091de43e80133e8882dc3068105070837116ec4a52e0b"
+        },
+        {
+          "budget": 20000,
+          "certified": 384,
+          "cost": "3479/384",
+          "elapsed_seconds": 752.0810934000183,
+          "hash": "1d7efa4a526d8eeeb3bf813e434db9a7967775b9e074a39e89a1f66ab53a6b0a",
+          "model": "artifacts/runs/n5/A5-C/r03-stratified-11/policy-20000.pt",
+          "queries": 20005,
+          "unique_tasks": 1536,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r03-stratified-11/validation-20000.json",
+          "validation_sha256": "98c2bd0efd474ac52d287839d0e1836c4f70e10645a86d8fbc09f3dda97fd230"
+        }
+      ],
+      "wall_seconds": 753.5802205000073
+    },
+    {
+      "actual_queries": 20007,
+      "cuda_mixed_resume_next_update_bitwise": true,
+      "episodes": 2241,
+      "last_sha256": "89a077d4dcbb48b5abd2e01ef67ec6594c4d3d7b3583dec70a1fce2f1067887c",
+      "learner_seconds": {
+        "mixed": 268.8220015000552,
+        "offline": 140.80702429974917
+      },
+      "samples": {
+        "offline": {
+          "duplicates_within_batch": 0,
+          "early": 624064,
+          "late": 624064,
+          "middle": 868088,
+          "samples": 2496256,
+          "terminal": 380040
+        },
+        "online": {
+          "duplicates_within_batch": 0,
+          "early": 304064,
+          "late": 304064,
+          "middle": 418088,
+          "samples": 1216256,
+          "terminal": 190040
+        }
+      },
+      "seed": 22,
+      "strategy": "stratified",
+      "unique_train_tasks": 1536,
+      "updates": 29004,
+      "validation": [
+        {
+          "budget": 0,
+          "certified": 384,
+          "cost": "1757/192",
+          "elapsed_seconds": 190.9565773999784,
+          "hash": "37c0c49a72db3b2fb295e68d55397b18fe53efb00c84cbfa4420043ade75b568",
+          "model": "artifacts/runs/n5/A5-C/r03-stratified-22/policy-0.pt",
+          "queries": 0,
+          "unique_tasks": 0,
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r03-stratified-22/validation-0.json",
+          "validation_sha256": "dbf804e3fa8ebc3c438fd089b92a60e94d9b4cdfd180389143ee66e71a789784"
+        },
+        {
+          "budget": 20000,
+          "certified": 384,
+          "cost": "1153/128",
+          "elapsed_seconds": 775.3116447998909,
+          "hash": "a88f97d9fa70c57a01089f8a47b0957792c7f8e8ce526a83def6fae55e10d668",
+          "model": "artifacts/runs/n5/A5-C/r03-stratified-22/policy-20000.pt",
+          "queries": 20007,
+          "unique_tasks": 1536,
+          "updates": 29004,
+          "validation": "artifacts/runs/n5/A5-C/r03-stratified-22/validation-20000.json",
+          "validation_sha256": "71d41e21a8364afe72c5f0f204134d5a0df9aface44e79f5663cb8169f8f9f0b"
+        }
+      ],
+      "wall_seconds": 776.7969323999714
+    }
+  ],
+  "validation_means": {
+    "r02-coverage": "6971/768",
+    "stratified": "3469/384",
+    "uniform": "6883/768"
+  }
+}

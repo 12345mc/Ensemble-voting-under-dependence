@@ -1,0 +1,13 @@
+{
+  "gate_id": "RG06",
+  "protocol_id": "RL2-20261130",
+  "dependencies": ["RG05"],
+  "status": "PASS",
+  "scope": "PairBench structural certification for five and seven classifiers",
+  "checks": [
+    {"command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_structural.py", "exit_code": 0, "output": "artifacts/verification/RG06/structural.json"},
+    {"command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests", "exit_code": 0, "passed": 18}
+  ],
+  "general_seven": "Outside the structural proof domain",
+  "next_action": "R07 seven-model direct learning and transfer"
+}

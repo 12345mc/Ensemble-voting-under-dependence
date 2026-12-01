@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "protocol_id": "RL2-20261130",
+  "protocol": "A5-C",
+  "stage": "R03",
+  "seeds": [11, 22],
+  "strategies": ["uniform", "stratified"],
+  "offline_updates": 10000,
+  "online_interactions": 20000,
+  "total_updates": 29004,
+  "wall_seconds": 21600,
+  "offline_online_ratio": [1, 1],
+  "depth_weights": [25, 35, 25, 15],
+  "source_bank": "train"
+}

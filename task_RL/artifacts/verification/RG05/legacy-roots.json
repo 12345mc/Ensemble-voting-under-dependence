@@ -1,0 +1,23 @@
+{
+  "matches_r00": true,
+  "roots": {
+    "task_b2": {
+      "bytes": 13444757,
+      "exclusions": [
+        ".pytest_cache",
+        "__pycache__"
+      ],
+      "files": 232,
+      "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+    },
+    "task_extention": {
+      "bytes": 6587195450,
+      "exclusions": [
+        ".pytest_cache",
+        "__pycache__"
+      ],
+      "files": 57306,
+      "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+    }
+  }
+}

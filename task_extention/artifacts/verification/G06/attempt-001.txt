@@ -1,0 +1,41 @@
+[task_extention/tools/check_learning.py]
+r3_table1 seed=11 queries=0 updates=0 validation=8/3
+r3_table1 seed=11 queries=400 updates=138 validation=3
+r3_table1 seed=11 queries=802 updates=338 validation=8/3
+r3_table1 seed=11 queries=1202 updates=538 validation=8/3
+r3_table1 seed=11 queries=1600 updates=738 validation=8/3
+r3_table1 seed=11 queries=2000 updates=938 validation=8/3
+r3_table1 seed=11 queries=2401 updates=1138 validation=8/3
+r3_table1 seed=11 queries=2801 updates=1338 validation=8/3
+r3_table1 seed=11 queries=3001 updates=1438 validation=8/3
+hidden_triple5 seed=11 queries=0 updates=0 validation=9
+hidden_triple5 seed=11 queries=401 updates=138 validation=34/5
+hidden_triple5 seed=11 queries=801 updates=338 validation=34/5
+hidden_triple5 seed=11 queries=1204 updates=540 validation=81/10
+hidden_triple5 seed=11 queries=1607 updates=740 validation=69/10
+hidden_triple5 seed=11 queries=2004 updates=940 validation=81/10
+hidden_triple5 seed=11 queries=2403 updates=1138 validation=81/10
+hidden_triple5 seed=11 queries=2805 updates=1340 validation=69/10
+hidden_triple5 seed=11 queries=3201 updates=1538 validation=33/5
+hidden_triple5 seed=11 queries=3603 updates=1738 validation=33/5
+hidden_triple5 seed=11 queries=4004 updates=1940 validation=69/10
+r3_table1: 1438 updates, best=8/3, gap=1/3 (NOT_MET)
+hidden_triple5: 1940 updates, best=33/5, gap=3/2 (NOT_MET)
+{'cuda': False, 'torch': '2.12.1+cpu'}
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 40 items
+
+task_extention\tests\test_benchmarks.py .....                            [ 12%]
+task_extention\tests\test_certification.py .......                       [ 30%]
+task_extention\tests\test_external.py ....                               [ 40%]
+task_extention\tests\test_installation.py .                              [ 42%]
+task_extention\tests\test_learning.py ....                               [ 52%]
+task_extention\tests\test_math.py ............                           [ 82%]
+task_extention\tests\test_tasks_environment.py .......                   [100%]
+
+============================= 40 passed in 8.70s ==============================

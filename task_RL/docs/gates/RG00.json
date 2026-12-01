@@ -1,0 +1,49 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "1536 unique train, 384 unique validation, 4 test manifests hash-verified, 5 policies loaded and chose legal actions, both old roots unchanged",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/audit_inputs.py --report <verified third-version PDF>",
+          "exit_code": 0,
+          "expected": "1536 train, 384 validation, 4 hash-only test banks, 5 inference checkpoints and invariant old roots",
+          "finished_at": "2026-11-30T20:56:40.9203463+00:00",
+          "id": "input-audit",
+          "log_path": "artifacts/verification/RG00/attempt-002.txt",
+          "sha256": "8ed43b070140b5d65ac77a5ab8590387d2aa0c7f5940f23aa6de27e8d794b149",
+          "started_at": "2026-11-30T20:56:02.2450191+00:00"
+        }
+      ],
+      "recorded_utc": "2026-11-30T20:57:21.647289+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "1536 unique train, 384 unique validation, 4 test manifests hash-verified, 5 policies loaded and chose legal actions, both old roots unchanged",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/audit_inputs.py --report <verified third-version PDF>",
+      "exit_code": 0,
+      "expected": "1536 train, 384 validation, 4 hash-only test banks, 5 inference checkpoints and invariant old roots",
+      "finished_at": "2026-11-30T20:56:40.9203463+00:00",
+      "id": "input-audit",
+      "log_path": "artifacts/verification/RG00/attempt-002.txt",
+      "sha256": "8ed43b070140b5d65ac77a5ab8590387d2aa0c7f5940f23aa6de27e8d794b149",
+      "started_at": "2026-11-30T20:56:02.2450191+00:00"
+    }
+  ],
+  "dependencies": [],
+  "gate_id": "RG00",
+  "input_hashes": {
+    "IMPLEMENTATION_PLAN.md": "c7bfa14d98d4e1eed1ca87c5a6e4d905f77fc145fb548d5016fdc2069375592d",
+    "docs/source_manifest.json": "13dcf025251067f2e8bad53a18a48aa7613f468fc2b0909714b31ddac6a93feb"
+  },
+  "next_action": "R01 CPU/CUDA correctness and end-to-end profiling",
+  "outputs": {
+    "artifacts/imports/manifest.json": "252522b508b5b73513e7af3705a5efe66db53d1298655a4f66439303fb96ea50",
+    "artifacts/verification/RG00/banks.json": "d899ce16edb3d7049a45e37bfb1ad2214fe24338e9301c8b860c4a7766ba48c2",
+    "requirements.lock": "e4e11967d4518016b81f371447ab8cd63a78371aadfa6e78a53ddc64846206bd"
+  },
+  "protocol_id": "RL2-20261130",
+  "scope": "Freeze five-model banks and original RL checkpoint inputs",
+  "status": "PASS"
+}

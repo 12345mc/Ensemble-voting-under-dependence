@@ -1,0 +1,56 @@
+{
+  "general_fixture": {
+    "dataset": "01f5e63dee0c5366ad23e1a28de0ada7cf4f3d843810c9dd7d72afd5ce21ae4c",
+    "name": "b8_mixed_7",
+    "tasks": 4
+  },
+  "math_pilot": {
+    "bounds_for_fixed_majority": {
+      "0": {
+        "columns": 128,
+        "equalities": 8,
+        "generic_accuracy_upper": "1",
+        "lower": "19/40",
+        "realized": "653743/800000",
+        "structural": "UNRESOLVED",
+        "upper": "1",
+        "width": "21/40"
+      },
+      "20": {
+        "columns": 128,
+        "equalities": 28,
+        "generic_accuracy_upper": "1",
+        "lower": "2563/4800",
+        "realized": "653743/800000",
+        "structural": "UNRESOLVED",
+        "upper": "931/1000",
+        "width": "9529/24000"
+      },
+      "21": {
+        "columns": 128,
+        "equalities": 29,
+        "generic_accuracy_upper": "1",
+        "lower": "13199/24000",
+        "realized": "653743/800000",
+        "structural": "UNRESOLVED",
+        "upper": "931/1000",
+        "width": "1829/4800"
+      },
+      "6": {
+        "columns": 128,
+        "equalities": 14,
+        "generic_accuracy_upper": "1",
+        "lower": "1493/3000",
+        "realized": "653743/800000",
+        "structural": "UNRESOLVED",
+        "upper": "1",
+        "width": "1507/3000"
+      }
+    },
+    "fixture": "b2_width7_7",
+    "task": "0e8ff765a2cd6c6c529bdeace62277e6149101a5126a972e81bb6318d3175a15"
+  },
+  "reason": "No complete rule/outer optimizer or reliable completion-bound certificate for Full7",
+  "restricted_status": "DEFERRED",
+  "status": "BLOCKED"
+}

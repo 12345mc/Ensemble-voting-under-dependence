@@ -1,0 +1,11 @@
+{
+  "rule_counts": {
+    "3": 4,
+    "5": 81
+  },
+  "star_exact": "37/38",
+  "star_best_equal_subset": "18/19",
+  "star_all_equal": "15/19",
+  "triangle_exact": "163/200",
+  "triangle_strict_gain": "0 <= lambda < 1/31"
+}

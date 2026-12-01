@@ -1,0 +1,27 @@
+Started 2026-11-30T22:04:03.094094+00:00
+r02-coverage-22 wave 8: queries 6009, updates 5004, unique tasks 649, elapsed 196.9s
+r02-coverage-22 6000: certified 384, mean 3529/384, 5004 updates, unique 649
+r02-coverage-22 wave 18: queries 14053, updates 13056, unique tasks 1536, elapsed 522.9s
+r02-coverage-22 wave 19: queries 14900, updates 13904, unique tasks 1536, elapsed 548.2s
+r02-coverage-22 wave 20: queries 14995, updates 13996, unique tasks 1536, elapsed 552.3s
+r02-coverage-22 wave 21: queries 15005, updates 14004, unique tasks 1536, elapsed 554.4s
+r02-coverage-22 15000: certified 384, mean 3499/384, 14004 updates, unique 1536
+r02-coverage-22 wave 25: queries 16152, updates 15156, unique tasks 1536, elapsed 663.8s
+r02-coverage-22 wave 26: queries 17328, updates 16332, unique tasks 1536, elapsed 700.7s
+r02-coverage-22 wave 27: queries 18489, updates 17492, unique tasks 1536, elapsed 734.6s
+r02-coverage-22 wave 28: queries 19643, updates 18644, unique tasks 1536, elapsed 768.1s
+r02-coverage-22 wave 29: queries 20808, updates 19812, unique tasks 1536, elapsed 801.5s
+r02-coverage-22 wave 30: queries 21977, updates 20980, unique tasks 1536, elapsed 835.2s
+r02-coverage-22 wave 31: queries 23116, updates 22120, unique tasks 1536, elapsed 866.8s
+r02-coverage-22 wave 32: queries 24257, updates 23260, unique tasks 1536, elapsed 899.4s
+r02-coverage-22 wave 33: queries 25427, updates 24428, unique tasks 1536, elapsed 932.5s
+r02-coverage-22 wave 34: queries 26554, updates 25556, unique tasks 1536, elapsed 963.6s
+r02-coverage-22 wave 35: queries 27710, updates 26712, unique tasks 1536, elapsed 998.2s
+r02-coverage-22 wave 36: queries 27932, updates 26936, unique tasks 1536, elapsed 1006.3s
+r02-coverage-22 wave 37: queries 29044, updates 28048, unique tasks 1536, elapsed 1039.8s
+r02-coverage-22 wave 38: queries 29915, updates 28916, unique tasks 1536, elapsed 1066.3s
+r02-coverage-22 wave 39: queries 29985, updates 28988, unique tasks 1536, elapsed 1070.2s
+r02-coverage-22 wave 40: queries 29995, updates 28996, unique tasks 1536, elapsed 1072.2s
+r02-coverage-22 wave 41: queries 30005, updates 29004, unique tasks 1536, elapsed 1074.7s
+r02-coverage-22 30000: certified 384, mean 1165/128, 29004 updates, unique 1536
+Finished 2026-11-30T22:23:10.865399+00:00 with exit 0

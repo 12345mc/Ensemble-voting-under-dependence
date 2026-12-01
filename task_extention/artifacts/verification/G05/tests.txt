@@ -1,0 +1,23 @@
+[task_extention/tools/check_external.py]
+----------------------------------------------------------------------
+Ran 8 tests in 7.148s
+
+OK
+External bank 9fa0a5c1acea7e429d2fd5cdedff3b7334527d83fc6c9fcabf8cd8faa60c45cf: {'uci-144': 10, 'uci-17': 10}, exact row counts and offline rebuild passed
+PairBench development fixture: 118 certified proofs replayed
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 36 items
+
+task_extention\tests\test_benchmarks.py .....                            [ 13%]
+task_extention\tests\test_certification.py .......                       [ 33%]
+task_extention\tests\test_external.py ....                               [ 44%]
+task_extention\tests\test_installation.py .                              [ 47%]
+task_extention\tests\test_math.py ............                           [ 80%]
+task_extention\tests\test_tasks_environment.py .......                   [100%]
+
+============================= 36 passed in 6.75s ==============================

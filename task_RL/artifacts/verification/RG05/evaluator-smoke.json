@@ -1,0 +1,7 @@
+{
+  "bootstrap_replicates": 2000,
+  "episodes": 30,
+  "split": "validation",
+  "tasks": 3,
+  "verified_unique_state_proofs": 153
+}

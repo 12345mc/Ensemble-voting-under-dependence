@@ -1,0 +1,28 @@
+﻿Started 2026-12-01T01:51:03.2310340+00:00
+R05 concurrent seeds [11, 22, 33, 44, 55], one CUDA process, 12 train and 4 validation CPU workers
+R05 formal seed 11 complete (1/5)
+R05 formal seed 22 complete (2/5)
+r05-final-44: 26341 queries, 27476 updates, 1536 tasks, 1182.0s
+r05-final-33: 26270 queries, 27427 updates, 1536 tasks, 1204.6s
+r05-final-55: 5801 queries, 13311 updates, 640 tasks, 360.6s
+r05-final-55: 6005 queries, 13448 updates, 662 tasks, 383.2s
+r05-final-44: 29994 queries, 29995 updates, 1536 tasks, 1303.0s
+r05-final-44: 30003 queries, 30000 updates, 1536 tasks, 1304.8s
+r05-final-33: 29991 queries, 29993 updates, 1536 tasks, 1319.6s
+r05-final-33: 30000 queries, 30000 updates, 1536 tasks, 1321.9s
+r05-final-55: checkpoint 6000, certified 384, mean 1153/128
+r05-final-55: 7135 queries, 14231 updates, 790 tasks, 565.9s
+r05-final-44: checkpoint 30000, certified 384, mean 851/96
+R05 formal seed 44 complete (3/5)
+r05-final-33: checkpoint 30000, certified 384, mean 1705/192
+R05 formal seed 33 complete (4/5)
+r05-final-55: 12783 queries, 18126 updates, 1430 tasks, 707.2s
+r05-final-55: 15000 queries, 19655 updates, 1536 tasks, 761.7s
+r05-final-55: checkpoint 15000, certified 384, mean 431/48
+r05-final-55: 20762 queries, 23628 updates, 1536 tasks, 946.2s
+r05-final-55: 26394 queries, 27513 updates, 1536 tasks, 1073.9s
+r05-final-55: 29992 queries, 29994 updates, 1536 tasks, 1159.3s
+r05-final-55: 30009 queries, 30000 updates, 1536 tasks, 1160.0s
+r05-final-55: checkpoint 30000, certified 384, mean 3431/384
+R05 formal seed 55 complete (5/5)
+Finished 2026-12-01T02:08:51.0429097+00:00 with exit 0

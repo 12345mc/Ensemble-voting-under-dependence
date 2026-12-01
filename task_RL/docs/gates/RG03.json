@@ -1,0 +1,222 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/build_offline.py",
+          "exit_code": 0,
+          "expected": "64 train tasks and 32 reachable masks each",
+          "finished_at": "2026-11-30T23:01:25.9464802+00:00",
+          "id": "build-offline",
+          "log_path": "artifacts/verification/RG03/build-offline.log",
+          "sha256": "8d0a8caf802ca1fd2d2383532a0c848f93fb1da2b4c82134bda6d9f99156bbe5",
+          "started_at": "2026-11-30T23:01:01.2587012+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_offline.py",
+          "exit_code": 0,
+          "expected": "All 2048 rows and 200 independent certificate replays",
+          "finished_at": "2026-11-30T23:02:54.4766300+00:00",
+          "id": "verify-offline",
+          "log_path": "artifacts/verification/RG03/verify-offline.log",
+          "sha256": "a81c44943d2a98686a9569e7d4db7c16cc260c2ac2b93c1f070eae12c9a6384c",
+          "started_at": "2026-11-30T23:02:18.6597108+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy stratified --seed 11",
+          "exit_code": 0,
+          "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+          "finished_at": "2026-11-30T23:17:54.0451594+00:00",
+          "id": "stratified-11",
+          "log_path": "artifacts/verification/RG03/stratified-11.log",
+          "sha256": "7cf2f65011f4758c97c8fb963c71ae79dc9f5e95d9909ad9872b4efe62fbc8aa",
+          "started_at": "2026-11-30T23:05:15.2844892+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy stratified --seed 22",
+          "exit_code": 0,
+          "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+          "finished_at": "2026-11-30T23:30:55.8640806+00:00",
+          "id": "stratified-22",
+          "log_path": "artifacts/verification/RG03/stratified-22.log",
+          "sha256": "8c8274bd9b67af37b70b1aac6527a6ac5b49f26495bcdeed805edc82bd3c2c10",
+          "started_at": "2026-11-30T23:17:54.0504255+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy uniform --seed 11",
+          "exit_code": 0,
+          "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+          "finished_at": "2026-11-30T23:43:09.4102811+00:00",
+          "id": "uniform-11",
+          "log_path": "artifacts/verification/RG03/uniform-11.log",
+          "sha256": "9e0a5493cbe55af188e729b1576f8f16f8fbba19b7d6ad1689548fa789900fc4",
+          "started_at": "2026-11-30T23:30:55.8640806+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy uniform --seed 22",
+          "exit_code": 0,
+          "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+          "finished_at": "2026-11-30T23:55:33.2174259+00:00",
+          "id": "uniform-22",
+          "log_path": "artifacts/verification/RG03/uniform-22.log",
+          "sha256": "c2b30d42feb6a575b6ec93fd3fe9f873d1c56b75d11f0176c7c611b695ec6d3e",
+          "started_at": "2026-11-30T23:43:09.4102811+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+          "exit_code": 0,
+          "expected": "Train-only split, terminal, valid mask, deterministic sampling and depth allocation",
+          "finished_at": "2026-11-30T23:55:49.298780+00:00",
+          "id": "tests",
+          "log_path": "artifacts/verification/RG03/tests-20261130T235539241561Z.log",
+          "sha256": "2d61f6aa6a1c8bf57f4b0245cc17fbf8eeb4fa8af60febc61f08d142dcb829b0",
+          "started_at": "2026-11-30T23:55:39.243705+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_hybrid.py",
+          "exit_code": 0,
+          "expected": "CUDA checkpoints, complete replay counts, and matched validation evidence",
+          "finished_at": "2026-11-30T23:56:09.976685+00:00",
+          "id": "verify-hybrid",
+          "log_path": "artifacts/verification/RG03/verify-hybrid-20261130T235549308769Z.log",
+          "sha256": "42b960a07940ead13e3dd20dec027bb5535cc3ba5ab3db4af1ccf06925a3f3a1",
+          "started_at": "2026-11-30T23:55:49.308769+00:00"
+        }
+      ],
+      "recorded_utc": "2026-11-30T23:56:09.986287+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/build_offline.py",
+      "exit_code": 0,
+      "expected": "64 train tasks and 32 reachable masks each",
+      "finished_at": "2026-11-30T23:01:25.9464802+00:00",
+      "id": "build-offline",
+      "log_path": "artifacts/verification/RG03/build-offline.log",
+      "sha256": "8d0a8caf802ca1fd2d2383532a0c848f93fb1da2b4c82134bda6d9f99156bbe5",
+      "started_at": "2026-11-30T23:01:01.2587012+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_offline.py",
+      "exit_code": 0,
+      "expected": "All 2048 rows and 200 independent certificate replays",
+      "finished_at": "2026-11-30T23:02:54.4766300+00:00",
+      "id": "verify-offline",
+      "log_path": "artifacts/verification/RG03/verify-offline.log",
+      "sha256": "a81c44943d2a98686a9569e7d4db7c16cc260c2ac2b93c1f070eae12c9a6384c",
+      "started_at": "2026-11-30T23:02:18.6597108+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy stratified --seed 11",
+      "exit_code": 0,
+      "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+      "finished_at": "2026-11-30T23:17:54.0451594+00:00",
+      "id": "stratified-11",
+      "log_path": "artifacts/verification/RG03/stratified-11.log",
+      "sha256": "7cf2f65011f4758c97c8fb963c71ae79dc9f5e95d9909ad9872b4efe62fbc8aa",
+      "started_at": "2026-11-30T23:05:15.2844892+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy stratified --seed 22",
+      "exit_code": 0,
+      "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+      "finished_at": "2026-11-30T23:30:55.8640806+00:00",
+      "id": "stratified-22",
+      "log_path": "artifacts/verification/RG03/stratified-22.log",
+      "sha256": "8c8274bd9b67af37b70b1aac6527a6ac5b49f26495bcdeed805edc82bd3c2c10",
+      "started_at": "2026-11-30T23:17:54.0504255+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy uniform --seed 11",
+      "exit_code": 0,
+      "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+      "finished_at": "2026-11-30T23:43:09.4102811+00:00",
+      "id": "uniform-11",
+      "log_path": "artifacts/verification/RG03/uniform-11.log",
+      "sha256": "9e0a5493cbe55af188e729b1576f8f16f8fbba19b7d6ad1689548fa789900fc4",
+      "started_at": "2026-11-30T23:30:55.8640806+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_hybrid.py --strategy uniform --seed 22",
+      "exit_code": 0,
+      "expected": "10000 offline updates and matched fine-tuning to 29004 updates; 384 validations per point",
+      "finished_at": "2026-11-30T23:55:33.2174259+00:00",
+      "id": "uniform-22",
+      "log_path": "artifacts/verification/RG03/uniform-22.log",
+      "sha256": "c2b30d42feb6a575b6ec93fd3fe9f873d1c56b75d11f0176c7c611b695ec6d3e",
+      "started_at": "2026-11-30T23:43:09.4102811+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+      "exit_code": 0,
+      "expected": "Train-only split, terminal, valid mask, deterministic sampling and depth allocation",
+      "finished_at": "2026-11-30T23:55:49.298780+00:00",
+      "id": "tests",
+      "log_path": "artifacts/verification/RG03/tests-20261130T235539241561Z.log",
+      "sha256": "2d61f6aa6a1c8bf57f4b0245cc17fbf8eeb4fa8af60febc61f08d142dcb829b0",
+      "started_at": "2026-11-30T23:55:39.243705+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_hybrid.py",
+      "exit_code": 0,
+      "expected": "CUDA checkpoints, complete replay counts, and matched validation evidence",
+      "finished_at": "2026-11-30T23:56:09.976685+00:00",
+      "id": "verify-hybrid",
+      "log_path": "artifacts/verification/RG03/verify-hybrid-20261130T235549308769Z.log",
+      "sha256": "42b960a07940ead13e3dd20dec027bb5535cc3ba5ab3db4af1ccf06925a3f3a1",
+      "started_at": "2026-11-30T23:55:49.308769+00:00"
+    }
+  ],
+  "dependencies": [
+    "RG02"
+  ],
+  "gate_id": "RG03",
+  "input_hashes": {
+    "ARCHITECTURE.md": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+    "configs/n5/hybrid.json": "c66022bdedd06746f5c02208ab1ba12ba6ef6c9bf696ed81aa75fa6bbdd4de5c",
+    "configs/performance/r02_resources.json": "9d9f1405aedb97975ddc5ea3cd4d9ae6390aac010534aacd10da56061d7f185c",
+    "docs/gates/RG02.json": "98296ff31e8f7725f1df1cee63ab7c457ef3a218af894faa98c24d60bb82ed0b"
+  },
+  "next_action": "R04 staged ablations starting from uniform",
+  "outputs": {
+    "artifacts/verification/RG03/hybrid.json": "843aa0d329d965bd0f17ebc101b2afae89a77f3ecaefd055c320f4dafa3c03d0",
+    "artifacts/verification/RG03/offline.json": "e7960e890bc531370533b6ceed19eb281ce3056e195d9a878229871dbe5ab876",
+    "artifacts/verification/RG03/replayed.json": "572459cea3d407fb82c7c66e552a7331d47aa4c954fa6eba1e8b254abeafd85f"
+  },
+  "protocol_id": "RL2-20261130",
+  "research_outcome": "IMPROVED",
+  "scope": "Reachable training-only offline experience and matched CUDA replay trials",
+  "status": "PASS",
+  "subgates": {
+    "A5-C": {
+      "scope": "Certified train-only offline pilot and four matched CUDA trials",
+      "status": "PASS"
+    },
+    "A5-E": {
+      "scope": "No complete verifiable supporting-face catalogue is available",
+      "status": "BLOCKED"
+    },
+    "cost_labels": {
+      "scope": "The verified pilot table covers only selected masks",
+      "status": "DEFERRED"
+    }
+  }
+}

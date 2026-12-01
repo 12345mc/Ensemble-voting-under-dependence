@@ -1,0 +1,22 @@
+[task_extention/tools/freeze_main.py]
+Exact unresolved: 5 at 2000 nodes, 5 at 4000
+Conservative: 256 certified pilot episodes; {'at_most_epsilon': 96, 'above_epsilon': 160, 'strictly_nonuniform': 0}; 16 stress tasks
+Training frozen at 6000 accepted interactions per seed under conservative-R
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 41 items
+
+task_extention\tests\test_benchmarks.py .....                            [ 12%]
+task_extention\tests\test_certification.py .......                       [ 29%]
+task_extention\tests\test_external.py ....                               [ 39%]
+task_extention\tests\test_frozen_protocol.py .                           [ 41%]
+task_extention\tests\test_installation.py .                              [ 43%]
+task_extention\tests\test_learning.py ....                               [ 53%]
+task_extention\tests\test_math.py ............                           [ 82%]
+task_extention\tests\test_tasks_environment.py .......                   [100%]
+
+============================= 41 passed in 8.72s ==============================

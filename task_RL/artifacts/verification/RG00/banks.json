@@ -1,0 +1,50 @@
+{
+  "external-test": {
+    "access": "hash-only",
+    "id": "9fa0a5c1acea7e429d2fd5cdedff3b7334527d83fc6c9fcabf8cd8faa60c45cf",
+    "manifest_sha256": "f167bcf1d1627694948d5727637f5f3eb1781b03f58451f219d8affb05a3e6ec",
+    "size": 20,
+    "source": "task_extention/artifacts/datasets/9fa0a5c1acea7e429d2fd5cdedff3b7334527d83fc6c9fcabf8cd8faa60c45cf",
+    "task_sha256": "dd098898b2aae06ccb17782a98c561c33ac0f9466ce37da3261f2aa5172cb510"
+  },
+  "test-conditional": {
+    "access": "hash-only",
+    "id": "18894db051e1605b930486ab5024f6b5c8941b1f4582ef0ef9bb80a031ac1e4d",
+    "manifest_sha256": "516b5f256df43d5e8b5e0bb41e79e7b9ab795e49c693b937a356373c18de874a",
+    "size": 384,
+    "source": "task_extention/artifacts/datasets/18894db051e1605b930486ab5024f6b5c8941b1f4582ef0ef9bb80a031ac1e4d",
+    "task_sha256": "16bdfd90dd04f0fcb7053a2f043b1dd4b0f3c51af1ff2fe6d8e98a89f66b98a1"
+  },
+  "test-id": {
+    "access": "hash-only",
+    "id": "8d8c51de0166cde60d57ed0e677d6ba1ca7b0baf18f8d50af98d81492afdecae",
+    "manifest_sha256": "e196ba807f795a2f487081d1b0cc2485b5942c12cefbd19f431b942ee0f9f726",
+    "size": 384,
+    "source": "task_extention/artifacts/datasets/8d8c51de0166cde60d57ed0e677d6ba1ca7b0baf18f8d50af98d81492afdecae",
+    "task_sha256": "59cd5e9965efe4f0fbbad1049a662afb8e0dcdfcb6202686f4416aef7b339b0a"
+  },
+  "test-ood": {
+    "access": "hash-only",
+    "id": "4dbf54ae6da2cfa7bc1af4876e6fbac82491ae1d3cb7fc0a5bed8c47c1fba812",
+    "manifest_sha256": "b4fdbf65b065a702a56f4eefcfc60b5c10a34b51ee3b69b97254cd55a9e509c5",
+    "size": 256,
+    "source": "task_extention/artifacts/datasets/4dbf54ae6da2cfa7bc1af4876e6fbac82491ae1d3cb7fc0a5bed8c47c1fba812",
+    "task_sha256": "118c1671e68c76f8311f8f725a5bb2f1fcd54250c669cd83a130c86664bff7cb"
+  },
+  "train": {
+    "access": "semantic",
+    "id": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+    "manifest_sha256": "c2daf83f763166219ab5cbe5505aa8efd8105e6adda32c45b8f632a1869cbbb0",
+    "size": 1536,
+    "source": "task_extention/artifacts/datasets/f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+    "task_sha256": "40525b16491438115ab7e99f8a0b18fc79f8d8415129266124dbbe179e368e07"
+  },
+  "validation": {
+    "access": "semantic",
+    "id": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167",
+    "manifest_sha256": "1cddb4c3576743565a13cadf9a06d24f77473c8b7d028dfa8c4126c800703440",
+    "size": 384,
+    "source": "task_extention/artifacts/datasets/a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167",
+    "task_sha256": "1f021f309c437275a89b4f2eca9580ae1dae62993ae015123d3f3fb32eb35bc5"
+  }
+}

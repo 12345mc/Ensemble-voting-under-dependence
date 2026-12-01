@@ -1,0 +1,14 @@
+# Frozen evaluations and training checkpoints record these inputs by byte digest.
+configs/n5/formal.json text eol=lf
+configs/n7/structural.json text eol=lf
+docs/gates/RG04.json text eol=crlf
+docs/freeze_n5.json text eol=crlf
+tools/build_ablation_data.py text eol=lf
+tools/train_ablation.py text eol=lf
+tools/train_n5_final.py text eol=lf
+tools/r05_training_data.py text eol=lf
+tools/freeze_n5.py text eol=lf
+tools/evaluate_n5.py text eol=lf
+tools/r05_eval_cache.py text eol=lf
+tools/verify_n5_evaluation.py text eol=lf
+tools/n5_statistics.py text eol=lf

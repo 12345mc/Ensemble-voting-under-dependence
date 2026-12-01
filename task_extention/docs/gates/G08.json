@@ -1,0 +1,11 @@
+{
+  "gate_id": "G08",
+  "mandatory": true,
+  "dependencies": ["G07"],
+  "status": "RUNNING",
+  "attempts": [],
+  "subgates": {
+    "exact": {"status": "BLOCKED", "scope": "General-five exact protocol remains blocked at G07"},
+    "conservative": {"status": "RUNNING", "scope": "Frozen training grid and validation baseline evaluation"}
+  }
+}

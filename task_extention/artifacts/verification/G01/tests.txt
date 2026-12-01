@@ -1,0 +1,14 @@
+[task_extention/tools/math_evidence.py]
+Two exact voting certificates replayed; 162 rule LP proofs archived
+
+[pytest]
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\Ensemble-voting-under-dependence\task_extention
+configfile: pyproject.toml
+collected 13 items
+
+task_extention\tests\test_installation.py .                              [  7%]
+task_extention\tests\test_math.py ............                           [100%]
+
+============================= 13 passed in 12.81s =============================

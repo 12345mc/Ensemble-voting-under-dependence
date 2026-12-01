@@ -1,0 +1,1344 @@
+{
+  "budget": {
+    "batch_size": 128,
+    "mode": "offline-only",
+    "updates_per_seed": 10000,
+    "wall_seconds": 7200
+  },
+  "complete": true,
+  "offline_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+  "optional_subgates": {
+    "A7": "complete certificate cost labels unavailable",
+    "A8-capacity": "the matched MLP is the required capacity comparison"
+  },
+  "protocol": "A5-C",
+  "results": [
+    {
+      "case": "A2-reference",
+      "change": {},
+      "mean": "3517/384",
+      "parent": "R03-uniform",
+      "prior_mean": null,
+      "selected_after": "A2-reference",
+      "spec": {
+        "alpha": 0,
+        "certified_features": false,
+        "layers": 2,
+        "model": "graph",
+        "n": 5,
+        "nstep": 1,
+        "schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+        "triangles": false,
+        "width": 32
+      },
+      "trials": [
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "293/32",
+          "elapsed_seconds": 162.58455420006067,
+          "finished_utc": "2026-12-01T00:09:56.365082+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a2-reference-11/inference.pt",
+          "inference_sha256": "829c2dfeb120b58d17f6b3678ae967f38db06b43be66edcd21b3189aae563cc3",
+          "last": "artifacts/runs/n5/A5-C/r04-a2-reference-11/last.pt",
+          "last_sha256": "a4e205114fd914437d8a8c2d43435e3eb84fa5c49181a814a9bab335e4c32ba7",
+          "learner_seconds": 152.15359660005197,
+          "new_online_queries": 0,
+          "parameters": 28417,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A2-reference",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "R03-uniform",
+            "feature_schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": false,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 1,
+              "schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+              "triangles": false,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 11,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 1
+            }
+          },
+          "started_utc": "2026-12-01T00:07:13.783390+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a2-reference-11/validation.json",
+          "validation_sha256": "c10ca10f88b8d144ea0079acd3d37a631b47e47b26552532bf197ac265b4216c"
+        },
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "1759/192",
+          "elapsed_seconds": 137.91498190001585,
+          "finished_utc": "2026-12-01T00:12:14.298209+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a2-reference-22/inference.pt",
+          "inference_sha256": "3eb6364cc7ade6be90a7aa9c4d10a090f996c8b97ea5052dbfa9de5df717f25c",
+          "last": "artifacts/runs/n5/A5-C/r04-a2-reference-22/last.pt",
+          "last_sha256": "4fadf6f6b7b9265268e251c7faf78244ef1a2af868f2aaba603d433595d72c0d",
+          "learner_seconds": 133.05375469999854,
+          "new_online_queries": 0,
+          "parameters": 28417,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A2-reference",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "R03-uniform",
+            "feature_schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": false,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 1,
+              "schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+              "triangles": false,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 22,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 1
+            }
+          },
+          "started_utc": "2026-12-01T00:09:56.380930+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a2-reference-22/validation.json",
+          "validation_sha256": "495e0c198b15ecf82e4025bcc845192eff8ea05c96edb9053084b62b3fe4065a"
+        }
+      ]
+    },
+    {
+      "case": "A3",
+      "change": {
+        "certified_features": true
+      },
+      "mean": "3491/384",
+      "parent": "A2-reference",
+      "prior_mean": "3517/384",
+      "selected_after": "A3",
+      "spec": {
+        "alpha": 0,
+        "certified_features": true,
+        "layers": 2,
+        "model": "graph",
+        "n": 5,
+        "nstep": 1,
+        "schema": "obs_rl2_v1",
+        "triangles": false,
+        "width": 32
+      },
+      "trials": [
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "73/8",
+          "elapsed_seconds": 172.08852250000928,
+          "finished_utc": "2026-12-01T00:15:06.402478+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a3-11/inference.pt",
+          "inference_sha256": "9cd9ffe13be8527c1a076ca06d5e7a9bb0ba423cf58274c33cbe180857f7ab4e",
+          "last": "artifacts/runs/n5/A5-C/r04-a3-11/last.pt",
+          "last_sha256": "8c129dc11487b89b34a06cfafeeb235314c5c10ec4a7b8e5f17680571914cb55",
+          "learner_seconds": 129.44737850001547,
+          "new_online_queries": 0,
+          "parameters": 28737,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A3",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A2-reference",
+            "feature_schema": "obs_rl2_v1",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 1,
+              "schema": "obs_rl2_v1",
+              "triangles": false,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 11,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 1
+            }
+          },
+          "started_utc": "2026-12-01T00:12:14.315851+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a3-11/validation.json",
+          "validation_sha256": "50110c24e900b885da0212cb28c9127812acba1b0302563cb0fd100beab510db"
+        },
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "1739/192",
+          "elapsed_seconds": 164.48598370002583,
+          "finished_utc": "2026-12-01T00:17:50.904863+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a3-22/inference.pt",
+          "inference_sha256": "937d4af874df2a69c0283d6493f722fc2971b7074f55b4879996b6bebbbf3108",
+          "last": "artifacts/runs/n5/A5-C/r04-a3-22/last.pt",
+          "last_sha256": "10d8c1a4dfdea7e7bcf4683ce6ea622ac65afd525230e7a5c7d854c912b8a2d0",
+          "learner_seconds": 131.02785039995797,
+          "new_online_queries": 0,
+          "parameters": 28737,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A3",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A2-reference",
+            "feature_schema": "obs_rl2_v1",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 1,
+              "schema": "obs_rl2_v1",
+              "triangles": false,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 22,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 1
+            }
+          },
+          "started_utc": "2026-12-01T00:15:06.418319+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a3-22/validation.json",
+          "validation_sha256": "5591352445442d52e0f0dd066e022dbf9d6502c88b39c25d5dbba9e1623e0375"
+        }
+      ]
+    },
+    {
+      "case": "A4",
+      "change": {
+        "nstep": 3
+      },
+      "mean": "871/96",
+      "parent": "A3",
+      "prior_mean": "3491/384",
+      "selected_after": "A4",
+      "spec": {
+        "alpha": 0,
+        "certified_features": true,
+        "layers": 2,
+        "model": "graph",
+        "n": 5,
+        "nstep": 3,
+        "schema": "obs_rl2_v1",
+        "triangles": false,
+        "width": 32
+      },
+      "trials": [
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "1167/128",
+          "elapsed_seconds": 171.34470000001602,
+          "finished_utc": "2026-12-01T00:20:42.263701+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a4-11/inference.pt",
+          "inference_sha256": "c769a59213713d43c22507536ccf07c264b54bc1589041ea7c4ede77c7b5b077",
+          "last": "artifacts/runs/n5/A5-C/r04-a4-11/last.pt",
+          "last_sha256": "6583f86a6379e63ae2143e7eeec1d01fec9428ef85edd59a445fbb5f8d8e3f60",
+          "learner_seconds": 128.32172240002546,
+          "new_online_queries": 0,
+          "parameters": 28737,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A4",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A3",
+            "feature_schema": "obs_rl2_v1",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1",
+              "triangles": false,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 11,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:17:50.919495+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a4-11/validation.json",
+          "validation_sha256": "701c90e834513180b6d2483fa5097319da40402799a08bd36aeaae0fac1e01e4"
+        },
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "3467/384",
+          "elapsed_seconds": 168.27092390006874,
+          "finished_utc": "2026-12-01T00:23:30.549755+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a4-22/inference.pt",
+          "inference_sha256": "55da1a6a9ae12c807537d28fce3d5ede2a122b37f8d09d89bd53430fff39fd72",
+          "last": "artifacts/runs/n5/A5-C/r04-a4-22/last.pt",
+          "last_sha256": "1b1e4819976f4159f8c859b2ca19d2b7e3445c133dbb8ffcccf10ba84643c801",
+          "learner_seconds": 130.87356040009763,
+          "new_online_queries": 0,
+          "parameters": 28737,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A4",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A3",
+            "feature_schema": "obs_rl2_v1",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1",
+              "triangles": false,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 22,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:20:42.277740+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a4-22/validation.json",
+          "validation_sha256": "b44560ec254cd7e93b9535bdea23997d8143cdb78243441dda0c8cd36e5126f4"
+        }
+      ]
+    },
+    {
+      "case": "A5",
+      "change": {
+        "triangles": true
+      },
+      "mean": "1727/192",
+      "parent": "A4",
+      "prior_mean": "871/96",
+      "selected_after": "A5",
+      "spec": {
+        "alpha": 0,
+        "certified_features": true,
+        "layers": 2,
+        "model": "graph",
+        "n": 5,
+        "nstep": 3,
+        "schema": "obs_rl2_v1_triangle",
+        "triangles": true,
+        "width": 32
+      },
+      "trials": [
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "1733/192",
+          "elapsed_seconds": 179.7048070000019,
+          "finished_utc": "2026-12-01T00:26:30.281074+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a5-11/inference.pt",
+          "inference_sha256": "a7f35c432b34db0b7f07529549c478892fb4e9fb16e20544d0aad540af771f3e",
+          "last": "artifacts/runs/n5/A5-C/r04-a5-11/last.pt",
+          "last_sha256": "8d9351e3eb1ed0657514fe2742db5f699d8f836b401b5b477b81dbd15eb862e7",
+          "learner_seconds": 140.2569546001032,
+          "new_online_queries": 0,
+          "parameters": 28961,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A5",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A4",
+            "feature_schema": "obs_rl2_v1_triangle",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1_triangle",
+              "triangles": true,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 11,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:23:30.576536+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a5-11/validation.json",
+          "validation_sha256": "a7c61d5a7ca8a7a46ecb1dfa9cf8be9b2a812bd38f74663ca65bfeec179e1cc9"
+        },
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "1721/192",
+          "elapsed_seconds": 168.61919050000142,
+          "finished_utc": "2026-12-01T00:29:18.914679+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a5-22/inference.pt",
+          "inference_sha256": "322d131e40ca6dd00ad8eba92ee90a2a5d41099ae273a5e152e396ccac3bcf54",
+          "last": "artifacts/runs/n5/A5-C/r04-a5-22/last.pt",
+          "last_sha256": "17c0db1f40457f70bef229be3c9e384615cd7d22588db919a95256859476f296",
+          "learner_seconds": 140.09934930002782,
+          "new_online_queries": 0,
+          "parameters": 28961,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A5",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A4",
+            "feature_schema": "obs_rl2_v1_triangle",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1_triangle",
+              "triangles": true,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 22,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:26:30.291966+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a5-22/validation.json",
+          "validation_sha256": "d4c0ae694a03771f693e43b742db062adb1590cb22df669c238a6474d8d1ce96"
+        }
+      ]
+    },
+    {
+      "case": "A6",
+      "change": {
+        "alpha": 5
+      },
+      "mean": "2309/256",
+      "parent": "A5",
+      "prior_mean": "1727/192",
+      "selected_after": "A5",
+      "spec": {
+        "alpha": 5,
+        "certified_features": true,
+        "layers": 2,
+        "model": "graph",
+        "n": 5,
+        "nstep": 3,
+        "schema": "obs_rl2_v1_triangle",
+        "triangles": true,
+        "width": 32
+      },
+      "trials": [
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "3463/384",
+          "elapsed_seconds": 170.29256339999847,
+          "finished_utc": "2026-12-01T00:32:09.221076+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a6-11/inference.pt",
+          "inference_sha256": "6df26790286f760502596c1dc83a56ee5a23ba4c669786b65f99aa76d88a9220",
+          "last": "artifacts/runs/n5/A5-C/r04-a6-11/last.pt",
+          "last_sha256": "9226106f7f8d0db3bbfdd7f797c023b0538e3dcfd1e8681c9622bd11d4cc96e2",
+          "learner_seconds": 142.52694909996353,
+          "new_online_queries": 0,
+          "parameters": 28961,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A6",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A5",
+            "feature_schema": "obs_rl2_v1_triangle",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 5,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1_triangle",
+              "triangles": true,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 11,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 5,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:29:18.930042+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a6-11/validation.json",
+          "validation_sha256": "c4b5eaf3df22bd4bde9587c125d7e6a3c1bcb376fca6afced767de0a6ad7d58e"
+        },
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "433/48",
+          "elapsed_seconds": 167.00302119995467,
+          "finished_utc": "2026-12-01T00:34:56.242229+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a6-22/inference.pt",
+          "inference_sha256": "55cf7e82bb4ef7862c005213246728c16a0a0ae9a3ce9c5097e1f3a2c9ca6c11",
+          "last": "artifacts/runs/n5/A5-C/r04-a6-22/last.pt",
+          "last_sha256": "35d8acc47a624be323d0cc8b393607dd558573d51c6cadd6a408b44ce1aab0f9",
+          "learner_seconds": 141.82402119995095,
+          "new_online_queries": 0,
+          "parameters": 28961,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A6",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A5",
+            "feature_schema": "obs_rl2_v1_triangle",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 5,
+              "certified_features": true,
+              "layers": 2,
+              "model": "graph",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1_triangle",
+              "triangles": true,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 22,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 5,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:32:09.238998+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a6-22/validation.json",
+          "validation_sha256": "c3620c38d95b9809f490418f70c67d6e3de5f81500573f0d52fb853aa3388d2e"
+        }
+      ]
+    },
+    {
+      "case": "A8-MLP",
+      "change": {
+        "model": "mlp"
+      },
+      "mean": "7105/768",
+      "parent": "A5",
+      "prior_mean": "1727/192",
+      "selected_after": "A5",
+      "spec": {
+        "alpha": 0,
+        "certified_features": true,
+        "layers": 2,
+        "model": "mlp",
+        "n": 5,
+        "nstep": 3,
+        "schema": "obs_rl2_v1_triangle",
+        "triangles": true,
+        "width": 32
+      },
+      "trials": [
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "3571/384",
+          "elapsed_seconds": 88.46624960005283,
+          "finished_utc": "2026-12-01T00:36:24.723520+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a8-mlp-11/inference.pt",
+          "inference_sha256": "d4448364aee4e4ca870898bdbb63d6ef94c7ef1485b79e5744356805e039c857",
+          "last": "artifacts/runs/n5/A5-C/r04-a8-mlp-11/last.pt",
+          "last_sha256": "0d3aed317905477e51c4b7107bf12043ca89007cb5d082da5ffc056bb0659ed1",
+          "learner_seconds": 35.219271400012076,
+          "new_online_queries": 0,
+          "parameters": 13066,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A8-MLP",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A5",
+            "feature_schema": "obs_rl2_v1_triangle",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "mlp",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1_triangle",
+              "triangles": true,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 11,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:34:56.253501+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a8-mlp-11/validation.json",
+          "validation_sha256": "bb4902c9d1e4dedc609ea499734f9ae7ec5e28b4c998f200a1c6805a7486cf99"
+        },
+        {
+          "batch": 128,
+          "certified": 384,
+          "complete": true,
+          "cost": "589/64",
+          "elapsed_seconds": 81.45311650005169,
+          "finished_utc": "2026-12-01T00:37:46.188435+00:00",
+          "inference": "artifacts/runs/n5/A5-C/r04-a8-mlp-22/inference.pt",
+          "inference_sha256": "c8826d8f39cd60c54cc392c756ba85bad7ed48d62301f0c43a3faf8557f88157",
+          "last": "artifacts/runs/n5/A5-C/r04-a8-mlp-22/last.pt",
+          "last_sha256": "4a89e46ddaeb1dbe55c925714b462be537039d4d97434e1cfdf165606490b0ea",
+          "learner_seconds": 34.75863429997116,
+          "new_online_queries": 0,
+          "parameters": 13066,
+          "scope": {
+            "architecture_sha256": "be1cc1f5eb43db5c1f8991ea8d30593ec1faf9f392a7681f5e482face6c19be3",
+            "archive_sha256": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+            "banks": {
+              "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+              "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+            },
+            "case": "A8-MLP",
+            "certification": {
+              "epsilon": "1/100",
+              "node_budget": 16,
+              "witness_budget": 4
+            },
+            "code_sha256": "0dd22ada96213cc6f775857163617f2ff591d332a13e0c4108e5748aa79910e9",
+            "config_sha256": "55e2dc1b1dc2eee87f7a345e7c1b4c014e28214c91947cc6059be4c12134c2fe",
+            "configuration_parent": "A5",
+            "feature_schema": "obs_rl2_v1_triangle",
+            "legacy_roots": {
+              "task_b2": {
+                "bytes": 13444757,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 232,
+                "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+              },
+              "task_extention": {
+                "bytes": 6587195450,
+                "exclusions": [
+                  ".pytest_cache",
+                  "__pycache__"
+                ],
+                "files": 57306,
+                "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+              }
+            },
+            "legacy_source_sha256": "016d7db76cf5a0aef9525b935ba352285082af2eb032b24ff9c27381dc7e8485",
+            "model": {
+              "alpha": 0,
+              "certified_features": true,
+              "layers": 2,
+              "model": "mlp",
+              "n": 5,
+              "nstep": 3,
+              "schema": "obs_rl2_v1_triangle",
+              "triangles": true,
+              "width": 32
+            },
+            "optimizer": {
+              "clip": 10,
+              "lr": 0.0003,
+              "name": "AdamW",
+              "target_sync": 500
+            },
+            "parent_checkpoint": null,
+            "phase": "R04",
+            "protocol": "A5-C",
+            "protocol_id": "RL2-20261130",
+            "runtime": {
+              "actor_batch": 8,
+              "batch_source": "fixed GPU-resident train archive",
+              "cuda": "13.2",
+              "device": "cuda",
+              "driver": "621.01",
+              "sampler": "uniform without replacement",
+              "torch": "2.12.1+cu132",
+              "workers": 16
+            },
+            "schema_version": 1,
+            "seed": 22,
+            "stage": "RL2",
+            "trainer_sha256": "77af7da973eb2d13796198f4a0f899685fae1ae57c35d94f9f5df403709d9ac8",
+            "training_target": {
+              "alpha": 0,
+              "gamma": 1,
+              "horizon": 3
+            }
+          },
+          "started_utc": "2026-12-01T00:36:24.736034+00:00",
+          "updates": 10000,
+          "validation": "artifacts/runs/n5/A5-C/r04-a8-mlp-22/validation.json",
+          "validation_sha256": "76f7709dee871facbb42e6d642d4114b3827610c34194ae3665fb526d8a92b01"
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "selected": "A5",
+  "selected_cost": "1727/192",
+  "selected_spec": {
+    "alpha": 0,
+    "certified_features": true,
+    "layers": 2,
+    "model": "graph",
+    "n": 5,
+    "nstep": 3,
+    "schema": "obs_rl2_v1_triangle",
+    "triangles": true,
+    "width": 32
+  },
+  "validation_bank": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+}

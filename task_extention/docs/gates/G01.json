@@ -1,0 +1,116 @@
+{
+  "gate_id": "G01",
+  "mandatory": true,
+  "dependencies": [
+    "G00"
+  ],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T08:51:54.973546+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests/test_installation.py",
+            "task_extention/tests/test_math.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 14.693
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G01/attempt-001.txt",
+        "sha256": "a0c5e7d208ae6667dbe12e58ec4ecf96be7fda1077d71d2b1d22b09eb3c21e0c"
+      }
+    },
+    {
+      "started_at": "2026-11-29T08:53:01.137127+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/math_evidence.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/math_evidence.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 8.028
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests/test_installation.py",
+            "task_extention/tests/test_math.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 14.671
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G01/tests.txt",
+        "sha256": "25beec73f8adcd111e549b3d397cde387a62b6e888702a8bd24b953ccc53c1ce"
+      }
+    }
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_extention/tools/math_evidence.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/math_evidence.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 8.028
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests/test_installation.py",
+        "task_extention/tests/test_math.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 14.671
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G01/reference.json",
+      "sha256": "7444cfb5d73dfe921348d4af6122ac8c2af917c6d6a48d4d0805a2994ebb389c"
+    },
+    {
+      "path": "artifacts/verification/G01/summary.json",
+      "sha256": "0a5308925cce181f0f1a4ae32f0738874b8d18bffabc0569657cdba0a80d1c11"
+    },
+    {
+      "path": "artifacts/verification/G01/tests.txt",
+      "sha256": "25beec73f8adcd111e549b3d397cde387a62b6e888702a8bd24b953ccc53c1ce"
+    }
+  ]
+}

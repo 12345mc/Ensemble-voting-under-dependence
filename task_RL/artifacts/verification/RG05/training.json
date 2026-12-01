@@ -1,0 +1,684 @@
+{
+  "complete": true,
+  "phase": "R05",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "trainer_sha256": "2c722f5ec8bce10d019392f6aeb745b3e7398ad7b3a4871e80367fd040d9d232",
+  "trials": [
+    {
+      "complete": true,
+      "cpu_rollout_seconds": 628.9030618993565,
+      "cpu_validation_seconds": 237.70183389994781,
+      "elapsed_seconds": 1385.7091862000525,
+      "episodes": 3373,
+      "family_episodes": {
+        "F1": 838,
+        "F2": 846,
+        "F3": 840,
+        "F4": 849
+      },
+      "finished_utc": "2026-12-01T01:17:51.787124+00:00",
+      "gpu_update_seconds": 515.8218131997855,
+      "gradient_updates": 30000,
+      "last": "artifacts/runs/n5/A5-C/r05-final-11/last.pt",
+      "last_sha256": "8a61faa51bd06153c3a924291380fc72296024c47ba2c5e64a8ab6c1e04e193a",
+      "last_update_utc": "2026-12-01T01:17:51.817040+00:00",
+      "ledger_bytes": 1355173,
+      "ledger_sha256": "30e5f1552aa94a05c2f23e8defffb67ffbff03467edcc6768ac56bf538117e58",
+      "queries": 30001,
+      "scope": {
+        "archive_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+        "banks": {
+          "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+          "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+        },
+        "budget": {
+          "early_stop": false,
+          "mixed_updates": 20000,
+          "offline_updates": 10000,
+          "online_queries": 30000,
+          "validation_checkpoints": [
+            6000,
+            15000,
+            30000
+          ],
+          "wall_seconds_per_seed": 21600
+        },
+        "configuration_sha256": "2e3324e81f0ecd392705a776257c20933a4519d4a532b5945591696449c39aec",
+        "kind": "rl2-r05",
+        "model": {
+          "alpha": 0,
+          "certified_features": true,
+          "layers": 2,
+          "model": "graph",
+          "n": 5,
+          "nstep": 3,
+          "schema": "obs_rl2_v1_triangle",
+          "triangles": true,
+          "width": 32
+        },
+        "phase": "R05",
+        "protocol": "A5-C",
+        "protocol_id": "RL2-20261130",
+        "replay": {
+          "batch": 128,
+          "offline": 64,
+          "online": 64,
+          "update_block": 500,
+          "warmup_queries": 1000
+        },
+        "rollout": {
+          "exploration_queries": 3000,
+          "parallel_seeds": 2,
+          "tasks_per_block": 8,
+          "tasks_per_wave": 128,
+          "train_workers": 12,
+          "validation_workers": 8
+        },
+        "run_id": "r05-final-11",
+        "runtime": {
+          "cuda": "13.2",
+          "device": "cuda",
+          "driver": "621.01",
+          "model": "NVIDIA GeForce RTX 5070",
+          "torch": "2.12.1+cu132"
+        },
+        "seed": 11,
+        "smoke": false,
+        "trainer_sha256": "2c722f5ec8bce10d019392f6aeb745b3e7398ad7b3a4871e80367fd040d9d232"
+      },
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "1143/128",
+        "model": "artifacts/runs/n5/A5-C/r05-final-11/policy-30000.pt",
+        "model_sha256": "99f24b163bfaaf1592313f7801c2736b9ea0a2b39982294bca2b50be0215d43d",
+        "queries": 30001,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-11/validation-30000.json",
+        "validation_sha256": "b445618000066b88d1b79450dc04765ff4f211688768eb7a2e07bad1eac29e21"
+      },
+      "started_utc": "2026-12-01T00:54:46.108303+00:00",
+      "unique_tasks": 1536,
+      "unresolved": 2796,
+      "validation": [
+        {
+          "certified": 384,
+          "checkpoint": 6000,
+          "cost": "431/48",
+          "model": "artifacts/runs/n5/A5-C/r05-final-11/policy-6000.pt",
+          "model_sha256": "0bb8fd3dfb1afb9a6b3c0cacb2e6a7b3c8f60a4e107ac6ca725cd006c8348f43",
+          "queries": 6001,
+          "updates": 13448,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-11/validation-6000.json",
+          "validation_sha256": "854c95cb121daab2238f774040039c29009e81c0f227d55a8c80412e5a688793"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 15000,
+          "cost": "3437/384",
+          "model": "artifacts/runs/n5/A5-C/r05-final-11/policy-15000.pt",
+          "model_sha256": "307434f5109c7c3349c84e891fa5f925fa6afb6c1f6e48e657032db29661f268",
+          "queries": 15004,
+          "updates": 19655,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-11/validation-15000.json",
+          "validation_sha256": "f23880b0c7b37719a9c311600802ffe6e750e28cd72c804537f392c246b69493"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 30000,
+          "cost": "1143/128",
+          "model": "artifacts/runs/n5/A5-C/r05-final-11/policy-30000.pt",
+          "model_sha256": "99f24b163bfaaf1592313f7801c2736b9ea0a2b39982294bca2b50be0215d43d",
+          "queries": 30001,
+          "updates": 30000,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-11/validation-30000.json",
+          "validation_sha256": "b445618000066b88d1b79450dc04765ff4f211688768eb7a2e07bad1eac29e21"
+        }
+      ],
+      "wave": 36,
+      "zero": 0
+    },
+    {
+      "complete": true,
+      "cpu_rollout_seconds": 614.3806259999983,
+      "cpu_validation_seconds": 232.99451889994089,
+      "elapsed_seconds": 1393.893929700018,
+      "episodes": 3396,
+      "family_episodes": {
+        "F1": 846,
+        "F2": 854,
+        "F3": 849,
+        "F4": 847
+      },
+      "finished_utc": "2026-12-01T01:18:00.321220+00:00",
+      "gpu_update_seconds": 544.7492564007407,
+      "gradient_updates": 30000,
+      "last": "artifacts/runs/n5/A5-C/r05-final-22/last.pt",
+      "last_sha256": "d9ba347cad0e5790d7e6c2c1bcabde562176fc5d4382b1bf5c23c97600e9b84b",
+      "last_update_utc": "2026-12-01T01:18:00.345117+00:00",
+      "ledger_bytes": 1361941,
+      "ledger_sha256": "90788a19b65b6961fac0e89a2de6687ae5466f50ce8327263c81c05c1ecf9496",
+      "queries": 30001,
+      "scope": {
+        "archive_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+        "banks": {
+          "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+          "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+        },
+        "budget": {
+          "early_stop": false,
+          "mixed_updates": 20000,
+          "offline_updates": 10000,
+          "online_queries": 30000,
+          "validation_checkpoints": [
+            6000,
+            15000,
+            30000
+          ],
+          "wall_seconds_per_seed": 21600
+        },
+        "configuration_sha256": "2e3324e81f0ecd392705a776257c20933a4519d4a532b5945591696449c39aec",
+        "kind": "rl2-r05",
+        "model": {
+          "alpha": 0,
+          "certified_features": true,
+          "layers": 2,
+          "model": "graph",
+          "n": 5,
+          "nstep": 3,
+          "schema": "obs_rl2_v1_triangle",
+          "triangles": true,
+          "width": 32
+        },
+        "phase": "R05",
+        "protocol": "A5-C",
+        "protocol_id": "RL2-20261130",
+        "replay": {
+          "batch": 128,
+          "offline": 64,
+          "online": 64,
+          "update_block": 500,
+          "warmup_queries": 1000
+        },
+        "rollout": {
+          "exploration_queries": 3000,
+          "parallel_seeds": 2,
+          "tasks_per_block": 8,
+          "tasks_per_wave": 128,
+          "train_workers": 12,
+          "validation_workers": 8
+        },
+        "run_id": "r05-final-22",
+        "runtime": {
+          "cuda": "13.2",
+          "device": "cuda",
+          "driver": "621.01",
+          "model": "NVIDIA GeForce RTX 5070",
+          "torch": "2.12.1+cu132"
+        },
+        "seed": 22,
+        "smoke": false,
+        "trainer_sha256": "2c722f5ec8bce10d019392f6aeb745b3e7398ad7b3a4871e80367fd040d9d232"
+      },
+      "selected": {
+        "certified": 384,
+        "checkpoint": 6000,
+        "cost": "3409/384",
+        "model": "artifacts/runs/n5/A5-C/r05-final-22/policy-6000.pt",
+        "model_sha256": "92a9f8efca5113e88b9eabc46a36ed1c2be3e6d79ee2efd2438363a113fd6a29",
+        "queries": 6005,
+        "updates": 13448,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-22/validation-6000.json",
+        "validation_sha256": "42e5f146535086f652abfa2650b225b1cd86a3f83298384a4f9395b848a540c6"
+      },
+      "started_utc": "2026-12-01T00:54:46.453063+00:00",
+      "unique_tasks": 1536,
+      "unresolved": 2691,
+      "validation": [
+        {
+          "certified": 384,
+          "checkpoint": 6000,
+          "cost": "3409/384",
+          "model": "artifacts/runs/n5/A5-C/r05-final-22/policy-6000.pt",
+          "model_sha256": "92a9f8efca5113e88b9eabc46a36ed1c2be3e6d79ee2efd2438363a113fd6a29",
+          "queries": 6005,
+          "updates": 13448,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-22/validation-6000.json",
+          "validation_sha256": "42e5f146535086f652abfa2650b225b1cd86a3f83298384a4f9395b848a540c6"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 15000,
+          "cost": "1139/128",
+          "model": "artifacts/runs/n5/A5-C/r05-final-22/policy-15000.pt",
+          "model_sha256": "448134f2000976273ba7eeb6daacda6d7bdc518406bc4c3c1681eda9742edf54",
+          "queries": 15000,
+          "updates": 19655,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-22/validation-15000.json",
+          "validation_sha256": "f5558d1f1724fdc130052024a1eee3666adc8313190d9632d5b19c59aa6bac7a"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 30000,
+          "cost": "1139/128",
+          "model": "artifacts/runs/n5/A5-C/r05-final-22/policy-30000.pt",
+          "model_sha256": "9c60b4112240e29510045041aabedabe5a2863e5807f6a979ac8ecd663448cfa",
+          "queries": 30001,
+          "updates": 30000,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-22/validation-30000.json",
+          "validation_sha256": "77934d6cdfe77b7572de0bb886643e2d88b4becb1d0c65e9e3aef0720ad50168"
+        }
+      ],
+      "wave": 35,
+      "zero": 0
+    },
+    {
+      "complete": true,
+      "cpu_rollout_seconds": 624.8155641000485,
+      "cpu_validation_seconds": 287.9704419000773,
+      "elapsed_seconds": 1477.7283503999934,
+      "episodes": 3378,
+      "family_episodes": {
+        "F1": 850,
+        "F2": 845,
+        "F3": 840,
+        "F4": 843
+      },
+      "finished_utc": "2026-12-01T01:58:07.555521+00:00",
+      "gpu_update_seconds": 563.1906947003445,
+      "gradient_updates": 30000,
+      "last": "artifacts/runs/n5/A5-C/r05-final-33/last.pt",
+      "last_sha256": "b64577d89b2ec2f74d2b23da1d91913c04598fe01469abd49fe93f2559d3bd2b",
+      "last_update_utc": "2026-12-01T01:58:07.586032+00:00",
+      "ledger_bytes": 1356728,
+      "ledger_sha256": "a6842793452b8e33bfa343231b366bec1978dab6dcce8b6e5f4a385dfebf2905",
+      "queries": 30000,
+      "scope": {
+        "archive_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+        "banks": {
+          "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+          "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+        },
+        "budget": {
+          "early_stop": false,
+          "mixed_updates": 20000,
+          "offline_updates": 10000,
+          "online_queries": 30000,
+          "validation_checkpoints": [
+            6000,
+            15000,
+            30000
+          ],
+          "wall_seconds_per_seed": 21600
+        },
+        "configuration_sha256": "2e3324e81f0ecd392705a776257c20933a4519d4a532b5945591696449c39aec",
+        "kind": "rl2-r05",
+        "model": {
+          "alpha": 0,
+          "certified_features": true,
+          "layers": 2,
+          "model": "graph",
+          "n": 5,
+          "nstep": 3,
+          "schema": "obs_rl2_v1_triangle",
+          "triangles": true,
+          "width": 32
+        },
+        "phase": "R05",
+        "protocol": "A5-C",
+        "protocol_id": "RL2-20261130",
+        "replay": {
+          "batch": 128,
+          "offline": 64,
+          "online": 64,
+          "update_block": 500,
+          "warmup_queries": 1000
+        },
+        "rollout": {
+          "exploration_queries": 3000,
+          "parallel_seeds": 2,
+          "tasks_per_block": 8,
+          "tasks_per_wave": 128,
+          "train_workers": 12,
+          "validation_workers": 8
+        },
+        "run_id": "r05-final-33",
+        "runtime": {
+          "cuda": "13.2",
+          "device": "cuda",
+          "driver": "621.01",
+          "model": "NVIDIA GeForce RTX 5070",
+          "torch": "2.12.1+cu132"
+        },
+        "seed": 33,
+        "smoke": false,
+        "trainer_sha256": "2c722f5ec8bce10d019392f6aeb745b3e7398ad7b3a4871e80367fd040d9d232"
+      },
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "1705/192",
+        "model": "artifacts/runs/n5/A5-C/r05-final-33/policy-30000.pt",
+        "model_sha256": "d718393c9e0fc7b8ca264dc96f58f1d13af15cf67f752e9cb6559a368d2daed0",
+        "queries": 30000,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-33/validation-30000.json",
+        "validation_sha256": "4c202d6d4331e11f869be7635e6268c878ec020476db1153940464ed545334af"
+      },
+      "started_utc": "2026-12-01T01:18:00.398610+00:00",
+      "unique_tasks": 1536,
+      "unresolved": 2671,
+      "validation": [
+        {
+          "certified": 384,
+          "checkpoint": 6000,
+          "cost": "215/24",
+          "model": "artifacts/runs/n5/A5-C/r05-final-33/policy-6000.pt",
+          "model_sha256": "e71b814366197cd1d33e155b95f7cada8debbe6823e83f4926eb220b0f08f58f",
+          "queries": 6009,
+          "updates": 13448,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-33/validation-6000.json",
+          "validation_sha256": "ba7cf3769b28b5a4703ac077e5f1af4a369a3dab75700644a3c946c1290aeeac"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 15000,
+          "cost": "3427/384",
+          "model": "artifacts/runs/n5/A5-C/r05-final-33/policy-15000.pt",
+          "model_sha256": "fd17a3c81184d84c7b307cd6c4d73874f38b0e9ad8afb48e52d430c17b45b9f4",
+          "queries": 15001,
+          "updates": 19655,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-33/validation-15000.json",
+          "validation_sha256": "fd5e04e5cdb59cde911206ea5748609fdcab2d6b11c9db20ab2523a1dd64e7c2"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 30000,
+          "cost": "1705/192",
+          "model": "artifacts/runs/n5/A5-C/r05-final-33/policy-30000.pt",
+          "model_sha256": "d718393c9e0fc7b8ca264dc96f58f1d13af15cf67f752e9cb6559a368d2daed0",
+          "queries": 30000,
+          "updates": 30000,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-33/validation-30000.json",
+          "validation_sha256": "4c202d6d4331e11f869be7635e6268c878ec020476db1153940464ed545334af"
+        }
+      ],
+      "wave": 36,
+      "zero": 0
+    },
+    {
+      "complete": true,
+      "cpu_rollout_seconds": 625.4198155999184,
+      "cpu_validation_seconds": 278.40050049999263,
+      "elapsed_seconds": 1446.2173396000871,
+      "episodes": 3391,
+      "family_episodes": {
+        "F1": 851,
+        "F2": 845,
+        "F3": 845,
+        "F4": 850
+      },
+      "finished_utc": "2026-12-01T01:57:49.176963+00:00",
+      "gpu_update_seconds": 540.5889146003174,
+      "gradient_updates": 30000,
+      "last": "artifacts/runs/n5/A5-C/r05-final-44/last.pt",
+      "last_sha256": "e209bff5d29c091e8c3656c3716a924dc2be12f92e782776a51d5ebe57f58fb9",
+      "last_update_utc": "2026-12-01T01:57:49.207129+00:00",
+      "ledger_bytes": 1360683,
+      "ledger_sha256": "da40be49632ed65d0df88effef18a74faf9ae6db24dbe6fdfd9d03c8d9f14d5d",
+      "queries": 30003,
+      "scope": {
+        "archive_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+        "banks": {
+          "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+          "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+        },
+        "budget": {
+          "early_stop": false,
+          "mixed_updates": 20000,
+          "offline_updates": 10000,
+          "online_queries": 30000,
+          "validation_checkpoints": [
+            6000,
+            15000,
+            30000
+          ],
+          "wall_seconds_per_seed": 21600
+        },
+        "configuration_sha256": "2e3324e81f0ecd392705a776257c20933a4519d4a532b5945591696449c39aec",
+        "kind": "rl2-r05",
+        "model": {
+          "alpha": 0,
+          "certified_features": true,
+          "layers": 2,
+          "model": "graph",
+          "n": 5,
+          "nstep": 3,
+          "schema": "obs_rl2_v1_triangle",
+          "triangles": true,
+          "width": 32
+        },
+        "phase": "R05",
+        "protocol": "A5-C",
+        "protocol_id": "RL2-20261130",
+        "replay": {
+          "batch": 128,
+          "offline": 64,
+          "online": 64,
+          "update_block": 500,
+          "warmup_queries": 1000
+        },
+        "rollout": {
+          "exploration_queries": 3000,
+          "parallel_seeds": 2,
+          "tasks_per_block": 8,
+          "tasks_per_wave": 128,
+          "train_workers": 12,
+          "validation_workers": 8
+        },
+        "run_id": "r05-final-44",
+        "runtime": {
+          "cuda": "13.2",
+          "device": "cuda",
+          "driver": "621.01",
+          "model": "NVIDIA GeForce RTX 5070",
+          "torch": "2.12.1+cu132"
+        },
+        "seed": 44,
+        "smoke": false,
+        "trainer_sha256": "2c722f5ec8bce10d019392f6aeb745b3e7398ad7b3a4871e80367fd040d9d232"
+      },
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "851/96",
+        "model": "artifacts/runs/n5/A5-C/r05-final-44/policy-30000.pt",
+        "model_sha256": "2f138ede3a8788e9fc9188d7df6f039cfcccc7be92274dce798947cc3b24e797",
+        "queries": 30003,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-44/validation-30000.json",
+        "validation_sha256": "640a2c6b0833cf75a6edc6b4f4bd18eb23cdb7d75ee90a88d831a347c75e27dd"
+      },
+      "started_utc": "2026-12-01T01:18:00.475363+00:00",
+      "unique_tasks": 1536,
+      "unresolved": 2656,
+      "validation": [
+        {
+          "certified": 384,
+          "checkpoint": 6000,
+          "cost": "571/64",
+          "model": "artifacts/runs/n5/A5-C/r05-final-44/policy-6000.pt",
+          "model_sha256": "6c25bc58bd3e60f4709995005814bcdd959ee6d12938d2f3cbd6e8314747de78",
+          "queries": 6002,
+          "updates": 13448,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-44/validation-6000.json",
+          "validation_sha256": "4848b359602060ec71d6c0848dfd4f8b6e7c9e50ed616765f3f5cdbaf1d94367"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 15000,
+          "cost": "1717/192",
+          "model": "artifacts/runs/n5/A5-C/r05-final-44/policy-15000.pt",
+          "model_sha256": "dc418eb8e8c92f7f82db1f4a0a4cbc6b5889511f75cde4c4d3dc18121d84e511",
+          "queries": 15004,
+          "updates": 19655,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-44/validation-15000.json",
+          "validation_sha256": "5246c03a9db9322b6d3235885cf67a806eb4b4aeb5ab4cb0d91a20485338f755"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 30000,
+          "cost": "851/96",
+          "model": "artifacts/runs/n5/A5-C/r05-final-44/policy-30000.pt",
+          "model_sha256": "2f138ede3a8788e9fc9188d7df6f039cfcccc7be92274dce798947cc3b24e797",
+          "queries": 30003,
+          "updates": 30000,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-44/validation-30000.json",
+          "validation_sha256": "640a2c6b0833cf75a6edc6b4f4bd18eb23cdb7d75ee90a88d831a347c75e27dd"
+        }
+      ],
+      "wave": 36,
+      "zero": 0
+    },
+    {
+      "complete": true,
+      "cpu_rollout_seconds": 506.19779239979107,
+      "cpu_validation_seconds": 247.51276429987047,
+      "elapsed_seconds": 1218.8943830998614,
+      "episodes": 3368,
+      "family_episodes": {
+        "F1": 840,
+        "F2": 836,
+        "F3": 845,
+        "F4": 847
+      },
+      "finished_utc": "2026-12-01T02:08:37.538239+00:00",
+      "gpu_update_seconds": 463.58360060001723,
+      "gradient_updates": 30000,
+      "last": "artifacts/runs/n5/A5-C/r05-final-55/last.pt",
+      "last_sha256": "7acb3caf7c8ae4441859360eda29d69fb1dd5930a51d9c457b41da36f8616c32",
+      "last_update_utc": "2026-12-01T02:08:37.565171+00:00",
+      "ledger_bytes": 1354122,
+      "ledger_sha256": "bb25283a0667d05b60c656964004c34c7ad1bedd0f77647c72a26314af227080",
+      "queries": 30009,
+      "scope": {
+        "archive_id": "5ec4be655329a74a95a37eec957a852e690343f3d1119d4d3b9ad23fc1c464aa",
+        "banks": {
+          "train": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+          "validation": "a789d8ac2f7cd4998c9cf059c1b6120377e463c9da1def5fb07645b26e923167"
+        },
+        "budget": {
+          "early_stop": false,
+          "mixed_updates": 20000,
+          "offline_updates": 10000,
+          "online_queries": 30000,
+          "validation_checkpoints": [
+            6000,
+            15000,
+            30000
+          ],
+          "wall_seconds_per_seed": 21600
+        },
+        "configuration_sha256": "2e3324e81f0ecd392705a776257c20933a4519d4a532b5945591696449c39aec",
+        "kind": "rl2-r05",
+        "model": {
+          "alpha": 0,
+          "certified_features": true,
+          "layers": 2,
+          "model": "graph",
+          "n": 5,
+          "nstep": 3,
+          "schema": "obs_rl2_v1_triangle",
+          "triangles": true,
+          "width": 32
+        },
+        "phase": "R05",
+        "protocol": "A5-C",
+        "protocol_id": "RL2-20261130",
+        "replay": {
+          "batch": 128,
+          "offline": 64,
+          "online": 64,
+          "update_block": 500,
+          "warmup_queries": 1000
+        },
+        "rollout": {
+          "exploration_queries": 3000,
+          "parallel_seeds": 2,
+          "tasks_per_block": 8,
+          "tasks_per_wave": 128,
+          "train_workers": 12,
+          "validation_workers": 8
+        },
+        "run_id": "r05-final-55",
+        "runtime": {
+          "cuda": "13.2",
+          "device": "cuda",
+          "driver": "621.01",
+          "model": "NVIDIA GeForce RTX 5070",
+          "torch": "2.12.1+cu132"
+        },
+        "seed": 55,
+        "smoke": false,
+        "trainer_sha256": "2c722f5ec8bce10d019392f6aeb745b3e7398ad7b3a4871e80367fd040d9d232"
+      },
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "3431/384",
+        "model": "artifacts/runs/n5/A5-C/r05-final-55/policy-30000.pt",
+        "model_sha256": "cb794844ab33caa44aed3be9b6abdbc0a3356e0e15811b10bafa17dbca7b4b92",
+        "queries": 30009,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-55/validation-30000.json",
+        "validation_sha256": "e343228790f4edf7c161060514b2d39fa541d2c9c4cd631608f22f294a5ed87c"
+      },
+      "started_utc": "2026-12-01T01:38:51.786991+00:00",
+      "unique_tasks": 1536,
+      "unresolved": 2498,
+      "validation": [
+        {
+          "certified": 384,
+          "checkpoint": 6000,
+          "cost": "1153/128",
+          "model": "artifacts/runs/n5/A5-C/r05-final-55/policy-6000.pt",
+          "model_sha256": "4670cae6a0d52661e66124393169ea93b0bbc5a6906f1936c1baebd1a6a50023",
+          "queries": 6005,
+          "updates": 13448,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-55/validation-6000.json",
+          "validation_sha256": "e26e64353b8758f6805a8db3d27562f0c37cfd1e573dfca363e1b19a7bec1e22"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 15000,
+          "cost": "431/48",
+          "model": "artifacts/runs/n5/A5-C/r05-final-55/policy-15000.pt",
+          "model_sha256": "c53044f96bcb3aa5a90e99649b61173d228c412ca4b87f822693e4b331672542",
+          "queries": 15000,
+          "updates": 19655,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-55/validation-15000.json",
+          "validation_sha256": "7c3d812a7847595663e0335303044d3f4283c45b90d5c6f4849674bcc0c044a0"
+        },
+        {
+          "certified": 384,
+          "checkpoint": 30000,
+          "cost": "3431/384",
+          "model": "artifacts/runs/n5/A5-C/r05-final-55/policy-30000.pt",
+          "model_sha256": "cb794844ab33caa44aed3be9b6abdbc0a3356e0e15811b10bafa17dbca7b4b92",
+          "queries": 30009,
+          "updates": 30000,
+          "validation": "artifacts/runs/n5/A5-C/r05-final-55/validation-30000.json",
+          "validation_sha256": "e343228790f4edf7c161060514b2d39fa541d2c9c4cd631608f22f294a5ed87c"
+        }
+      ],
+      "wave": 37,
+      "zero": 0
+    }
+  ]
+}

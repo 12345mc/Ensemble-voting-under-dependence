@@ -1,0 +1,11 @@
+{
+  "cpu_workers": 16,
+  "gpu_batch": 128,
+  "max_cpu_waves_in_flight": 1,
+  "profile_sha256": "036609ca57d1ee2f93a94492bf2da32ae63f02f030c2168025ceeeb4cb143d5d",
+  "protocol_id": "RL2-20261130",
+  "public_actor_batch": 8,
+  "schema_version": 1,
+  "scope": "R02 A0/A1 matched CPU scale-up",
+  "utd": 1
+}

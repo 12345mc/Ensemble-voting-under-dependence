@@ -1,0 +1,259 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_n5_final.py --smoke",
+          "exit_code": 0,
+          "expected": "Dual CUDA streams and checkpoint recovery",
+          "finished_at": "2026-12-01T00:54:42.3604065+00:00",
+          "id": "smoke",
+          "log_path": "artifacts/verification/RG05/smoke.log",
+          "sha256": "d1aec1f7f9cd7454ba336e36bedab04ee32970ab4927e2963bc7f9519c03a2ab",
+          "started_at": "2026-12-01T00:54:00.8325502+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+          "exit_code": 0,
+          "expected": "All RL2 unit tests",
+          "finished_at": "2026-12-01T02:09:14.6043882+00:00",
+          "id": "tests",
+          "log_path": "artifacts/verification/RG05/tests.log",
+          "sha256": "b5e4bdbf6404ae99505fe5c5046ef17f6291321e0f86a4a55be7b255a4b8bcf3",
+          "started_at": "2026-12-01T02:09:03.8254016+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/run_n5_parallel.py",
+          "exit_code": 0,
+          "expected": "Five 30,000-update A5-C policies",
+          "finished_at": "2026-12-01T02:08:51.0429097+00:00",
+          "id": "train",
+          "log_path": "artifacts/verification/RG05/train-parallel-recovered.log",
+          "sha256": "c9b06cb879afbe05c5791ab4d887465bafcaee2f927cf67eb447fa08da68a17a",
+          "started_at": "2026-12-01T01:51:03.2310340+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_training.py",
+          "exit_code": 0,
+          "expected": "Full coverage, initial and mixed budgets, complete validation and exact CUDA next update",
+          "finished_at": "2026-12-01T02:09:43.1527521+00:00",
+          "id": "verify-training",
+          "log_path": "artifacts/verification/RG05/verify-training.log",
+          "sha256": "d22de2abe03c525335ab4d8b9c6c79c359847503251ef453c4af6d8fce2d6917",
+          "started_at": "2026-12-01T02:09:14.6065995+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/check_n5_evaluator.py",
+          "exit_code": 0,
+          "expected": "30 validation-only actor and proof checks",
+          "finished_at": "2026-12-01T02:10:23.0438846+00:00",
+          "id": "evaluator-smoke",
+          "log_path": "artifacts/verification/RG05/evaluator-smoke.log",
+          "sha256": "d02a181696f707e4a5b50b7d8976527c848cf721942628dd72c229bb08ef8fb9",
+          "started_at": "2026-12-01T02:09:43.1539128+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/freeze_n5.py",
+          "exit_code": 0,
+          "expected": "Ten model hashes frozen before selecting any test split",
+          "finished_at": "2026-12-01T02:10:24.9838923+00:00",
+          "id": "freeze",
+          "log_path": "artifacts/verification/RG05/freeze.log",
+          "sha256": "88f5a99bc918d471018aed63cfd26970c98ec84399e251120e9c7eb6d433949d",
+          "started_at": "2026-12-01T02:10:23.0448816+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/evaluate_n5.py",
+          "exit_code": 0,
+          "expected": "10440 held-out old/new RL-only episodes",
+          "finished_at": "2026-12-01T02:33:38.5692682+00:00",
+          "id": "evaluate",
+          "log_path": "artifacts/verification/RG05/evaluate.log",
+          "sha256": "9ed7b29dbd8a44b986838cf54b55ae14a2378ece233badd49c17c4125bd50275",
+          "started_at": "2026-12-01T02:10:24.9848930+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_evaluation.py",
+          "exit_code": 0,
+          "expected": "Independent proof, coverage, oracle and full-pair gap verification",
+          "finished_at": "2026-12-01T02:37:34.2216960+00:00",
+          "id": "verify-evaluation",
+          "log_path": "artifacts/verification/RG05/verify-evaluation.log",
+          "sha256": "b2c0ed82a5a49e03bf3e9484ff421deca8c1d18e2b1f617b22af6fb707811328",
+          "started_at": "2026-12-01T02:33:38.5712735+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/n5_statistics.py",
+          "exit_code": 0,
+          "expected": "Exact task pairing and pre-frozen profile bootstrap",
+          "finished_at": "2026-12-01T02:37:36.4707490+00:00",
+          "id": "statistics",
+          "log_path": "artifacts/verification/RG05/statistics.log",
+          "sha256": "1db60c026baf060a108c50544a05e48be52b50a0bf2215b7f9a91a8926d0e143",
+          "started_at": "2026-12-01T02:37:34.2228482+00:00"
+        },
+        {
+          "actual": "verified, see log",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_legacy.py",
+          "exit_code": 0,
+          "expected": "The old resource content hashes match R00",
+          "finished_at": "2026-12-01T02:38:28.0795981+00:00",
+          "id": "legacy",
+          "log_path": "artifacts/verification/RG05/legacy.log",
+          "sha256": "e9727c3290265c13a7d4f8ed1eec584b06d46e7d4cdf796e887024f38effda26",
+          "started_at": "2026-12-01T02:37:36.4717474+00:00"
+        }
+      ],
+      "recorded_utc": "2026-12-01T02:46:21.027053+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/train_n5_final.py --smoke",
+      "exit_code": 0,
+      "expected": "Dual CUDA streams and checkpoint recovery",
+      "finished_at": "2026-12-01T00:54:42.3604065+00:00",
+      "id": "smoke",
+      "log_path": "artifacts/verification/RG05/smoke.log",
+      "sha256": "d1aec1f7f9cd7454ba336e36bedab04ee32970ab4927e2963bc7f9519c03a2ab",
+      "started_at": "2026-12-01T00:54:00.8325502+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+      "exit_code": 0,
+      "expected": "All RL2 unit tests",
+      "finished_at": "2026-12-01T02:09:14.6043882+00:00",
+      "id": "tests",
+      "log_path": "artifacts/verification/RG05/tests.log",
+      "sha256": "b5e4bdbf6404ae99505fe5c5046ef17f6291321e0f86a4a55be7b255a4b8bcf3",
+      "started_at": "2026-12-01T02:09:03.8254016+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/run_n5_parallel.py",
+      "exit_code": 0,
+      "expected": "Five 30,000-update A5-C policies",
+      "finished_at": "2026-12-01T02:08:51.0429097+00:00",
+      "id": "train",
+      "log_path": "artifacts/verification/RG05/train-parallel-recovered.log",
+      "sha256": "c9b06cb879afbe05c5791ab4d887465bafcaee2f927cf67eb447fa08da68a17a",
+      "started_at": "2026-12-01T01:51:03.2310340+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_training.py",
+      "exit_code": 0,
+      "expected": "Full coverage, initial and mixed budgets, complete validation and exact CUDA next update",
+      "finished_at": "2026-12-01T02:09:43.1527521+00:00",
+      "id": "verify-training",
+      "log_path": "artifacts/verification/RG05/verify-training.log",
+      "sha256": "d22de2abe03c525335ab4d8b9c6c79c359847503251ef453c4af6d8fce2d6917",
+      "started_at": "2026-12-01T02:09:14.6065995+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/check_n5_evaluator.py",
+      "exit_code": 0,
+      "expected": "30 validation-only actor and proof checks",
+      "finished_at": "2026-12-01T02:10:23.0438846+00:00",
+      "id": "evaluator-smoke",
+      "log_path": "artifacts/verification/RG05/evaluator-smoke.log",
+      "sha256": "d02a181696f707e4a5b50b7d8976527c848cf721942628dd72c229bb08ef8fb9",
+      "started_at": "2026-12-01T02:09:43.1539128+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/freeze_n5.py",
+      "exit_code": 0,
+      "expected": "Ten model hashes frozen before selecting any test split",
+      "finished_at": "2026-12-01T02:10:24.9838923+00:00",
+      "id": "freeze",
+      "log_path": "artifacts/verification/RG05/freeze.log",
+      "sha256": "88f5a99bc918d471018aed63cfd26970c98ec84399e251120e9c7eb6d433949d",
+      "started_at": "2026-12-01T02:10:23.0448816+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/evaluate_n5.py",
+      "exit_code": 0,
+      "expected": "10440 held-out old/new RL-only episodes",
+      "finished_at": "2026-12-01T02:33:38.5692682+00:00",
+      "id": "evaluate",
+      "log_path": "artifacts/verification/RG05/evaluate.log",
+      "sha256": "9ed7b29dbd8a44b986838cf54b55ae14a2378ece233badd49c17c4125bd50275",
+      "started_at": "2026-12-01T02:10:24.9848930+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_evaluation.py",
+      "exit_code": 0,
+      "expected": "Independent proof, coverage, oracle and full-pair gap verification",
+      "finished_at": "2026-12-01T02:37:34.2216960+00:00",
+      "id": "verify-evaluation",
+      "log_path": "artifacts/verification/RG05/verify-evaluation.log",
+      "sha256": "b2c0ed82a5a49e03bf3e9484ff421deca8c1d18e2b1f617b22af6fb707811328",
+      "started_at": "2026-12-01T02:33:38.5712735+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/n5_statistics.py",
+      "exit_code": 0,
+      "expected": "Exact task pairing and pre-frozen profile bootstrap",
+      "finished_at": "2026-12-01T02:37:36.4707490+00:00",
+      "id": "statistics",
+      "log_path": "artifacts/verification/RG05/statistics.log",
+      "sha256": "1db60c026baf060a108c50544a05e48be52b50a0bf2215b7f9a91a8926d0e143",
+      "started_at": "2026-12-01T02:37:34.2228482+00:00"
+    },
+    {
+      "actual": "verified, see log",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_legacy.py",
+      "exit_code": 0,
+      "expected": "The old resource content hashes match R00",
+      "finished_at": "2026-12-01T02:38:28.0795981+00:00",
+      "id": "legacy",
+      "log_path": "artifacts/verification/RG05/legacy.log",
+      "sha256": "e9727c3290265c13a7d4f8ed1eec584b06d46e7d4cdf796e887024f38effda26",
+      "started_at": "2026-12-01T02:37:36.4717474+00:00"
+    }
+  ],
+  "dependencies": [
+    "RG04"
+  ],
+  "gate_id": "RG05",
+  "input_hashes": {
+    "configs/n5/formal.json": "2e3324e81f0ecd392705a776257c20933a4519d4a532b5945591696449c39aec",
+    "docs/freeze_n5.json": "767f6a3ebdf9a0fad8c394687e00a3170c9049d86b71d7f58d1b159469bb7a33",
+    "docs/gates/RG00.json": "3d8ace38a3c98b8847019f76eabd6ffa838dc7fba94cb59bd9f7c9451befdc8e",
+    "docs/gates/RG01.json": "7cc9123b94df9338c76cdca39eb93fb1e0aa3c13c07d8a96d80a2afb04d8ff55",
+    "docs/gates/RG02.json": "98296ff31e8f7725f1df1cee63ab7c457ef3a218af894faa98c24d60bb82ed0b",
+    "docs/gates/RG03.json": "fbebc1deeee77d198d7750fbd756cc11637587335794cbd95cdacb5b9e6dbf99",
+    "docs/gates/RG04.json": "3819d779a3b3cce732115c675f462bfe893e6d0860ccdecd8f684c989e66111e"
+  },
+  "next_action": "R05 complete. R06 requires a separately scoped task",
+  "outputs": {
+    "artifacts/verification/RG05/evaluator-smoke.json": "f390286f350bc4a56b6f0675c17753bc4d2027206d2706475859c7acc94b5e8f",
+    "artifacts/verification/RG05/legacy-roots.json": "d8e7850d130d87e44df0bf087831fafe9c3ef2824e28faf4cf9281baeb61fd68",
+    "artifacts/verification/RG05/statistics.json": "6a692cf20baa8be0c29be7635e81eb7f2afcd44a3314af799dea957b83ac5027",
+    "artifacts/verification/RG05/summary.json": "c7a3c99a227570b1dda527b52ba4771f9ce63073bbd95aea14e4c9f5da0e22f7",
+    "artifacts/verification/RG05/verified-evaluation.json": "48453249f493009e71f41a2f1d7301888448755bd77437f9dabb88e375f3a0c5",
+    "artifacts/verification/RG05/verified-training.json": "733abb23899d5ef1220b06b8fe5d390aec7eb5eddc46898fd7d756efc6cc0880",
+    "docs/n5_report.md": "a39c31ebb28ed3bac0f82ff1c7b712786a4549ad55392c77adf0931de0f9cdff"
+  },
+  "protocol_id": "RL2-20261130",
+  "research_outcome": "IMPROVED",
+  "scope": "Formal five-seed A5-C training and frozen matched old/new RL-only evaluation",
+  "status": "PASS"
+}

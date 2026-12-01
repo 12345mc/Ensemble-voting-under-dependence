@@ -1,0 +1,169 @@
+{
+  "git_revision": "765282f882b7c48bd7c6b3358ec928b1c7f94d8f",
+  "sources": [
+    {
+      "path": "task_extention/IMPLEMENTATION_PLAN.md",
+      "origin": "Local implementation plan",
+      "exists": true,
+      "sha256": "a5229c20b472db1ec0503baad1dcd5164d448764a3ccf23327ecd916ea48ef9a",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "§§0–4, M0–M4 gates and write boundary"
+    },
+    {
+      "path": "task_extention/ARCHITECTURE.md",
+      "origin": "Local architecture",
+      "exists": true,
+      "sha256": "713929ab180d77681410435a3d9af157fb54e02ae75f9e8f2d8833f1908ef39e",
+      "reference_sha256": "713929ab180d77681410435a3d9af157fb54e02ae75f9e8f2d8833f1908ef39e",
+      "matches_plan_reference": true,
+      "usage": "§§3–9 and 11–14, engineering and benchmark contracts"
+    },
+    {
+      "path": "task_extention/docs/RL_query_design_v1.md",
+      "origin": "Local V1 design",
+      "exists": true,
+      "sha256": "e64f9624dd5a2f1acf9170a86a0282cfb9d15351c21e7f719d8c2caf7b5654c2",
+      "reference_sha256": "e64f9624dd5a2f1acf9170a86a0282cfb9d15351c21e7f719d8c2caf7b5654c2",
+      "matches_plan_reference": true,
+      "usage": "§§4–7 and 9, mathematics, tasks and policy protocol"
+    },
+    {
+      "path": "task_extention/docs/RL_query_research_progress.md",
+      "origin": "Local research record",
+      "exists": true,
+      "sha256": "9ea04bc46a4e6a7a0972994bc8443bd500737f4c55d76d8d0e490018078fab02",
+      "reference_sha256": "9ea04bc46a4e6a7a0972994bc8443bd500737f4c55d76d8d0e490018078fab02",
+      "matches_plan_reference": true,
+      "usage": "§§4.2 and 5.1.2, exact stopping formulas and R3 table"
+    },
+    {
+      "path": "task_b2/part4/ensemble_lp.py",
+      "origin": "B2 source",
+      "exists": true,
+      "sha256": "90f10f4bf5c6df574b83eb066ca052cd5cfa5c957e4c8fcb8727712ac3b450f3",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "state_table"
+    },
+    {
+      "path": "task_b2/part5/robust_weighted.py",
+      "origin": "B2 source",
+      "exists": true,
+      "sha256": "08f4e35ce2e4564a7daa3ed9d0424831bc2c18158a9c86f2571f51619870f3ab",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "enumerate_rules, optimize_weights, fixed_rule_bounds"
+    },
+    {
+      "path": "task_b2/research_extension/pair_query.py",
+      "origin": "B2 source",
+      "exists": true,
+      "sha256": "f58b5af4cc0b592c29fbf520d4faa882ccf72e6ba68e04946a559b91efab1d6a",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "moment_polytope, worst_remaining_width"
+    },
+    {
+      "path": "task_b2/part6_joint_design/adaptive_policies.py",
+      "origin": "B2 source",
+      "exists": true,
+      "sha256": "7acd03c5cccb49acaa27efddffd1124a02c7a587aba38ee15271f3b70e3b9397",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "score_myopic_vwq, score_myopic_reweight_product"
+    },
+    {
+      "path": "task_b2/part5_validation/independent_verification.py",
+      "origin": "B2 source",
+      "exists": true,
+      "sha256": "8adc71975237318d70803a98bf96bb055403151b50b68e22b2b9114ad8fd7d26",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "direct_bounds, independent validation"
+    },
+    {
+      "path": "task_b2/part5/search_example.json",
+      "origin": "B2 fixture",
+      "exists": true,
+      "sha256": "c0439bddc4f308f6be5fef0f742439af7db4c345e67dbbfaf0c99d50d0c50f6e",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "star counts"
+    },
+    {
+      "path": "task_b2/part5/results/star_saddle_certificate.json",
+      "origin": "B2 fixture",
+      "exists": true,
+      "sha256": "0433c0a565f9080343f5f7f5bcac8c45c9663397ab1bd7a65db31ee3c65a54d2",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "exact star saddle"
+    },
+    {
+      "path": "task_b2/part6_joint_design/results/pipeline_exact_witnesses.json",
+      "origin": "B2 fixture",
+      "exists": true,
+      "sha256": "0f733a9bb04a7be6f1e79159ef759d236614e5c309cb30d47f1d904960172603",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "triangle path verification"
+    },
+    {
+      "path": "output/pdf/B2_Robust_Voting_and_Information_Acquisition.pdf",
+      "origin": "B2 local report",
+      "exists": true,
+      "sha256": "b6349dbe0638978c9c63e6c8ae4eeaaf2661961ab0d1c41dea34ad1300baf206",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "star and robust weighting"
+    },
+    {
+      "path": "submission/dist/report_09_taskB-project2.pdf",
+      "origin": "B2 course submission",
+      "exists": true,
+      "sha256": "632f31a3f620cff02cd946730c14b3564db624d291bfb07e6d3d1d2a8a6a529f",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "§4, robust rules and star; §5, queries"
+    },
+    {
+      "path": "references/README.md",
+      "origin": "B2 bibliography",
+      "exists": true,
+      "sha256": "327eebcb63bacb45170e4c34c1abdeb11928d255e4197877abf6f77dff0d6837",
+      "reference_sha256": null,
+      "matches_plan_reference": null,
+      "usage": "related work and provenance"
+    },
+    {
+      "path": "task_extention/docs/sources/report_09_taskB-project2_zh(1).pdf",
+      "origin": "User-provided Chinese report, part 1",
+      "exists": true,
+      "sha256": "de672db5cabc8db1c6229509b6470daac0d74e4256ede3869da5dbdfc6a9cbca",
+      "reference_sha256": "de672db5cabc8db1c6229509b6470daac0d74e4256ede3869da5dbdfc6a9cbca",
+      "matches_plan_reference": true,
+      "usage": "§4 (p. 5–6), robust weighting and star; §5 (p. 6–7), triangle and path",
+      "actual_path": "D:\\Downloads\\report_09_taskB-project2_zh(1).pdf"
+    },
+    {
+      "path": "task_extention/docs/sources/report_09_taskB-project2_zh(2).pdf",
+      "origin": "User-provided Chinese report, part 2",
+      "exists": true,
+      "sha256": "1e072d1319bc928a4329e86072a3f0a1aaaca57e7764ac7e33679210536bd99f",
+      "reference_sha256": "1e072d1319bc928a4329e86072a3f0a1aaaca57e7764ac7e33679210536bd99f",
+      "matches_plan_reference": true,
+      "usage": "§4.1–4.3 (p. 5–7), three-model stopping, Table 1 and Hidden Triple; Appendices A/B (p. 9–10)",
+      "actual_path": "D:\\Downloads\\report_09_taskB-project2_zh(2).pdf"
+    },
+    {
+      "path": "Ensemble-voting-under-dependence.zip",
+      "origin": "Optional original archive; local Git checkout is the source",
+      "exists": false,
+      "sha256": null,
+      "reference_sha256": "526311c3fde0d879bfb731aad889fd2b8a284cd78a889f8477a37b71ff763590",
+      "matches_plan_reference": null,
+      "usage": ""
+    }
+  ]
+}

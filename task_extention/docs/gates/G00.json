@@ -1,0 +1,82 @@
+{
+  "gate_id": "G00",
+  "mandatory": true,
+  "dependencies": [],
+  "attempts": [
+    {
+      "started_at": "2026-11-29T08:46:15.876960+00:00",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "task_extention/tools/check_environment.py",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "task_extention/tools/check_environment.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 69.921
+        },
+        {
+          "name": "pytest",
+          "command": [
+            "task_extention\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "task_extention/tests/test_installation.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "seconds": 8.218
+        }
+      ],
+      "log": {
+        "path": "artifacts/verification/G00/tests.txt",
+        "sha256": "83cac6ae93a52c959441352cc44de3ce481be38d4a6d69f7b2f25a6c421034c9"
+      }
+    }
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_extention/tools/check_environment.py",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "task_extention/tools/check_environment.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 69.921
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "task_extention\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "task_extention/tests/test_installation.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 8.218
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/verification/G00/summary.json",
+      "sha256": "858315104eb92cd70a4ba57414ddf6bc7d7785381a7f6aef2a18e2393a83ff97"
+    },
+    {
+      "path": "artifacts/verification/G00/tests.txt",
+      "sha256": "83cac6ae93a52c959441352cc44de3ce481be38d4a6d69f7b2f25a6c421034c9"
+    }
+  ]
+}

@@ -1,0 +1,693 @@
+{
+  "finished_utc": "2026-12-01T11:33:21.684298+00:00",
+  "result": {
+    "block": 8,
+    "freeze": "7708e2666dfb40487334ba6d4748da3f53e19685290aa7c06cb95cb28ae6d812",
+    "splits": {
+      "external-test": {
+        "matched_episodes": 160,
+        "singleton_new_states": 34,
+        "singleton_trace_changes": [
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 2,
+            "seed": 33,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 3,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 3,
+            "seed": 22,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 7,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 7,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 3,
+            "group": "old",
+            "index": 11,
+            "seed": 11,
+            "singleton_cost": 3
+          },
+          {
+            "batched_cost": 4,
+            "group": "old",
+            "index": 11,
+            "seed": 22,
+            "singleton_cost": 4
+          },
+          {
+            "batched_cost": 3,
+            "group": "new",
+            "index": 11,
+            "seed": 11,
+            "singleton_cost": 3
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 12,
+            "seed": 33,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 13,
+            "seed": 55,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 5,
+            "group": "new",
+            "index": 13,
+            "seed": 22,
+            "singleton_cost": 5
+          },
+          {
+            "batched_cost": 7,
+            "group": "new",
+            "index": 13,
+            "seed": 33,
+            "singleton_cost": 7
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 13,
+            "seed": 55,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 4,
+            "group": "old",
+            "index": 15,
+            "seed": 11,
+            "singleton_cost": 4
+          },
+          {
+            "batched_cost": 5,
+            "group": "old",
+            "index": 15,
+            "seed": 55,
+            "singleton_cost": 4
+          }
+        ],
+        "tasks": 16,
+        "verified_proofs": 1030
+      },
+      "test-conditional": {
+        "matched_episodes": 160,
+        "singleton_new_states": 46,
+        "singleton_trace_changes": [
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 0,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 0,
+            "seed": 22,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 1,
+            "seed": 33,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 1,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 5,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 6,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 6,
+            "seed": 55,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 7,
+            "group": "old",
+            "index": 7,
+            "seed": 55,
+            "singleton_cost": 7
+          },
+          {
+            "batched_cost": 4,
+            "group": "new",
+            "index": 7,
+            "seed": 55,
+            "singleton_cost": 4
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 8,
+            "seed": 22,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 8,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 8,
+            "seed": 22,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 9,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 9,
+            "seed": 22,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 10,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 12,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 14,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 14,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 15,
+            "seed": 11,
+            "singleton_cost": 10
+          }
+        ],
+        "tasks": 16,
+        "verified_proofs": 1044
+      },
+      "test-id": {
+        "matched_episodes": 160,
+        "singleton_new_states": 72,
+        "singleton_trace_changes": [
+          {
+            "batched_cost": 3,
+            "group": "old",
+            "index": 0,
+            "seed": 11,
+            "singleton_cost": 3
+          },
+          {
+            "batched_cost": 3,
+            "group": "new",
+            "index": 0,
+            "seed": 22,
+            "singleton_cost": 3
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 1,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 2,
+            "seed": 11,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 2,
+            "seed": 22,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 3,
+            "seed": 33,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 3,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 6,
+            "seed": 33,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 3,
+            "group": "old",
+            "index": 7,
+            "seed": 11,
+            "singleton_cost": 4
+          },
+          {
+            "batched_cost": 7,
+            "group": "old",
+            "index": 7,
+            "seed": 22,
+            "singleton_cost": 7
+          },
+          {
+            "batched_cost": 7,
+            "group": "old",
+            "index": 7,
+            "seed": 55,
+            "singleton_cost": 7
+          },
+          {
+            "batched_cost": 4,
+            "group": "new",
+            "index": 7,
+            "seed": 11,
+            "singleton_cost": 4
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 8,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 8,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 8,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 9,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 10,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 11,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 11,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 12,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 13,
+            "seed": 33,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 13,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 14,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 14,
+            "seed": 22,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 8,
+            "group": "new",
+            "index": 14,
+            "seed": 11,
+            "singleton_cost": 8
+          },
+          {
+            "batched_cost": 6,
+            "group": "new",
+            "index": 14,
+            "seed": 22,
+            "singleton_cost": 6
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 15,
+            "seed": 11,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 15,
+            "seed": 22,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 15,
+            "seed": 33,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 15,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 15,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 15,
+            "seed": 22,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 15,
+            "seed": 33,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 15,
+            "seed": 44,
+            "singleton_cost": 10
+          }
+        ],
+        "tasks": 16,
+        "verified_proofs": 933
+      },
+      "test-ood": {
+        "matched_episodes": 160,
+        "singleton_new_states": 74,
+        "singleton_trace_changes": [
+          {
+            "batched_cost": 3,
+            "group": "new",
+            "index": 0,
+            "seed": 55,
+            "singleton_cost": 3
+          },
+          {
+            "batched_cost": 8,
+            "group": "old",
+            "index": 2,
+            "seed": 33,
+            "singleton_cost": 8
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 2,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 8,
+            "group": "new",
+            "index": 2,
+            "seed": 11,
+            "singleton_cost": 8
+          },
+          {
+            "batched_cost": 5,
+            "group": "new",
+            "index": 2,
+            "seed": 55,
+            "singleton_cost": 6
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 3,
+            "seed": 55,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 4,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 4,
+            "seed": 22,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 5,
+            "seed": 33,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 5,
+            "seed": 44,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 5,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 5,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 5,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 3,
+            "group": "new",
+            "index": 6,
+            "seed": 11,
+            "singleton_cost": 3
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 8,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 8,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 9,
+            "group": "old",
+            "index": 9,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 6,
+            "group": "new",
+            "index": 9,
+            "seed": 33,
+            "singleton_cost": 7
+          },
+          {
+            "batched_cost": 5,
+            "group": "new",
+            "index": 9,
+            "seed": 44,
+            "singleton_cost": 5
+          },
+          {
+            "batched_cost": 5,
+            "group": "new",
+            "index": 9,
+            "seed": 55,
+            "singleton_cost": 5
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 12,
+            "seed": 44,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "old",
+            "index": 14,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 14,
+            "seed": 55,
+            "singleton_cost": 10
+          },
+          {
+            "batched_cost": 9,
+            "group": "new",
+            "index": 15,
+            "seed": 11,
+            "singleton_cost": 9
+          },
+          {
+            "batched_cost": 10,
+            "group": "new",
+            "index": 15,
+            "seed": 22,
+            "singleton_cost": 10
+          }
+        ],
+        "tasks": 16,
+        "verified_proofs": 913
+      }
+    }
+  },
+  "started_utc": "2026-12-01T11:30:36.755036+00:00"
+}

@@ -1,0 +1,241 @@
+{
+  "complete": true,
+  "training_sha256": "bc88bec98ceef53f1621b56e284e259072dca833b77625dacdd435283123cf79",
+  "trials": [
+    {
+      "coverage": {
+        "actions": {
+          "0": 3061,
+          "1": 3024,
+          "2": 3023,
+          "3": 3006,
+          "4": 2994,
+          "5": 3004,
+          "6": 3003,
+          "7": 2975,
+          "8": 2945,
+          "9": 2966
+        },
+        "depth": {
+          "0": 3373,
+          "1": 3373,
+          "2": 3373,
+          "3": 3264,
+          "4": 3198,
+          "5": 3146,
+          "6": 3078,
+          "7": 2961,
+          "8": 2853,
+          "9": 1382
+        },
+        "unique_public_states": 25274,
+        "unique_tasks": 1536
+      },
+      "cuda_next_update_bitwise": true,
+      "episodes": 3373,
+      "queries": 30001,
+      "seed": 11,
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "1143/128",
+        "model": "artifacts/runs/n5/A5-C/r05-final-11/policy-30000.pt",
+        "model_sha256": "99f24b163bfaaf1592313f7801c2736b9ea0a2b39982294bca2b50be0215d43d",
+        "queries": 30001,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-11/validation-30000.json",
+        "validation_sha256": "b445618000066b88d1b79450dc04765ff4f211688768eb7a2e07bad1eac29e21"
+      },
+      "updates": 30000,
+      "validation_episodes": 1152
+    },
+    {
+      "coverage": {
+        "actions": {
+          "0": 3065,
+          "1": 3026,
+          "2": 3020,
+          "3": 3008,
+          "4": 3006,
+          "5": 3010,
+          "6": 2974,
+          "7": 3020,
+          "8": 2931,
+          "9": 2941
+        },
+        "depth": {
+          "0": 3396,
+          "1": 3396,
+          "2": 3396,
+          "3": 3283,
+          "4": 3210,
+          "5": 3110,
+          "6": 2972,
+          "7": 2894,
+          "8": 2846,
+          "9": 1498
+        },
+        "unique_public_states": 25222,
+        "unique_tasks": 1536
+      },
+      "cuda_next_update_bitwise": true,
+      "episodes": 3396,
+      "queries": 30001,
+      "seed": 22,
+      "selected": {
+        "certified": 384,
+        "checkpoint": 6000,
+        "cost": "3409/384",
+        "model": "artifacts/runs/n5/A5-C/r05-final-22/policy-6000.pt",
+        "model_sha256": "92a9f8efca5113e88b9eabc46a36ed1c2be3e6d79ee2efd2438363a113fd6a29",
+        "queries": 6005,
+        "updates": 13448,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-22/validation-6000.json",
+        "validation_sha256": "42e5f146535086f652abfa2650b225b1cd86a3f83298384a4f9395b848a540c6"
+      },
+      "updates": 30000,
+      "validation_episodes": 1152
+    },
+    {
+      "coverage": {
+        "actions": {
+          "0": 3065,
+          "1": 3000,
+          "2": 3032,
+          "3": 2999,
+          "4": 2977,
+          "5": 2982,
+          "6": 3000,
+          "7": 3004,
+          "8": 2971,
+          "9": 2970
+        },
+        "depth": {
+          "0": 3378,
+          "1": 3378,
+          "2": 3378,
+          "3": 3272,
+          "4": 3204,
+          "5": 3135,
+          "6": 3057,
+          "7": 2942,
+          "8": 2880,
+          "9": 1376
+        },
+        "unique_public_states": 23215,
+        "unique_tasks": 1536
+      },
+      "cuda_next_update_bitwise": true,
+      "episodes": 3378,
+      "queries": 30000,
+      "seed": 33,
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "1705/192",
+        "model": "artifacts/runs/n5/A5-C/r05-final-33/policy-30000.pt",
+        "model_sha256": "d718393c9e0fc7b8ca264dc96f58f1d13af15cf67f752e9cb6559a368d2daed0",
+        "queries": 30000,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-33/validation-30000.json",
+        "validation_sha256": "4c202d6d4331e11f869be7635e6268c878ec020476db1153940464ed545334af"
+      },
+      "updates": 30000,
+      "validation_episodes": 1152
+    },
+    {
+      "coverage": {
+        "actions": {
+          "0": 3071,
+          "1": 3043,
+          "2": 3052,
+          "3": 3032,
+          "4": 2981,
+          "5": 3000,
+          "6": 2987,
+          "7": 2985,
+          "8": 2899,
+          "9": 2953
+        },
+        "depth": {
+          "0": 3391,
+          "1": 3391,
+          "2": 3391,
+          "3": 3275,
+          "4": 3204,
+          "5": 3106,
+          "6": 2989,
+          "7": 2907,
+          "8": 2861,
+          "9": 1488
+        },
+        "unique_public_states": 24906,
+        "unique_tasks": 1536
+      },
+      "cuda_next_update_bitwise": true,
+      "episodes": 3391,
+      "queries": 30003,
+      "seed": 44,
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "851/96",
+        "model": "artifacts/runs/n5/A5-C/r05-final-44/policy-30000.pt",
+        "model_sha256": "2f138ede3a8788e9fc9188d7df6f039cfcccc7be92274dce798947cc3b24e797",
+        "queries": 30003,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-44/validation-30000.json",
+        "validation_sha256": "640a2c6b0833cf75a6edc6b4f4bd18eb23cdb7d75ee90a88d831a347c75e27dd"
+      },
+      "updates": 30000,
+      "validation_episodes": 1152
+    },
+    {
+      "coverage": {
+        "actions": {
+          "0": 3035,
+          "1": 3032,
+          "2": 3048,
+          "3": 3017,
+          "4": 3011,
+          "5": 3009,
+          "6": 2964,
+          "7": 2977,
+          "8": 2941,
+          "9": 2975
+        },
+        "depth": {
+          "0": 3368,
+          "1": 3368,
+          "2": 3368,
+          "3": 3254,
+          "4": 3195,
+          "5": 3128,
+          "6": 3007,
+          "7": 2932,
+          "8": 2874,
+          "9": 1515
+        },
+        "unique_public_states": 24429,
+        "unique_tasks": 1536
+      },
+      "cuda_next_update_bitwise": true,
+      "episodes": 3368,
+      "queries": 30009,
+      "seed": 55,
+      "selected": {
+        "certified": 384,
+        "checkpoint": 30000,
+        "cost": "3431/384",
+        "model": "artifacts/runs/n5/A5-C/r05-final-55/policy-30000.pt",
+        "model_sha256": "cb794844ab33caa44aed3be9b6abdbc0a3356e0e15811b10bafa17dbca7b4b92",
+        "queries": 30009,
+        "updates": 30000,
+        "validation": "artifacts/runs/n5/A5-C/r05-final-55/validation-30000.json",
+        "validation_sha256": "e343228790f4edf7c161060514b2d39fa541d2c9c4cd631608f22f294a5ed87c"
+      },
+      "updates": 30000,
+      "validation_episodes": 1152
+    }
+  ]
+}

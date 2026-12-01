@@ -1,0 +1,59 @@
+﻿Started 2026-12-01T00:54:42.3738217+00:00
+r05-final-11: offline 2500/10000 updates, loss 0.359975
+r05-final-22: offline 2500/10000 updates, loss 0.199756
+r05-final-11: offline 5000/10000 updates, loss 0.230843
+r05-final-22: offline 5000/10000 updates, loss 0.187725
+r05-final-11: offline 7500/10000 updates, loss 0.159250
+r05-final-22: offline 7500/10000 updates, loss 0.131644
+r05-final-11: offline 10000/10000 updates, loss 0.144092
+r05-final-22: offline 10000/10000 updates, loss 0.186079
+r05-final-11: 5797 queries, 13308 updates, 640 tasks, 359.1s
+r05-final-22: 5765 queries, 13286 updates, 640 tasks, 379.7s
+r05-final-11: 6001 queries, 13448 updates, 663 tasks, 380.8s
+r05-final-22: 6005 queries, 13448 updates, 666 tasks, 399.7s
+r05-final-11: checkpoint 6000, certified 384, mean 431/48
+r05-final-22: checkpoint 6000, certified 384, mean 3409/384
+r05-final-11: 8288 queries, 15026 updates, 919 tasks, 538.1s
+r05-final-22: 8249 queries, 14999 updates, 922 tasks, 557.3s
+r05-final-11: 13737 queries, 18784 updates, 1536 tasks, 716.7s
+r05-final-22: 13663 queries, 18733 updates, 1536 tasks, 729.2s
+r05-final-11: 15004 queries, 19655 updates, 1536 tasks, 764.9s
+r05-final-22: 15000 queries, 19655 updates, 1536 tasks, 778.2s
+r05-final-11: checkpoint 15000, certified 384, mean 3437/384
+r05-final-22: checkpoint 15000, certified 384, mean 1139/128
+r05-final-11: 16149 queries, 20447 updates, 1536 tasks, 872.1s
+r05-final-22: 16113 queries, 20422 updates, 1536 tasks, 886.8s
+r05-final-11: 21769 queries, 24323 updates, 1536 tasks, 1048.0s
+r05-final-22: 21765 queries, 24320 updates, 1536 tasks, 1058.2s
+r05-final-11: 27324 queries, 28154 updates, 1536 tasks, 1217.2s
+r05-final-22: 27188 queries, 28060 updates, 1536 tasks, 1228.0s
+r05-final-11: 29993 queries, 29995 updates, 1536 tasks, 1306.5s
+r05-final-11: 30001 queries, 30000 updates, 1536 tasks, 1308.5s
+r05-final-22: 30001 queries, 30000 updates, 1536 tasks, 1318.6s
+r05-final-11: checkpoint 30000, certified 384, mean 1143/128
+r05-final-22: checkpoint 30000, certified 384, mean 1139/128
+r05-final-44: offline 2500/10000 updates, loss 0.218361
+r05-final-33: offline 2500/10000 updates, loss 0.309599
+r05-final-44: offline 5000/10000 updates, loss 0.294095
+r05-final-33: offline 5000/10000 updates, loss 0.129363
+r05-final-44: offline 7500/10000 updates, loss 0.095793
+r05-final-33: offline 7500/10000 updates, loss 0.118446
+r05-final-44: offline 10000/10000 updates, loss 0.162817
+r05-final-33: offline 10000/10000 updates, loss 0.098047
+r05-final-44: 5731 queries, 13262 updates, 640 tasks, 384.2s
+r05-final-33: 5780 queries, 13296 updates, 640 tasks, 403.2s
+r05-final-44: 6002 queries, 13448 updates, 670 tasks, 407.0s
+r05-final-33: 6009 queries, 13448 updates, 665 tasks, 421.4s
+r05-final-44: checkpoint 6000, certified 384, mean 571/64
+r05-final-33: checkpoint 6000, certified 384, mean 215/24
+r05-final-33: 7153 queries, 14243 updates, 793 tasks, 534.7s
+r05-final-44: 8274 queries, 15016 updates, 926 tasks, 554.3s
+r05-final-33: 12776 queries, 18121 updates, 1433 tasks, 710.6s
+r05-final-44: 13635 queries, 18713 updates, 1536 tasks, 720.6s
+r05-final-44: 15004 queries, 19655 updates, 1536 tasks, 770.0s
+r05-final-33: 15001 queries, 19655 updates, 1536 tasks, 780.8s
+r05-final-44: checkpoint 15000, certified 384, mean 1717/192
+r05-final-33: checkpoint 15000, certified 384, mean 3427/384
+r05-final-44: 20660 queries, 23558 updates, 1536 tasks, 983.7s
+r05-final-33: 20623 queries, 23533 updates, 1536 tasks, 997.4s
+Finished 2026-12-01T01:50:17.6820338+00:00 with exit -1073741571

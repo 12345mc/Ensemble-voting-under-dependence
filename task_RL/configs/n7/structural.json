@@ -1,0 +1,24 @@
+{
+  "seeds": [11, 22, 33, 44, 55],
+  "pilot_seeds": [11, 22],
+  "batch": 128,
+  "rollout_episodes": 48,
+  "warmup_queries": 1024,
+  "exploration": {"start": 1.0, "floor": 0.1, "decay_fraction": 0.6},
+  "target_sync": 500,
+  "cost_scale": "unit",
+  "r07": {
+    "pretrain": [6000, 15000],
+    "formal": [10000, 25000, 50000],
+    "wall_seconds": 10800,
+    "validation_target": 8.8,
+    "challenge": 8.4
+  },
+  "r08": {
+    "mixed": [10000, 30000],
+    "biased": [10000, 30000],
+    "structural": [10000, 30000],
+    "wall_seconds": 14400,
+    "size_ratio": [1, 1]
+  }
+}

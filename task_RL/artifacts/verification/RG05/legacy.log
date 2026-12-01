@@ -1,0 +1,6 @@
+﻿Started 2026-12-01T02:37:36.4717474+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_legacy.py
+Hashing task_b2: 232 files
+Hashing task_extention: 57,306 files
+Both legacy resource roots match the R00 content hashes
+Finished 2026-12-01T02:38:28.0795981+00:00 with exit 0

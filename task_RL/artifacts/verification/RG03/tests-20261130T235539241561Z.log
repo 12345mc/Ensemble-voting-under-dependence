@@ -1,0 +1,13 @@
+Started 2026-11-30T23:55:39.243705+00:00
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL
+configfile: pyproject.toml
+collected 10 items
+
+task_RL\tests\test_batches.py ....                                       [ 40%]
+task_RL\tests\test_hybrid.py ....                                        [ 80%]
+task_RL\tests\test_schedule.py ..                                        [100%]
+
+============================= 10 passed in 9.34s ==============================
+Finished 2026-11-30T23:55:49.298780+00:00 with exit 0

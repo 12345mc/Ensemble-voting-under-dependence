@@ -1,0 +1,10 @@
+{
+  "certified_validation_episodes": 4608,
+  "cuda_restored_next_step_bitwise": 12,
+  "research_outcome": "IMPROVED",
+  "schema_version": 1,
+  "selected": "A5",
+  "selected_cost": "1727/192",
+  "trial_count": 12,
+  "verified_train_paths": 2048
+}

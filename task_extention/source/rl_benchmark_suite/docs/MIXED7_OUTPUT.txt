@@ -1,0 +1,6 @@
+pilot 16
+train 16
+validation 16
+test-id 16
+test-conditional 16
+test-ood 16

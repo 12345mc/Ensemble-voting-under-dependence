@@ -1,0 +1,7 @@
+{
+  "tasks": 256,
+  "unique_complete_moment_classes": 256,
+  "profiles": 170,
+  "checked_laws_and_moments": 256,
+  "deterministic_rebuild": true
+}

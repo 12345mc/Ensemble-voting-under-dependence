@@ -1,0 +1,25 @@
+{
+  "finished_utc": "2026-12-01T11:29:39.372637+00:00",
+  "matches_r00": false,
+  "roots": {
+    "task_b2": {
+      "bytes": 13444757,
+      "exclusions": [
+        ".pytest_cache",
+        "__pycache__"
+      ],
+      "files": 232,
+      "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+    },
+    "task_extention": {
+      "bytes": 6587198899,
+      "exclusions": [
+        ".pytest_cache",
+        "__pycache__"
+      ],
+      "files": 57306,
+      "sha256": "cdeb99fe0c1ddf57dcc021e71dc6c2e80ba339f369c2368c7d14384d4e215e76"
+    }
+  },
+  "started_utc": "2026-12-01T11:28:49.498474+00:00"
+}

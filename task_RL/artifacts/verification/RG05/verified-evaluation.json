@@ -1,0 +1,50 @@
+{
+  "certified": 10440,
+  "complete_success": true,
+  "episodes": 10440,
+  "freeze_id": "7708e2666dfb40487334ba6d4748da3f53e19685290aa7c06cb95cb28ae6d812",
+  "proof_index_sha256": "c3b6302ebf4e09d743897f2f3196ea6e49d92dfc40b84a4aadd553260fd05d94",
+  "selection_overlap": 0,
+  "splits": [
+    {
+      "certified": 3840,
+      "failures": [],
+      "ledger_sha256": "0dfe4d3b68d39f21a0b8019cc08fc0530a8337193f815b6700228bed95fd0e79",
+      "planned": 3840,
+      "proofs_sha256": "2731323f875c2e1900554eb048f825cc23e774dc75e5866355ec8bca021470c4",
+      "split": "test-id",
+      "tasks": 384,
+      "verified_unique_state_proofs": 23672
+    },
+    {
+      "certified": 3840,
+      "failures": [],
+      "ledger_sha256": "5925e5e09416305f3cf3db8b2f83d38e311a0f14c66a389d2763cff89f47ed23",
+      "planned": 3840,
+      "proofs_sha256": "1d4c8894c0b21f317100e91e8e2f86f2fb8af5fa7dbd87c8da014096267d95af",
+      "split": "test-conditional",
+      "tasks": 384,
+      "verified_unique_state_proofs": 24088
+    },
+    {
+      "certified": 2560,
+      "failures": [],
+      "ledger_sha256": "38a6092d973476a43c642201ce61416e9f7eda57fe8adf90763deb8c126cd282",
+      "planned": 2560,
+      "proofs_sha256": "617833821bd9b6b3c70f76bf4caf0551816c745a3508b22fa1f7836e56b6a49d",
+      "split": "test-ood",
+      "tasks": 256,
+      "verified_unique_state_proofs": 15539
+    },
+    {
+      "certified": 200,
+      "failures": [],
+      "ledger_sha256": "31e8519694359f1fa5b715ab9e486f3761da63f979c0751889b264494c034059",
+      "planned": 200,
+      "proofs_sha256": "68e33c97990f2a7e0cddc49e0f0c2586cdd4d2dce27a08c965f2b7eee56a3440",
+      "split": "external-test",
+      "tasks": 20,
+      "verified_unique_state_proofs": 1201
+    }
+  ]
+}

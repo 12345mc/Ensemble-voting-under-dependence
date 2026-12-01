@@ -1,0 +1,998 @@
+{
+  "array": "artifacts/offline/A5-C/train-pilot-r03/transitions.npz",
+  "array_sha256": "0b76083c3aeb1e970f5a93cabe61b3baff13321084ea05dfa47f14268d90e955",
+  "audit": "artifacts/offline/A5-C/train-pilot-r03/audit.jsonl",
+  "audit_sha256": "878c4fc6619da6109cc8e884ed8be78ccd09a06ce98f4abf36dfa794b098a2ed",
+  "bank": "f23d28323b52ee71a54a6b948a1862a3c1f4f05acd62b6cf587e2e952e0761dd",
+  "bytes": 1651582,
+  "child_statuses": {
+    "CONTINUE": 1465,
+    "PASS": 360,
+    "UNRESOLVED": 223
+  },
+  "complete": true,
+  "diagnostics": [
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 30,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 60,
+      "seconds": 0.6406203000806272,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 11,
+        "terminal": 4
+      },
+      "task": "69f811f12aa5aa0575897787"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 32,
+      "eligible": true,
+      "extra_paths": 11,
+      "reachable_masks": 32,
+      "seconds": 6.90719729999546,
+      "strata": {
+        "early": 17,
+        "terminal": 15
+      },
+      "task": "928ee621c6340d87ac003e83"
+    },
+    {
+      "attempted_transitions": 108,
+      "duplicate_masks": 40,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 68,
+      "seconds": 1.2827186998911202,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "769cbefac0e60dc9731a3271"
+    },
+    {
+      "attempted_transitions": 54,
+      "duplicate_masks": 7,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 47,
+      "seconds": 0.9471890999702737,
+      "strata": {
+        "early": 9,
+        "late": 6,
+        "middle": 12,
+        "terminal": 5
+      },
+      "task": "6bd664fd3a5eb9c5b8eaa2fe"
+    },
+    {
+      "attempted_transitions": 45,
+      "duplicate_masks": 10,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 35,
+      "seconds": 0.8257385001052171,
+      "strata": {
+        "early": 10,
+        "late": 5,
+        "middle": 13,
+        "terminal": 4
+      },
+      "task": "b8706771461c72e4805c1139"
+    },
+    {
+      "attempted_transitions": 70,
+      "duplicate_masks": 15,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 55,
+      "seconds": 0.6100870999507606,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "7466db45fce535321c19ce2d"
+    },
+    {
+      "attempted_transitions": 99,
+      "duplicate_masks": 32,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 67,
+      "seconds": 1.3305127000203356,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "e10c78ea15aeaa7ea032eae8"
+    },
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 28,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 62,
+      "seconds": 1.230192399933003,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "875f4b5065bd9155947606d3"
+    },
+    {
+      "attempted_transitions": 81,
+      "duplicate_masks": 29,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 52,
+      "seconds": 0.9312628000043333,
+      "strata": {
+        "early": 9,
+        "late": 6,
+        "middle": 12,
+        "terminal": 5
+      },
+      "task": "d9219836e837d969fe31b047"
+    },
+    {
+      "attempted_transitions": 63,
+      "duplicate_masks": 11,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 52,
+      "seconds": 1.020565400016494,
+      "strata": {
+        "early": 9,
+        "late": 7,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "6fba48c5ca0580280f0a9133"
+    },
+    {
+      "attempted_transitions": 69,
+      "duplicate_masks": 36,
+      "eligible": true,
+      "extra_paths": 10,
+      "reachable_masks": 33,
+      "seconds": 5.945762500050478,
+      "strata": {
+        "early": 17,
+        "middle": 1,
+        "terminal": 14
+      },
+      "task": "543fb844a463cf2e118aafcc"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 19,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 45,
+      "seconds": 1.0271987000014633,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "61a4f4cf1a831eda5ed4d06d"
+    },
+    {
+      "attempted_transitions": 69,
+      "duplicate_masks": 17,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 52,
+      "seconds": 0.7194122000364587,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "2d2991055d9348146e68caaa"
+    },
+    {
+      "attempted_transitions": 69,
+      "duplicate_masks": 34,
+      "eligible": true,
+      "extra_paths": 12,
+      "reachable_masks": 35,
+      "seconds": 7.044207600061782,
+      "strata": {
+        "early": 17,
+        "middle": 1,
+        "terminal": 14
+      },
+      "task": "a535fe87fec4e908b64fac67"
+    },
+    {
+      "attempted_transitions": 97,
+      "duplicate_masks": 34,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 63,
+      "seconds": 0.8997861000243574,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "558bb085317c222107990b5c"
+    },
+    {
+      "attempted_transitions": 71,
+      "duplicate_masks": 39,
+      "eligible": true,
+      "extra_paths": 16,
+      "reachable_masks": 32,
+      "seconds": 8.884430399979465,
+      "strata": {
+        "early": 14,
+        "middle": 1,
+        "terminal": 17
+      },
+      "task": "128af1a483d12e51d57303e0"
+    },
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 35,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 55,
+      "seconds": 0.6230020000366494,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "bd4f36a33b622d113ff2d80b"
+    },
+    {
+      "attempted_transitions": 115,
+      "duplicate_masks": 37,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 78,
+      "seconds": 1.0701509000500664,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "14a05e894ca7ed99b00351a8"
+    },
+    {
+      "attempted_transitions": 117,
+      "duplicate_masks": 39,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 78,
+      "seconds": 1.1813579000299796,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "f9740072046ab52c5848e1b2"
+    },
+    {
+      "attempted_transitions": 81,
+      "duplicate_masks": 22,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 59,
+      "seconds": 1.3575806999579072,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "73b90ff813e4d97521983440"
+    },
+    {
+      "attempted_transitions": 59,
+      "duplicate_masks": 12,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 47,
+      "seconds": 0.6869265999412164,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 11,
+        "terminal": 4
+      },
+      "task": "78aa3719a3d6d7cfe3b3f31f"
+    },
+    {
+      "attempted_transitions": 110,
+      "duplicate_masks": 48,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 62,
+      "seconds": 0.7754792999476194,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "80fb855cf220cd015eaebca4"
+    },
+    {
+      "attempted_transitions": 80,
+      "duplicate_masks": 26,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 54,
+      "seconds": 0.6494248999515548,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "777397bf6fa0e75b29ca5642"
+    },
+    {
+      "attempted_transitions": 47,
+      "duplicate_masks": 5,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 42,
+      "seconds": 0.7685083000687882,
+      "strata": {
+        "early": 9,
+        "late": 7,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "b04cefb0880feb5060c62803"
+    },
+    {
+      "attempted_transitions": 80,
+      "duplicate_masks": 24,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 56,
+      "seconds": 0.6580974999815226,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "134c8dcddf785a178c0883a1"
+    },
+    {
+      "attempted_transitions": 48,
+      "duplicate_masks": 10,
+      "eligible": true,
+      "extra_paths": 1,
+      "reachable_masks": 38,
+      "seconds": 2.770337100024335,
+      "strata": {
+        "early": 9,
+        "late": 7,
+        "middle": 12,
+        "terminal": 4
+      },
+      "task": "bf161b68298597464f534892"
+    },
+    {
+      "attempted_transitions": 130,
+      "duplicate_masks": 49,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 81,
+      "seconds": 0.8581918000709265,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "191bb60ddc3347df12c556a6"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 15,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 49,
+      "seconds": 1.1660211000125855,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "4a6f3985b0ab21dfa8d30d3d"
+    },
+    {
+      "attempted_transitions": 76,
+      "duplicate_masks": 24,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 52,
+      "seconds": 0.9391126999398693,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "206a0728d255cdba135fcde1"
+    },
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 38,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 52,
+      "seconds": 0.6601752999704331,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "768aaab64234125201257417"
+    },
+    {
+      "attempted_transitions": 70,
+      "duplicate_masks": 16,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 54,
+      "seconds": 0.6171716999961063,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "06a019ba894a3894656b6f31"
+    },
+    {
+      "attempted_transitions": 129,
+      "duplicate_masks": 58,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 71,
+      "seconds": 1.5319088000105694,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "c3f276c67f5a56ecb4ab2282"
+    },
+    {
+      "attempted_transitions": 48,
+      "duplicate_masks": 10,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 38,
+      "seconds": 0.5403347999090329,
+      "strata": {
+        "early": 10,
+        "late": 4,
+        "middle": 13,
+        "terminal": 5
+      },
+      "task": "1090fc24010b2476b07560de"
+    },
+    {
+      "attempted_transitions": 72,
+      "duplicate_masks": 19,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 53,
+      "seconds": 0.6666405000723898,
+      "strata": {
+        "early": 9,
+        "late": 5,
+        "middle": 12,
+        "terminal": 6
+      },
+      "task": "dd4e9fa3effc5b41459af666"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 18,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 46,
+      "seconds": 0.6942536999704316,
+      "strata": {
+        "early": 10,
+        "late": 2,
+        "middle": 13,
+        "terminal": 7
+      },
+      "task": "abe10e0a81619c635812cee9"
+    },
+    {
+      "attempted_transitions": 50,
+      "duplicate_masks": 10,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 40,
+      "seconds": 0.4322026000590995,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 12,
+        "terminal": 3
+      },
+      "task": "52378d5f06f85f60a2cdda68"
+    },
+    {
+      "attempted_transitions": 110,
+      "duplicate_masks": 42,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 68,
+      "seconds": 0.8339199000038207,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "ae921b1a97827fae5135aa2a"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 23,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 41,
+      "seconds": 1.0988767000380903,
+      "strata": {
+        "early": 9,
+        "late": 7,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "22413ac2b4a7df13220c99ba"
+    },
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 30,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 60,
+      "seconds": 0.6818835999583825,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 11,
+        "terminal": 4
+      },
+      "task": "732a69effd9ddfe17f8ce393"
+    },
+    {
+      "attempted_transitions": 106,
+      "duplicate_masks": 32,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 74,
+      "seconds": 1.1716543000657111,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "e7962510a07cc436ffa2a2db"
+    },
+    {
+      "attempted_transitions": 100,
+      "duplicate_masks": 42,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 58,
+      "seconds": 0.6431099000619724,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 11,
+        "terminal": 4
+      },
+      "task": "0ef91910fee0cd4d667533be"
+    },
+    {
+      "attempted_transitions": 118,
+      "duplicate_masks": 47,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 71,
+      "seconds": 0.9939490000251681,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "e390a849656eea7d3de9cfc9"
+    },
+    {
+      "attempted_transitions": 76,
+      "duplicate_masks": 27,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 49,
+      "seconds": 0.6961112000280991,
+      "strata": {
+        "early": 10,
+        "late": 4,
+        "middle": 12,
+        "terminal": 6
+      },
+      "task": "5a7159bca3332671236b3185"
+    },
+    {
+      "attempted_transitions": 46,
+      "duplicate_masks": 14,
+      "eligible": true,
+      "extra_paths": 2,
+      "reachable_masks": 32,
+      "seconds": 3.3954853999894112,
+      "strata": {
+        "early": 12,
+        "late": 6,
+        "middle": 9,
+        "terminal": 5
+      },
+      "task": "4998c87908256a38b15a31ba"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 18,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 46,
+      "seconds": 1.1183385000331327,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "2c2b5a931dbac3471600e824"
+    },
+    {
+      "attempted_transitions": 70,
+      "duplicate_masks": 17,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 53,
+      "seconds": 0.5315378999803215,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 11,
+        "terminal": 4
+      },
+      "task": "2a60ae8a038d1eeedb4669af"
+    },
+    {
+      "attempted_transitions": 74,
+      "duplicate_masks": 25,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 49,
+      "seconds": 0.699703799909912,
+      "strata": {
+        "early": 10,
+        "late": 2,
+        "middle": 13,
+        "terminal": 7
+      },
+      "task": "169b0e2d3fa015ad56d8cab9"
+    },
+    {
+      "attempted_transitions": 80,
+      "duplicate_masks": 31,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 49,
+      "seconds": 0.6448421999812126,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "af7801766420693a18dc9139"
+    },
+    {
+      "attempted_transitions": 89,
+      "duplicate_masks": 23,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 66,
+      "seconds": 0.7994066000683233,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "92d4ac4d9dea51585ae8c074"
+    },
+    {
+      "attempted_transitions": 70,
+      "duplicate_masks": 28,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 42,
+      "seconds": 0.94026079995092,
+      "strata": {
+        "early": 11,
+        "middle": 14,
+        "terminal": 7
+      },
+      "task": "0682f02eb6f1a5d16163681f"
+    },
+    {
+      "attempted_transitions": 66,
+      "duplicate_masks": 10,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 56,
+      "seconds": 0.9732502000406384,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "c6795d2b466fe181df1d659f"
+    },
+    {
+      "attempted_transitions": 64,
+      "duplicate_masks": 20,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 44,
+      "seconds": 0.9285291000269353,
+      "strata": {
+        "early": 12,
+        "middle": 11,
+        "terminal": 9
+      },
+      "task": "fcbfc65956b148590ec9b557"
+    },
+    {
+      "attempted_transitions": 99,
+      "duplicate_masks": 28,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 71,
+      "seconds": 1.4857685000170022,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "4823f3f10d9f8055370b9049"
+    },
+    {
+      "attempted_transitions": 89,
+      "duplicate_masks": 25,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 64,
+      "seconds": 0.780333700007759,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "d8bf088268a3336ca8961492"
+    },
+    {
+      "attempted_transitions": 68,
+      "duplicate_masks": 18,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 50,
+      "seconds": 0.6603685999289155,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "b7d82b181805d62b45f2d40a"
+    },
+    {
+      "attempted_transitions": 70,
+      "duplicate_masks": 22,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 48,
+      "seconds": 0.48060899996198714,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 12,
+        "terminal": 3
+      },
+      "task": "674c46f956c6abb966d42b3c"
+    },
+    {
+      "attempted_transitions": 87,
+      "duplicate_masks": 35,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 52,
+      "seconds": 1.0157722999574617,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "39edc3b689b9b21f936a6ccb"
+    },
+    {
+      "attempted_transitions": 40,
+      "duplicate_masks": 5,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 35,
+      "seconds": 0.4060627999715507,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 12,
+        "terminal": 3
+      },
+      "task": "1113366929d554522214fcde"
+    },
+    {
+      "attempted_transitions": 99,
+      "duplicate_masks": 44,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 55,
+      "seconds": 0.7280010000104085,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "9d8a4904d19d25d66cab2a2c"
+    },
+    {
+      "attempted_transitions": 79,
+      "duplicate_masks": 37,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 42,
+      "seconds": 1.1225051999790594,
+      "strata": {
+        "early": 11,
+        "late": 1,
+        "middle": 13,
+        "terminal": 7
+      },
+      "task": "eef32171ac39f673d9935b7e"
+    },
+    {
+      "attempted_transitions": 120,
+      "duplicate_masks": 38,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 82,
+      "seconds": 0.8023568999487907,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "ff7367ba3c1923acc092252a"
+    },
+    {
+      "attempted_transitions": 110,
+      "duplicate_masks": 38,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 72,
+      "seconds": 0.7530167000368237,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "dd3ce496f3c8e0e1dcf8c52a"
+    },
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 41,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 49,
+      "seconds": 0.6111700999317691,
+      "strata": {
+        "early": 9,
+        "late": 8,
+        "middle": 11,
+        "terminal": 4
+      },
+      "task": "e30d1065dc4074f66591f2c1"
+    },
+    {
+      "attempted_transitions": 90,
+      "duplicate_masks": 29,
+      "eligible": true,
+      "extra_paths": 0,
+      "reachable_masks": 61,
+      "seconds": 0.742895600036718,
+      "strata": {
+        "early": 8,
+        "late": 8,
+        "middle": 11,
+        "terminal": 5
+      },
+      "task": "a0d0f8bd98b7f63b27155e98"
+    }
+  ],
+  "feature_schema": "public-node1-edge4-global4-msb-lexicographic-v1",
+  "masks_per_task": 32,
+  "math_failures": 0,
+  "offline_id": "a124540555b0e1701423915d95fff5a2013f9dd2ba20ec87540b551e50697207",
+  "parent_statuses": {
+    "CONTINUE": 1830,
+    "UNRESOLVED": 218
+  },
+  "protocol": "A5-C",
+  "r02_checkpoints": {
+    "r02-coverage-11": "e320af5b125ec5db16ea01767344431225750e6d11c5d2b57ca37fceff653a24",
+    "r02-coverage-22": "99a5cfaaa67a2b5a205671c02bc5365c14bf5adaeca1c7cf1c08a7ec41431708",
+    "r02-replacement-11": "a87cee85ae61609501087139b342a653bf8bb3046660027d2f5778970a322924",
+    "r02-replacement-22": "5ccea57f815a16b010b6564d2f51b2c6d611fc983e1845b954c0100fc441eee2"
+  },
+  "schema_version": 1,
+  "seconds": 22.748776499996893,
+  "seed": 20261130,
+  "split": "train",
+  "strata": {
+    "early": 585,
+    "late": 421,
+    "middle": 682,
+    "terminal": 360
+  },
+  "task_count": 64,
+  "transitions": 2048,
+  "transitions_per_second": 90.02681968413904,
+  "unique_public_state_actions": 2045
+}

@@ -1,0 +1,88 @@
+{
+  "checkout_reconciliation": {
+    "bytes_removed": 3449,
+    "files": [
+      "task_extention/configs/external_openml.json",
+      "task_extention/configs/pairbench_hidden_fixture.json",
+      "task_extention/docs/dqn_training_report.md",
+      "task_extention/docs/gates/G08.json",
+      "task_extention/docs/gates/G09.json",
+      "task_extention/docs/local_gpu.md",
+      "task_extention/docs/n7_feasibility.md",
+      "task_extention/docs/protocol_g07.md",
+      "task_extention/rl_query/benchmarks/external/__init__.py",
+      "task_extention/rl_query/benchmarks/external/empirical.py",
+      "task_extention/rl_query/benchmarks/external/fixtures.py",
+      "task_extention/rl_query/benchmarks/external/openml_binary.py",
+      "task_extention/rl_query/benchmarks/external/sources.py",
+      "task_extention/rl_query/learning/__init__.py",
+      "task_extention/rl_query/learning/experiment.py",
+      "task_extention/rl_query/learning/networks.py",
+      "task_extention/rl_query/learning/replay.py",
+      "task_extention/rl_query/learning/trainer.py",
+      "task_extention/tests/test_external.py",
+      "task_extention/tests/test_frozen_protocol.py",
+      "task_extention/tests/test_learning.py",
+      "task_extention/tests/test_m8_resume.py",
+      "task_extention/tests/test_m9_report.py",
+      "task_extention/tools/check_external.py",
+      "task_extention/tools/check_learning.py",
+      "task_extention/tools/check_local_gpu.py",
+      "task_extention/tools/freeze_main.py",
+      "task_extention/tools/m8_training.py",
+      "task_extention/tools/m9_evaluation.py",
+      "task_extention/tools/m9_math.py",
+      "task_extention/tools/m9_plot.py",
+      "task_extention/tools/m9_report.py",
+      "task_extention/tools/main_pilot.py"
+    ],
+    "previous_raw_tree": {
+      "finished_utc": "2026-12-01T11:29:39.372637+00:00",
+      "matches_r00": false,
+      "roots": {
+        "task_b2": {
+          "bytes": 13444757,
+          "exclusions": [
+            ".pytest_cache",
+            "__pycache__"
+          ],
+          "files": 232,
+          "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+        },
+        "task_extention": {
+          "bytes": 6587198899,
+          "exclusions": [
+            ".pytest_cache",
+            "__pycache__"
+          ],
+          "files": 57306,
+          "sha256": "cdeb99fe0c1ddf57dcc021e71dc6c2e80ba339f369c2368c7d14384d4e215e76"
+        }
+      },
+      "started_utc": "2026-12-01T11:28:49.498474+00:00"
+    }
+  },
+  "finished_utc": "2026-12-01T11:33:10.869873+00:00",
+  "matches_r00": true,
+  "roots": {
+    "task_b2": {
+      "bytes": 13444757,
+      "exclusions": [
+        ".pytest_cache",
+        "__pycache__"
+      ],
+      "files": 232,
+      "sha256": "9539fa43c4a26cd890d48277a7c64a7b0a1fcbad233970389b3752a68b45ee41"
+    },
+    "task_extention": {
+      "bytes": 6587195450,
+      "exclusions": [
+        ".pytest_cache",
+        "__pycache__"
+      ],
+      "files": 57306,
+      "sha256": "ce1b3869fe45fb7f24a3f4334b1dc23984a2363011390a98f8d12117388787b2"
+    }
+  },
+  "started_utc": "2026-12-01T11:33:02.596405+00:00"
+}

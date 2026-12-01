@@ -1,0 +1,36 @@
+﻿Started 2026-12-01T02:10:24.9848930+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/evaluate_n5.py
+R05 test-id: 320/3840 episodes, 320 certified
+R05 test-id: 640/3840 episodes, 640 certified
+R05 test-id: 960/3840 episodes, 960 certified
+R05 test-id: 1280/3840 episodes, 1280 certified
+R05 test-id: 1600/3840 episodes, 1600 certified
+R05 test-id: 1920/3840 episodes, 1920 certified
+R05 test-id: 2240/3840 episodes, 2240 certified
+R05 test-id: 2560/3840 episodes, 2560 certified
+R05 test-id: 2880/3840 episodes, 2880 certified
+R05 test-id: 3200/3840 episodes, 3200 certified
+R05 test-id: 3520/3840 episodes, 3520 certified
+R05 test-id: 3840/3840 episodes, 3840 certified
+R05 test-conditional: 320/3840 episodes, 320 certified
+R05 test-conditional: 640/3840 episodes, 640 certified
+R05 test-conditional: 960/3840 episodes, 960 certified
+R05 test-conditional: 1280/3840 episodes, 1280 certified
+R05 test-conditional: 1600/3840 episodes, 1600 certified
+R05 test-conditional: 1920/3840 episodes, 1920 certified
+R05 test-conditional: 2240/3840 episodes, 2240 certified
+R05 test-conditional: 2560/3840 episodes, 2560 certified
+R05 test-conditional: 2880/3840 episodes, 2880 certified
+R05 test-conditional: 3200/3840 episodes, 3200 certified
+R05 test-conditional: 3520/3840 episodes, 3520 certified
+R05 test-conditional: 3840/3840 episodes, 3840 certified
+R05 test-ood: 320/2560 episodes, 320 certified
+R05 test-ood: 640/2560 episodes, 640 certified
+R05 test-ood: 960/2560 episodes, 960 certified
+R05 test-ood: 1280/2560 episodes, 1280 certified
+R05 test-ood: 1600/2560 episodes, 1600 certified
+R05 test-ood: 1920/2560 episodes, 1920 certified
+R05 test-ood: 2240/2560 episodes, 2240 certified
+R05 test-ood: 2560/2560 episodes, 2560 certified
+R05 external-test: 200/200 episodes, 200 certified
+Finished 2026-12-01T02:33:38.5692682+00:00 with exit 0

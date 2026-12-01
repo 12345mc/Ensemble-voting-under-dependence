@@ -1,0 +1,50 @@
+{
+  "checkpoints": [
+    {
+      "observation": "public-node1-edge4-global4-msb-lexicographic-v1",
+      "path": "artifacts/imports/be01f85803df34388739423dfc3f44460029fa2c2e1996fddda788a143669c50.pt",
+      "seed": 11,
+      "sha256": "be01f85803df34388739423dfc3f44460029fa2c2e1996fddda788a143669c50",
+      "smoke_legal_action": 7,
+      "source": "task_extention/artifacts/training/general5-11-098148cb84c3469f9c598c5fffea0b72/best.pt",
+      "validation_cost": "1163/128"
+    },
+    {
+      "observation": "public-node1-edge4-global4-msb-lexicographic-v1",
+      "path": "artifacts/imports/597da3b589866efecc8cc19c060192baa337dc8e3343ced6e819242fb9ead187.pt",
+      "seed": 22,
+      "sha256": "597da3b589866efecc8cc19c060192baa337dc8e3343ced6e819242fb9ead187",
+      "smoke_legal_action": 3,
+      "source": "task_extention/artifacts/training/general5-22-15519d83e9874aa492326e06f559c9dc/best.pt",
+      "validation_cost": "1167/128"
+    },
+    {
+      "observation": "public-node1-edge4-global4-msb-lexicographic-v1",
+      "path": "artifacts/imports/c55b866305cc43dc134a83caf5a634d671daad8d4e5279e9af3564b7ab4db9c2.pt",
+      "seed": 33,
+      "sha256": "c55b866305cc43dc134a83caf5a634d671daad8d4e5279e9af3564b7ab4db9c2",
+      "smoke_legal_action": 3,
+      "source": "task_extention/artifacts/training/general5-33-a88d13f57a224404b8c2631056ce9554/best.pt",
+      "validation_cost": "3535/384"
+    },
+    {
+      "observation": "public-node1-edge4-global4-msb-lexicographic-v1",
+      "path": "artifacts/imports/13aad4279cb8cca81c410ed88190677e9b54d9f1d129194b2421710a6645f7bd.pt",
+      "seed": 44,
+      "sha256": "13aad4279cb8cca81c410ed88190677e9b54d9f1d129194b2421710a6645f7bd",
+      "smoke_legal_action": 7,
+      "source": "task_extention/artifacts/training/general5-44-9708553855dc405393c618d216c19635/best.pt",
+      "validation_cost": "3515/384"
+    },
+    {
+      "observation": "public-node1-edge4-global4-msb-lexicographic-v1",
+      "path": "artifacts/imports/09ddfd29a6fa52b341654578efe43563eee0478b5cda05f4fba702671540ebc4.pt",
+      "seed": 55,
+      "sha256": "09ddfd29a6fa52b341654578efe43563eee0478b5cda05f4fba702671540ebc4",
+      "smoke_legal_action": 3,
+      "source": "task_extention/artifacts/training/general5-55-5aad717320104460997be7fc0e0556f7/best.pt",
+      "validation_cost": "1751/192"
+    }
+  ],
+  "protocol_id": "RL2-20261130"
+}
