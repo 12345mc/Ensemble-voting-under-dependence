@@ -1,0 +1,177 @@
+{
+  "attempts": [
+    {
+      "checks": [
+        {
+          "actual": "Both byte trees match R00",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/audit_final_legacy.py --restore-legacy-checkout",
+          "exit_code": 0,
+          "finished_utc": "2026-12-01T11:33:10.869873+00:00",
+          "id": "legacy",
+          "log_path": "artifacts/verification/RG09/legacy.json",
+          "sha256": "f375a4eafedfc68a6827d3984cc911544b515728dfa20057604b55da68a4cbe0",
+          "started_utc": "2026-12-01T11:33:02.596405+00:00"
+        },
+        {
+          "actual": "640 batched queries, costs and proofs matched",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_final.py a5",
+          "exit_code": 0,
+          "finished_utc": "2026-12-01T11:33:21.684298+00:00",
+          "id": "replay-a5",
+          "log_path": "artifacts/verification/RG09/replay-a5.json",
+          "sha256": "c44e10e215172f71bd5ebf1725cb26eddca18229b5496a26bae6a9a342e597db",
+          "started_utc": "2026-12-01T11:30:36.755036+00:00"
+        },
+        {
+          "actual": "3840 independently certified rows",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_final.py a5-singleton",
+          "exit_code": 0,
+          "finished_utc": "2026-12-01T11:38:20.914942+00:00",
+          "id": "replay-a5-singleton",
+          "log_path": "artifacts/verification/RG09/replay-a5-singleton.json",
+          "sha256": "d0ea489e9df9d1de7585a6837542d6ceaa076fca2c6058a521389a6436092495",
+          "started_utc": "2026-12-01T11:34:48.478163+00:00"
+        },
+        {
+          "actual": "1208 final structural episodes matched",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_final.py structural",
+          "exit_code": 0,
+          "finished_utc": "2026-12-01T11:30:43.758280+00:00",
+          "id": "replay-structural",
+          "log_path": "artifacts/verification/RG09/replay-structural.json",
+          "sha256": "2e1fbc84d31aeecbf623ee2d8174cd86934e300bd927c4b2b962bd8175524d18",
+          "started_utc": "2026-12-01T11:30:36.824933+00:00"
+        },
+        {
+          "actual": "Five identical next-update restores and three mixed CUDA windows",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_final_cuda.py",
+          "exit_code": 0,
+          "finished_utc": "2026-12-01T11:34:36.627464+00:00",
+          "id": "cuda",
+          "log_path": "artifacts/verification/RG09/cuda.json",
+          "sha256": "14c4d5ff2b96dd0ffa50636474619210e73bf90b42a0396fe649afa51a986746",
+          "started_utc": "2026-12-01T11:33:57.291933+00:00"
+        },
+        {
+          "actual": "Nine accepted stages in order, all final exports present",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/summarize_final.py",
+          "exit_code": 0,
+          "id": "history",
+          "log_path": "artifacts/verification/RG09/history.json",
+          "sha256": "6c11c0450d0751700963a3994127461610fd93bed828b765ff6a26581d43786e"
+        },
+        {
+          "actual": "18 passed",
+          "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+          "exit_code": 0,
+          "finished_utc": "2026-12-01T11:37:46.9050101+00:00",
+          "id": "tests",
+          "log_path": "artifacts/verification/RG09/tests.log",
+          "sha256": "714a877c216bb89c863d2572b41875b83db62891e8c43fa97655d077fd6dc756",
+          "started_utc": "2026-12-01T11:37:33.3296433+00:00"
+        }
+      ],
+      "recorded_utc": "2026-12-01T11:41:35.282133+00:00"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "actual": "Both byte trees match R00",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/audit_final_legacy.py --restore-legacy-checkout",
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T11:33:10.869873+00:00",
+      "id": "legacy",
+      "log_path": "artifacts/verification/RG09/legacy.json",
+      "sha256": "f375a4eafedfc68a6827d3984cc911544b515728dfa20057604b55da68a4cbe0",
+      "started_utc": "2026-12-01T11:33:02.596405+00:00"
+    },
+    {
+      "actual": "640 batched queries, costs and proofs matched",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_final.py a5",
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T11:33:21.684298+00:00",
+      "id": "replay-a5",
+      "log_path": "artifacts/verification/RG09/replay-a5.json",
+      "sha256": "c44e10e215172f71bd5ebf1725cb26eddca18229b5496a26bae6a9a342e597db",
+      "started_utc": "2026-12-01T11:30:36.755036+00:00"
+    },
+    {
+      "actual": "3840 independently certified rows",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_final.py a5-singleton",
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T11:38:20.914942+00:00",
+      "id": "replay-a5-singleton",
+      "log_path": "artifacts/verification/RG09/replay-a5-singleton.json",
+      "sha256": "d0ea489e9df9d1de7585a6837542d6ceaa076fca2c6058a521389a6436092495",
+      "started_utc": "2026-12-01T11:34:48.478163+00:00"
+    },
+    {
+      "actual": "1208 final structural episodes matched",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/replay_final.py structural",
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T11:30:43.758280+00:00",
+      "id": "replay-structural",
+      "log_path": "artifacts/verification/RG09/replay-structural.json",
+      "sha256": "2e1fbc84d31aeecbf623ee2d8174cd86934e300bd927c4b2b962bd8175524d18",
+      "started_utc": "2026-12-01T11:30:36.824933+00:00"
+    },
+    {
+      "actual": "Five identical next-update restores and three mixed CUDA windows",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/profile_final_cuda.py",
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T11:34:36.627464+00:00",
+      "id": "cuda",
+      "log_path": "artifacts/verification/RG09/cuda.json",
+      "sha256": "14c4d5ff2b96dd0ffa50636474619210e73bf90b42a0396fe649afa51a986746",
+      "started_utc": "2026-12-01T11:33:57.291933+00:00"
+    },
+    {
+      "actual": "Nine accepted stages in order, all final exports present",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/summarize_final.py",
+      "exit_code": 0,
+      "id": "history",
+      "log_path": "artifacts/verification/RG09/history.json",
+      "sha256": "6c11c0450d0751700963a3994127461610fd93bed828b765ff6a26581d43786e"
+    },
+    {
+      "actual": "18 passed",
+      "command": "task_RL/.venv/Scripts/python.exe -B -u -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests",
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T11:37:46.9050101+00:00",
+      "id": "tests",
+      "log_path": "artifacts/verification/RG09/tests.log",
+      "sha256": "714a877c216bb89c863d2572b41875b83db62891e8c43fa97655d077fd6dc756",
+      "started_utc": "2026-12-01T11:37:33.3296433+00:00"
+    }
+  ],
+  "dependencies": [
+    "RG08"
+  ],
+  "gate_id": "RG09",
+  "input_hashes": {
+    "docs/gates/RG08.json": "2418d8f0c27e400b5415b3c7e9ee8c3a09dd4365d20c4ccad5afd9afba6bd228"
+  },
+  "next_action": "RL2 plan complete",
+  "outputs": {
+    "artifacts/evaluation/summary.json": "d66dfdebec301959e576e54c8a19f33e6467118f31aaa5c05c703492465eb937",
+    "artifacts/verification/RG09/learning-curves.csv": "2b4ffb13d9f38928abbd4e4a145ce207fcdbe783aaf8dd2af16dfbe74f5cb5f0",
+    "artifacts/verification/RG09/model-data-manifest.json": "5a1196ceddb731dbcc4b7cb77d49724e44c36a54e6189d83ffb23a2e720fb796",
+    "artifacts/verification/RG09/n5-costs.csv": "20557463afbd3d3a7e28672761b45084b593e226cad307d7634cbe7fd79bad96",
+    "artifacts/verification/RG09/n5-singleton-primary-costs.csv": "e149c3ee2f14bdfdec8075724a8ed160b4b336d9acfdb6d78836969725ab1083",
+    "artifacts/verification/RG09/structural-costs.csv": "9de96532a3dca6a05657d51726eb76c70498893f0fd67ee165410dff9fed1941",
+    "docs/gpu_profile.md": "6d9dd2270d4b2a974f2518579532da42f32bdeb37e9c16a675773e70d226eae2",
+    "docs/progress.md": "040be1258c8ea81ca21db3dbf0df3c84705ab93c0c27ed84db7992b37170c892",
+    "docs/project_report_RL2.md": "6ee9dce6f9502c6e411af070d2962c879a563f077fbaccd25ed87dc30e03a28f"
+  },
+  "protocol_id": "RL2-20261130",
+  "research_outcome": "IMPROVED",
+  "scope": "RL-only final evidence, resource isolation, reproduction and reporting",
+  "status": "PASS",
+  "subgates": {
+    "A5-E": "BLOCKED_MISSING_VERIFIABLE_FACE_CATALOGUE",
+    "A7": "DEFERRED_PARTIAL_REACHABILITY_TABLE",
+    "Full7": "BLOCKED",
+    "Restricted7": "DEFERRED"
+  }
+}

@@ -90,3 +90,22 @@ $Py = 'task_RL/.venv/Scripts/python.exe'
 ```
 
 各分组的初始化权重、查询与更新预算、逐位置结果和数学适用域见 [七模型报告](docs/n7_report.md)。
+
+## R09 最终报告与复现
+
+最终入口为 [项目报告](docs/project_report_RL2.md) 和 [机器可读结果](artifacts/evaluation/summary.json)。逐任务成本、训练曲线和模型／数据清单位于 `artifacts/verification/RG09/`。已冻权重、R05 证明数据库和轨迹账本使用清单所列的本地路径。
+
+从仓库根目录运行以下命令可复做相应检查。A5-C 的逐回合主分析敏感性检查使用六个 CPU 进程，同批重放和结构重放核对原结果。整树复查只读扫描旧目录。
+
+```powershell
+$Py = 'task_RL/.venv/Scripts/python.exe'
+& $Py -B -u task_RL/tools/audit_final_legacy.py
+& $Py -B -u task_RL/tools/replay_final.py a5
+& $Py -B -u task_RL/tools/replay_final.py a5-singleton
+& $Py -B -u task_RL/tools/replay_final.py structural
+& $Py -B -u task_RL/tools/profile_final_cuda.py
+& $Py -B -m pytest -c task_RL/pyproject.toml -p no:cacheprovider task_RL/tests
+& $Py -B -u task_RL/tools/summarize_final.py
+```
+
+如需重新签发门禁，将单元测试输出连同 `Started <UTC>` 和 `Finished <UTC> with exit 0` 保存为 `artifacts/verification/RG09/tests.log`，再执行 `& $Py -B -u task_RL/tools/accept_final.py`。

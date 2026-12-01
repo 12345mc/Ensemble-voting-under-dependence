@@ -1,0 +1,81 @@
+{
+  "earliest_local_structural_policy_birth_utc": "2026-12-01T09:42:24.517161+00:00",
+  "first_structural_commit_utc": "2026-12-01T09:36:23Z",
+  "r05_pass_utc": "2026-12-01T02:46:21.027053+00:00",
+  "stages": [
+    {
+      "checks": 1,
+      "commit": "9d2440851c54f11d93384b535eaf8b8a2fccbc7f",
+      "committed_utc": "2026-11-30T20:58:19Z",
+      "gate": "RG00",
+      "registered_evidence_found": 6,
+      "status": "PASS"
+    },
+    {
+      "checks": 7,
+      "commit": "ed5628e335b01355ab205629e4a55618eaebb5ad",
+      "committed_utc": "2026-11-30T21:26:20Z",
+      "gate": "RG01",
+      "registered_evidence_found": 21,
+      "status": "PASS"
+    },
+    {
+      "checks": 8,
+      "commit": "0de0dac002fb03741733bf1abe691a9aa5c7c74a",
+      "committed_utc": "2026-11-30T22:59:03Z",
+      "gate": "RG02",
+      "registered_evidence_found": 17,
+      "status": "PASS"
+    },
+    {
+      "checks": 8,
+      "commit": "39c60b78ba8ee64386984eb170718b2cdace490f",
+      "committed_utc": "2026-11-30T23:57:27Z",
+      "gate": "RG03",
+      "registered_evidence_found": 15,
+      "status": "PASS"
+    },
+    {
+      "checks": 4,
+      "commit": "510e967a4e9d60f3701fde8f7a29660d6939fb72",
+      "committed_utc": "2026-12-01T00:44:37Z",
+      "gate": "RG04",
+      "registered_evidence_found": 14,
+      "status": "PASS"
+    },
+    {
+      "checks": 10,
+      "commit": "0d3a74061f06339902be6b2cf67f8319898807e9",
+      "committed_utc": "2026-12-01T02:47:14Z",
+      "gate": "RG05",
+      "registered_evidence_found": 24,
+      "status": "PASS"
+    },
+    {
+      "checks": 2,
+      "commit": "f9a45f424aa10945e8094b91fe0899c9051a8dd4",
+      "committed_utc": "2026-12-01T09:36:23Z",
+      "gate": "RG06",
+      "registered_evidence_found": 1,
+      "status": "PASS"
+    },
+    {
+      "checks": 2,
+      "commit": "7640d3f3c7c3ca1195115741dea148bad616c83f",
+      "committed_utc": "2026-12-01T09:58:38Z",
+      "gate": "RG07",
+      "registered_evidence_found": 1,
+      "status": "PASS"
+    },
+    {
+      "checks": 3,
+      "commit": "fb142b784eececd9ecdd4efd2954e3b338af53b3",
+      "committed_utc": "2026-12-01T10:06:57Z",
+      "gate": "RG08",
+      "registered_evidence_found": 2,
+      "status": "PASS"
+    }
+  ],
+  "structural_policy_files_checked": 62,
+  "tracked_changes_within_task_rl": true
+}

@@ -1,0 +1,137 @@
+{
+  "finished_utc": "2026-12-01T11:30:43.758280+00:00",
+  "result": {
+    "7": {
+      "direct": [
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/direct-11/policy-50000.pt",
+          "seed": 11
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/direct-22/policy-50000.pt",
+          "seed": 22
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/direct-33/policy-50000.pt",
+          "seed": 33
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/direct-44/policy-50000.pt",
+          "seed": 44
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/direct-55/policy-50000.pt",
+          "seed": 55
+        }
+      ],
+      "transfer": [
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/transfer-11/policy-50000.pt",
+          "seed": 11
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/transfer-22/policy-50000.pt",
+          "seed": 22
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/transfer-33/policy-50000.pt",
+          "seed": 33
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/transfer-44/policy-50000.pt",
+          "seed": 44
+        },
+        {
+          "certified": 35,
+          "checkpoint": "artifacts/runs/structural/transfer-55/policy-50000.pt",
+          "seed": 55
+        }
+      ],
+      "zero_shot": [
+        {
+          "certified": 35,
+          "seed": 11
+        },
+        {
+          "certified": 35,
+          "seed": 22
+        },
+        {
+          "certified": 35,
+          "seed": 33
+        },
+        {
+          "certified": 35,
+          "seed": 44
+        },
+        {
+          "certified": 35,
+          "seed": 55
+        }
+      ]
+    },
+    "8": {
+      "biased": [
+        {
+          "certified": 135,
+          "checkpoint": "artifacts/runs/structural/biased-11/policy-30000.pt",
+          "seed": 11
+        },
+        {
+          "certified": 135,
+          "checkpoint": "artifacts/runs/structural/biased-22/policy-30000.pt",
+          "seed": 22
+        }
+      ],
+      "mixed": [
+        {
+          "certified": 45,
+          "checkpoint": "artifacts/runs/structural/mixed-11/policy-30000.pt",
+          "seed": 11
+        },
+        {
+          "certified": 45,
+          "checkpoint": "artifacts/runs/structural/mixed-22/policy-30000.pt",
+          "seed": 22
+        },
+        {
+          "certified": 45,
+          "checkpoint": "artifacts/runs/structural/mixed-33/policy-30000.pt",
+          "seed": 33
+        },
+        {
+          "certified": 45,
+          "checkpoint": "artifacts/runs/structural/mixed-44/policy-30000.pt",
+          "seed": 44
+        },
+        {
+          "certified": 45,
+          "checkpoint": "artifacts/runs/structural/mixed-55/policy-30000.pt",
+          "seed": 55
+        }
+      ],
+      "structural": [
+        {
+          "certified": 94,
+          "checkpoint": "artifacts/runs/structural/structural-11/policy-30000.pt",
+          "seed": 11
+        },
+        {
+          "certified": 94,
+          "checkpoint": "artifacts/runs/structural/structural-22/policy-30000.pt",
+          "seed": 22
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-01T11:30:36.824933+00:00"
+}
