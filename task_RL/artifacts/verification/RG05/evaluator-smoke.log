@@ -1,0 +1,4 @@
+﻿Started 2026-12-01T02:09:43.1539128+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/check_n5_evaluator.py
+R05 validation-only evaluator smoke: 30 certified, 153 exact proofs checked
+Finished 2026-12-01T02:10:23.0438846+00:00 with exit 0

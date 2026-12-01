@@ -1,0 +1,8 @@
+﻿Started 2026-12-01T00:54:00.8325502+00:00
+r05-smoke-22: offline 20/20 updates, loss 1.216144
+r05-smoke-11: offline 20/20 updates, loss 1.044657
+r05-smoke-22: 98 queries, 40 updates, 10 tasks, 21.1s
+r05-smoke-11: 101 queries, 40 updates, 11 tasks, 21.8s
+r05-smoke-22: checkpoint 96, certified 8, mean 19/2
+r05-smoke-11: checkpoint 96, certified 8, mean 75/8
+Finished 2026-12-01T00:54:42.3604065+00:00 with exit 0

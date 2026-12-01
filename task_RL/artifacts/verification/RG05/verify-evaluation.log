@@ -1,0 +1,7 @@
+﻿Started 2026-12-01T02:33:38.5712735+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_evaluation.py
+R05 test-id: 3840/3840 certified, 23672 distinct state proofs checked
+R05 test-conditional: 3840/3840 certified, 24088 distinct state proofs checked
+R05 test-ood: 2560/2560 certified, 15539 distinct state proofs checked
+R05 external-test: 200/200 certified, 1201 distinct state proofs checked
+Finished 2026-12-01T02:37:34.2216960+00:00 with exit 0

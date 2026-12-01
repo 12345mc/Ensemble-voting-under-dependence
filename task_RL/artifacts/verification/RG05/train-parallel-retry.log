@@ -1,0 +1,188 @@
+﻿Started 2026-12-01T01:47:11.0006656+00:00
+R05 concurrent seeds [11, 22, 33, 44, 55], one CUDA process, 16 train and 4 validation CPU workers
+R05 formal seed 11 complete (1/5)
+R05 formal seed 22 complete (2/5)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 11, in <module>
+    from train_n5_final import CONFIG, EVIDENCE, EVIDENCE_ROOT, RESOURCES, SEEDS, FinalTrial, configuration, trainer_hash
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 15, in <module>
+    from train_ablation import EVIDENCE, BANKS, RUNS, PilotLearner, PilotSpec, local_path, read_json, verify_validation_shard
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_ablation.py", line 24, in <module>
+    import torch
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 287, in <module>
+    _load_dll_libraries()
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 270, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\lib\cublas64_13.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 11, in <module>
+    from train_n5_final import CONFIG, EVIDENCE, EVIDENCE_ROOT, RESOURCES, SEEDS, FinalTrial, configuration, trainer_hash
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 15, in <module>
+    from train_ablation import EVIDENCE, BANKS, RUNS, PilotLearner, PilotSpec, local_path, read_json, verify_validation_shard
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_ablation.py", line 24, in <module>
+    import torch
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 287, in <module>
+    _load_dll_libraries()
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 270, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\lib\cublas64_13.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 11, in <module>
+    from train_n5_final import CONFIG, EVIDENCE, EVIDENCE_ROOT, RESOURCES, SEEDS, FinalTrial, configuration, trainer_hash
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 15, in <module>
+    from train_ablation import EVIDENCE, BANKS, RUNS, PilotLearner, PilotSpec, local_path, read_json, verify_validation_shard
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_ablation.py", line 24, in <module>
+    import torch
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 287, in <module>
+    _load_dll_libraries()
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 270, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\lib\cublas64_13.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 11, in <module>
+    from train_n5_final import CONFIG, EVIDENCE, EVIDENCE_ROOT, RESOURCES, SEEDS, FinalTrial, configuration, trainer_hash
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 15, in <module>
+    from train_ablation import EVIDENCE, BANKS, RUNS, PilotLearner, PilotSpec, local_path, read_json, verify_validation_shard
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_ablation.py", line 24, in <module>
+    import torch
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 287, in <module>
+    _load_dll_libraries()
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 270, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\lib\cublas64_13.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 11, in <module>
+    from train_n5_final import CONFIG, EVIDENCE, EVIDENCE_ROOT, RESOURCES, SEEDS, FinalTrial, configuration, trainer_hash
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 15, in <module>
+    from train_ablation import EVIDENCE, BANKS, RUNS, PilotLearner, PilotSpec, local_path, read_json, verify_validation_shard
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_ablation.py", line 24, in <module>
+    import torch
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 287, in <module>
+    _load_dll_libraries()
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\__init__.py", line 270, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\.venv\Lib\site-packages\torch\lib\cublas64_13.dll" or one of its dependencies.
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+  File "<string>", line 1, in <module>
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    prepare(preparation_data)
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+Traceback (most recent call last):
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 96, in <module>
+    main()
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 89, in main
+    finished[seed] = future.result()
+                     ^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 270, in run
+    self.train_wave(train_pool, checkpoint, ledger)
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 179, in train_wave
+    results = gather_wave(pool, self.serialize(self.weights()), jobs, block_size=self.rollout["tasks_per_block"],
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\train_n5_final.py", line 55, in gather_wave
+    pending = [pool.submit(run_block, jobs[start:start + block_size], snapshot, version, exploration)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\ML\projB\Ensemble-voting-under-dependence\task_RL\tools\run_n5_parallel.py", line 29, in submit
+    future = self.pool.submit(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RayenLi\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 805, in submit
+    raise BrokenProcessPool(self._broken)
+concurrent.futures.process.BrokenProcessPool: A child process terminated abruptly, the process pool is not usable anymore
+Finished 2026-12-01T01:47:16.6237950+00:00 with exit 1

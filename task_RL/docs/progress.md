@@ -35,3 +35,15 @@ R03 从四份 R02 已提交回合账本重放真实训练前缀，按四个家�
 2026-12-01，正式批次于 00:07 UTC 启动，00:37:54 UTC 正常结束。R04 共享 2,048 个核验过的训练锚点，依次比较 A2 离线基线、公开认证特征、三步 TD、三元组、势函数塑形和 MLP。六个候选各完成两种子、每种子 10,000 次 CUDA 更新。4,608 个验证回合全部认证。独立验证对照全部路径、产物哈希、终止证书引用和选型计算，12 次同设备恢复的下一步均逐位一致。18 项单元测试通过。[候选结果](../artifacts/verification/RG04/ablation.json) · [验收数据](../artifacts/verification/RG04/verified.json)
 
 RG04 通过。获选 A5 的均值为 8.995 次查询，相对 A2 基线减少 0.164 次，保留认证和归一化特征、三步目标和三元组。A6 和 MLP 的验证均值分别为 9.020 和 9.251。完整证书成本标签与扩容候选注明延期。验收后重新计算两个旧目录内容树，两者均与 R00 冻结记录相同。独立测试将在正式模型冻结后开始。[RG04](gates/RG04.json) · [完整选型报告](n5_report.md) · [资源分析](gpu_profile.md)
+
+## R05 五种子正式训练与独立评估
+
+在两个种子上完成了双流训练冒烟和 checkpoint 恢复复跑。每种子执行 20 次离线及 20 次混合更新、8 个验证回合。正式批次于 2026-12-01 00:54 UTC 启动。种子 11、22 各完成 30,000 次更新、三个完整验证点和全量训练任务覆盖后，从已写盘位置切换并行调度。[正式预算](../configs/n5/formal.json) · [训练冒烟](../artifacts/verification/RG05/smoke.json)
+
+扩大进程池时发生 Windows `WinError 1455`。现场核实旧主进程已退出，20 个孤立 Python worker 共占用约 39 GiB 提交内存。回收这些进程后恢复 33、44、55，每个活跃种子使用一个 CUDA stream。恢复后训练与验证分别使用 12 和 4 个 CPU worker。新 worker 监听所属主进程的退出，进程池的失败与恢复记录可按时间追溯。[调度及恢复点](../artifacts/verification/RG05/scheduler.json) · [恢复后训练日志](../artifacts/verification/RG05/train-parallel-recovered.log)
+
+五种子各完成 30,000 次更新、全部 1,536 个训练任务覆盖和三档完整验证。总计 150,014 次在线查询和 5,760 个认证验证回合。18 项单元测试及五次同设备恢复复算通过。02:10:24 UTC 在测试开始前冻结十个策略和四个任务库。[训练复核](../artifacts/verification/RG05/verified-training.json) · [冻结清单](freeze_n5.json)
+
+四个测试分割共 10,440 个回合全部认证，独立复核 64,500 条不同状态证明。主要 `test-id` 旧组为 9.138，新组为 8.847 次查询，旧减新 0.291，95% 配对区间为 [0.195, 0.402]。达到 `IMPROVED` 判定。[完整报告](n5_report.md) · [RG05](gates/RG05.json)
+
+RG05 通过验收。最终复算确认 `task_extention` 的 57,306 个文件和 `task_b2` 的 232 个文件内容树均匹配 R00。[旧目录最终哈希](../artifacts/verification/RG05/legacy-roots.json)

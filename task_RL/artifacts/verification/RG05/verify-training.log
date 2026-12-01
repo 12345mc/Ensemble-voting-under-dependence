@@ -1,0 +1,8 @@
+﻿Started 2026-12-01T02:09:14.6065995+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/verify_n5_training.py
+R05 seed 11: 1536 tasks, 30000 updates, selected 30000 (1143/128)
+R05 seed 22: 1536 tasks, 30000 updates, selected 6000 (3409/384)
+R05 seed 33: 1536 tasks, 30000 updates, selected 30000 (1705/192)
+R05 seed 44: 1536 tasks, 30000 updates, selected 30000 (851/96)
+R05 seed 55: 1536 tasks, 30000 updates, selected 30000 (3431/384)
+Finished 2026-12-01T02:09:43.1527521+00:00 with exit 0

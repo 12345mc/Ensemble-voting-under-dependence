@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "phase": "R05",
+  "protocol_id": "RL2-20261130",
+  "protocol": "A5-C",
+  "selected_candidate": "A5",
+  "seeds": [11, 22, 33, 44, 55],
+  "model": {"certified_features": true, "triangles": true, "nstep": 3, "alpha": 0, "model": "graph"},
+  "budget": {
+    "offline_updates": 10000,
+    "mixed_updates": 20000,
+    "online_queries": 30000,
+    "validation_checkpoints": [6000, 15000, 30000],
+    "wall_seconds_per_seed": 21600,
+    "early_stop": false
+  },
+  "replay": {"offline": 64, "online": 64, "batch": 128, "warmup_queries": 1000, "update_block": 500},
+  "rollout": {"train_workers": 12, "validation_workers": 8, "tasks_per_wave": 128, "tasks_per_block": 8, "parallel_seeds": 2, "exploration_queries": 3000},
+  "selection": "minimum complete weighted validation cost per seed; a tie selects the earlier checkpoint",
+  "bootstrap": {"primary_split": "test-id", "cluster": "profile_id", "replicates": 2000, "seed": 20261201, "ci": 0.95},
+  "evaluation": {"workers": 20, "tasks_per_block": 8, "splits": ["test-id", "test-conditional", "test-ood", "external-test"], "policy": "CPU float32 masked greedy, first legal maximum"}
+}

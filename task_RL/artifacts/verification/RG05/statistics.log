@@ -1,0 +1,7 @@
+﻿Started 2026-12-01T02:37:34.2228482+00:00
+Command task_RL/.venv/Scripts/python.exe -B -u task_RL/tools/n5_statistics.py
+R05 test-id: 559/1920 old minus new, 3840 matched episodes
+R05 test-conditional: 539/1920 old minus new, 3840 matched episodes
+R05 test-ood: 39/160 old minus new, 2560 matched episodes
+R05 external-test: 11/50 old minus new, 200 matched episodes
+Finished 2026-12-01T02:37:36.4707490+00:00 with exit 0

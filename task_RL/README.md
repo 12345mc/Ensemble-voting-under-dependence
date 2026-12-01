@@ -67,3 +67,9 @@ $Py = 'task_RL/.venv/Scripts/python.exe'
 依次执行并核对各条命令的退出状态。前四条分别保存为 `artifacts/verification/RG04` 下的 `build-data.log`、`tests.log`、`train.log`、`verify.log`，首行为 `Started <UTC>`，末行为 `Finished <UTC> with exit 0`。验收脚本校验日志及实测记录后写入门禁文件。候选预算、结果和性能采样分别见[配置](configs/n5/ablation.json)、[实验报告](docs/n5_report.md)和[性能记录](docs/gpu_profile.md)。
 
 CUDA 计算空闲时可运行 `& $Py -B -u task_RL/tools/profile_r04_concurrency.py`，对已完成的 A3 两种子执行并发基准。它从原检查点恢复，基准结果另存于 `artifacts/verification/RG04/gpu-concurrency-profile.json`。
+
+## R05 正式训练和独立评估
+
+正式训练用 `task_RL/tools/train_n5_final.py`。`--smoke` 使用分开的运行目录和小预算。已有正式 checkpoint 时，可用 `task_RL/tools/run_n5_parallel.py` 在同一 CUDA 进程中恢复多个种子，训练与验证由隔离的 CPU 进程池执行。恢复时核对检查点身份并验证回合账本的已提交前缀。由调度状态记录各正式种子的累计预算。
+
+五个种子全部正常结束后，运行 `powershell -NoProfile -ExecutionPolicy Bypass -File task_RL/tools/run_r05_checks.ps1`。它依次复核训练、运行验证集评估冒烟、冻结 10 个模型，随后且只在冻结成功后启动独立评估和统计。若评估中断，可从 `-From evaluate` 恢复，也可用 `-EvaluationWorkers` 调整 CPU 并发。填写实测报告后执行 `task_RL/tools/accept_n5.py` 写入 RG05。[预算和选型](configs/n5/formal.json) · [进展记录](docs/progress.md)
