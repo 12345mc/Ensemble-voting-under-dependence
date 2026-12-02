@@ -65,17 +65,43 @@ H.~van Hasselt, A.~Guez, and D.~Silver.
 Group 09.
 \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/b377641245ee04621ba5e65152210df8f9db91a8/task_extention/artifacts/verification/G06/reference.json}{Graph DQN development runs on finite-prior pair-query benchmarks}.
 Training and validation records, 2026.
+\bibitem{query-pilot}
+Group 09.
+\href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/fbd7ae78de62f997fe0706ff8c42e3ae40686f47/task_extention/docs/project_report.md}{Certified adaptive pair queries: five-classifier pilot and validation results}.
+Experimental report and accompanying records, November 30, 2026.
+\bibitem{graph-frozen}
+Group 09. \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/801b3ee52cedd79b2efe8e63db1cc975f242710c/task_RL/docs/n5_rl_training_study.md}{Five-classifier Graph DQN: training, frozen evaluation and paired statistics}. Experimental report, 2026.
+\bibitem{triangle-dp}
+Group 09. \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/801b3ee52cedd79b2efe8e63db1cc975f242710c/task_extention/source/rl_benchmark_suite/docs/DP_OUTPUT.txt}{Exact search costs on uniform hidden triples}. Computational record, 2026.
+\bibitem{cert-design}
+Group 09. \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/801b3ee52cedd79b2efe8e63db1cc975f242710c/task_extention/docs/RL_query_design_v1.md}{Pair-query certification: finite voting rules, endpoint calculations and verified search}. Solver design and verification records, 2026.
+\bibitem{structural-runs}
+Group 09. \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/801b3ee52cedd79b2efe8e63db1cc975f242710c/task_RL/docs/n7_report.md}{Cross-size transfer on the seven-classifier hidden triple}. \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/801b3ee52cedd79b2efe8e63db1cc975f242710c/task_RL/artifacts/verification/RG09/learning-curves.csv}{Learning curves} and \href{https://github.com/12345mc/Ensemble-voting-under-dependence/blob/801b3ee52cedd79b2efe8e63db1cc975f242710c/task_RL/artifacts/verification/RG09/structural-costs.csv}{per-episode query traces}, 2026.
 \end{thebibliography}
-
-\section*{Contribution and AI use}
-\paragraph{Contributions.} Group 09 will provide individual contribution statements before submission.
-\paragraph{AI use.} The project used OpenAI Codex for literature searches, mathematical exploration and proof review, implementation, verification, and manuscript editing. Cursor assisted with code, packaging, and drafting. The group is responsible for the submitted work.
 
 \clearpage
 \appendix
+\input{marginal_attainment}
+\clearpage
 \input{query_experiment_details}
 \clearpage
 \input{five_query_details}
 \clearpage
 \input{general_query_details}
+\clearpage
+\input{variable_marginals}
+\clearpage
+\input{ten_query_certificate}
+\clearpage
+\input{structural_transfer}
+\clearpage
+\section*{Contributions and AI use}
+\paragraph{Baihao HUANG.} I proposed the adaptive query problem: given the individual classifier accuracies, which pair should we measure next, and when have we learned enough to choose voting weights? I helped define the stopping criterion by comparing the current guarantee with the optimum under every feasible completion of the missing pair information. I also proposed evaluating both average and worst-case query counts, starting with three classifiers and extending to larger ensembles.
+
+\paragraph{Yujie CHEN.} I wrote and revised the analysis of sharp accuracy bounds for a fixed majority vote and of optimal weights under partial pair information. I connected the moment linear program and its vote-count reduction to the analysis of reweighting. In a five-classifier example with a budget of three queries, I showed that tightening the fixed vote's accuracy interval and maximizing the guarantee after reweighting favored different sets of pairs.
+
+\paragraph{Chengjun LI.} I implemented the robust voting solvers and stopping certificates, then used them to train and evaluate adaptive query policies. I developed a Graph Double DQN that uses information from classifier triples. Under the same certification budget, it reduced the mean query count from 9.138 to 8.847 on 384 five-classifier test tasks. I also tested whether five-classifier pretraining accelerated learning on the seven-classifier hidden-triple task.
+
+\paragraph{AI use.} The project used OpenAI Codex for literature searches, mathematical exploration and proof review, implementation, verification, and manuscript editing. Cursor assisted with code, packaging, and drafting. The group is responsible for the submitted work.
+
 \end{document}

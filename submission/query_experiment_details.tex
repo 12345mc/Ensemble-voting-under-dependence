@@ -1,54 +1,118 @@
 \section{Query policies and evaluation}\label{app:query-evidence}
-\paragraph{A finite-prior check for three classifiers.}
-With a known input distribution $\nu$, let $J(\eta)$ be the minimum expected remaining cost. It is zero once~\eqref{eq:query-stop} holds. Otherwise, with $\eta'$ the history after querying $e$,
+\subsection{Proof of the three-classifier criterion}\label{app:three-proof}
+\paragraph{A missing pair.}
+Suppose $ij$ and $ik$ are known. For each $\ell\in\{j,k\}$, split its error mass according to classifier $i$:
+\[
+ \Pr(Z_i=1,Z_\ell=0)=r_\ell-d_{i\ell},\qquad
+ \Pr(Z_i=0,Z_\ell=0)=d_{i\ell}.
+\]
+Where $i$ is correct, nest the two error sets as intervals of the first masses. Where $i$ errs, choose intervals of the second masses with any feasible overlap. The construction preserves both queried pairs and all three marginals.
+
+The classifier with the smaller error interval where $i$ is correct can never err alone. Each of its errors is therefore a majority error, so majority accuracy under this law is at most that classifier's accuracy, hence at most $p_\star$. A best classifier guarantees $p_\star$. With fewer than two queries, take any feasible two-pair extension and apply the same construction.
+
+\paragraph{All three pairs.}
+Set $u=\Pr(D=\{1,2,3\})$, $s_i=\sum_{j\ne i}d_{ij}$ and $d_{ji}=d_{ij}$. The remaining state probabilities are
+\[
+ \Pr(D=\{i,j\})=d_{ij}-u,\quad \Pr(D=\{i\})=r_i-s_i+u,\quad
+ \Pr(D=\varnothing)=1-R+b-u .
+\]
+They sum to one with $u$, and nonnegativity gives the exact feasible interval
 \begin{equation}
- J(\eta)=\min_{e\in\mathcal E\setminus Q}
-       \{G(Q,e)+\mathbb E_\nu[J(\eta')\mid\eta,e]\}.
- \label{eq:cost-bellman}
+ u_-=\max\{0,\max_i(s_i-r_i)\}\ \le u\le\
+ u_+=\min\{1-R+b,\min_{i<j}d_{ij}\}.
+ \label{eq:three-u-range}
 \end{equation}
-For an order beginning $e,f$ at unit cost, the stopping time is $1+\mathbf1\{d_e<h\}+\mathbf1\{d_e+d_f<h\}$ when $\varepsilon<\Gamma_\varnothing$. Taking expectations and minimizing over $e\ne f$ gives~\eqref{eq:three-fixed-mean}. On the three inputs in Figure~\ref{fig:three-query-tree}, tabular Q-learning uses reward $-G$, unit discount, uniform exploration with probability $1/4$ and step size $j^{-0.6}$ on state--action visit $j$. After 6,000 episodes per seed, all ten greedy policies attain the initial optimum $J(\eta_0)$. The adaptive and fixed means are $7/3,8/3$ at unit prices and $5,17/3$ at prices $(1,2,4)$ on $(12,13,23)$. If $12$ costs four until $13$ is observed and all other prices are one, both means are $8/3$.
+Two errors contribute once to $b$ and three errors contribute three times. Thus majority accuracy is $1-b+2u$, with minimum $1-b+2u_-$.
+
+If $u_-=0$, majority guarantees $1-b$. If $u_->0$, a singleton error state has zero mass at $u_-$. Whenever that classifier errs, majority errs too, so $1-b\le1-b+2u_-\le p_\star$. Taking the better of majority and the best classifier proves~\eqref{eq:three-value}.
+
+\paragraph{Attaining the bound for an incomplete history.}
+Suppose $\beta=\max\{b_Q,R-1\}<r_\star$. Set the triple-error probability $u=0$. For each queried pair $ij$, assign its observed $d_{ij}$ to the state $D=\{i,j\}$. Assign $\beta-b_Q$ to one unqueried pair and zero to every other unqueried pair. Since $u=0$, these double-error masses are exactly the completed joint errors $d_{ij}$, with sum $b=\beta$.
+
+For each $i$, the double-error states supply $s_i=\sum_{j\ne i}d_{ij}$ of its error probability. Its marginal therefore fixes $\Pr(D=\{i\})=r_i-s_i\ge0$, since $s_i\le\beta<r_\star\le r_i$. Each double-error state enters two of the $s_i$, so $\sum_i s_i=2\beta$. The singleton states have total mass $R-2\beta$, leaving $\Pr(D=\varnothing)=1-(R-2\beta)-\beta=1-R+\beta\ge0$. These masses sum to one, preserve every queried pair, and give each classifier its prescribed error probability $(r_i-s_i)+s_i=r_i$. This establishes attainability in~\eqref{eq:three-gap}.
+
+If $\varepsilon<\Gamma_\varnothing$, the construction with $Q=\varnothing$ gives an input with $b=\max(0,R-1)<h$. On this input every proper subset has $b_Q<h$, so every policy needs all three queries. Three are always sufficient. The optimal worst-case count is therefore three in this regime and zero otherwise. At $\varepsilon=0$, zero queries suffice exactly when $p_{(1)}=1$ or $p_{(2)}+p_{(3)}\le1$.
+
+\subsection{Optimal query costs for three classifiers}\label{app:three-costs}
+At fixed marginals, let $\nu$ be the prior on complete pair vectors and $\tau$ the number of queries made by policy $\pi$. Query $e_t$ costs $G(Q_t,e_t)>0$ after observing the pairs $Q_t$. Among policies satisfying~\eqref{eq:query-stop}, the minimum expected cost is
+\begin{equation}
+ C_\pi=\sum_{t=0}^{\tau-1}G(Q_t,e_t),\qquad
+ C_\nu^\star=\inf_{\pi}\mathbb E_{\nu,\pi}[C_\pi],
+ \label{eq:query-cost}
+\end{equation}
+
+Suppose every query costs one and $\varepsilon<\Gamma_\varnothing$. Every path then uses at least one query and at most three, so $\mathbb E_\nu[\tau]=1+\Pr_\nu(\tau\ge2)+\Pr_\nu(\tau=3)$. A first reply $d_e=\delta$ requires a second query exactly if $\delta<h$. Given that reply, a second pair $f$ requires a third query exactly if $d_f<h-\delta$. For $\nu$-almost every first reply this gives
+\begin{equation}
+ \begin{aligned}
+ \ell_e(\delta)&=\min_{f\in\mathcal E\setminus\{e\}}\Pr_\nu(d_f<h-\delta\mid d_e=\delta),\\
+ C_\nu^\star&=1+\min_{e\in\mathcal E}\left\{\Pr_\nu(d_e<h)+\mathbb E_\nu[\ell_e(d_e)]\right\}.
+ \end{aligned}
+ \label{eq:three-mean}
+\end{equation}
+If $\delta\ge h$, then $\ell_e(\delta)=0$ since joint error masses are nonnegative. For a fixed order starting with $e,f$, the event requiring the third query is $d_e+d_f<h$, so the same counting identity gives
+\begin{equation}
+ C_{\nu,\mathrm{fixed}}^\star
+ =1+\min_{e\ne f}\bigl\{\Pr_\nu(d_e<h)+\Pr_\nu(d_e+d_f<h)\bigr\}.
+ \label{eq:three-fixed-mean}
+\end{equation}
+
+\paragraph{Finite-prior verification.}
+With a known input distribution $\nu$, let $J(\eta)$ be the minimum expected remaining cost. It is zero once~\eqref{eq:query-stop} holds. 
+Equation~\eqref{eq:cost-bellman} gives the recursion.
+On the three inputs in Figure~\ref{fig:three-query-tree}, tabular Q-learning uses reward $-G$, unit discount, uniform exploration with probability $1/4$ and step size $j^{-0.6}$ on state--action visit $j$. After 6,000 episodes per seed, all ten greedy policies attain the initial optimum $J(\eta_0)$. The adaptive and fixed means are $7/3,8/3$ at unit prices and $5,17/3$ at prices $(1,2,4)$ on $(12,13,23)$. If $12$ costs four until $13$ is observed and all other prices are one, both means are $8/3$.
 
 Enumerating all $19{,}448$ joint laws with state masses in tenths reproduced the sharp intervals and optimal values on $17{,}732$ complete moment inputs and the certification gaps on $35{,}651$ incomplete histories.
 
-\paragraph{Hidden-triple development benchmark.}
-With seed 11 and $\varepsilon=.01$, Graph DQN training budgets of 4,000 and 8,000 interactions gave best development means of $6.6$ and $5.2$ over the same ten locations~\cite{graph-query-dev}. This network scores pairs by message passing.
+\paragraph{What the last query certifies.}
+Let $p_i=3/4$ and $d_{12}=d_{13}=0$. Classifiers 2 and 3 can err only where classifier 1 is correct. Their overlap $d_{23}$ can range from $0$ to $1/4$. Majority fails exactly on that overlap, so it is optimal for every completion and $V_{\rm full}=1-d_{23}$.
 
-\paragraph{Five-classifier tasks.}
+Thus the same two replies allow both a perfect majority and a tie with the best classifier. Knowing an optimal rule still leaves its guarantee between $V_Q=3/4$ and $U_Q=1$. Certifying its value at $\varepsilon<1/4$ requires the last query.
+
+\clearpage
+\subsection{Five-classifier policies and evaluation}\label{app:five-eval}
+Familiar-family training, validation and test sets contain 96, 32 and 64 tasks with distinct pair vectors. Each holdout fold uses 72 training and 24 validation tasks from three families and 16 test tasks from the fourth. Both protocols evaluate the same 64 test inputs.
+
+\paragraph{Task families.}
 Classifier $i$ errs on $120r_i$ atoms. Nested errors use prefixes of a common random order. Random errors use independent, uniformly drawn sets of the prescribed sizes. A complementary triple uses disjoint sets for three random models and independent sets for the others. Grouped errors use a separate nesting order in each of two random nonempty groups. Except for random errors, each column swaps an error with a correct atom 0, 3, 12 or 30 times, with the count drawn once per task. Deduplication leaves the single unperturbed nested vector in training. Test means weight the four families equally.
+
+\paragraph{Policies and test results.}
+Let $h_a(B)$ be the smallest size of a certifying superset of $B$ on training task $a$. The neighbor assigns greater weight $\lambda_a(\eta)$ to tasks with joint errors closer to those observed and selects
+\begin{equation}
+ e^\star\in\arg\min_{e\in\mathcal E\setminus Q}\sum_a \lambda_a(\eta)\,h_a(Q\cup\{e\}) .
+ \label{eq:neighbor-query}
+\end{equation}
+Triangle seeks a high-guarantee triple. Masked Double DQN uses a multilayer perceptron (MLP)~\cite{double-dqn}. All policies stop by~\eqref{eq:query-stop}, evaluated exactly on every subset (Appendices~\ref{app:five-eval} and~\ref{app:ten-witness}).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+ \makeatletter\def\@captype{table}\makeatother
+ \centering
+ \caption{Mean queries on 64 test tasks. The fixed baseline minimizes training cost. The hindsight order minimizes test cost. Each is fitted per fold under holdout. Double DQN and Triangle average five seeds.}
+ \label{tab:heldout-queries}
+ \HeldoutQueryTable
+\end{minipage}
+\end{center}
+
+
 
 \paragraph{Neighbor and Triangle scores.}
 Write $\tilde d_{ij}=d_{ij}/\min(r_i,r_j)$ at the experimental marginals. In~\eqref{eq:neighbor-query}, $\lambda_a$ is proportional to
 $\exp\{-\sum_{e\in Q}(\tilde d_e-\tilde d_e^{(a)})^2/(2\sigma^2)\}$, with weights summing to one. For task $a$, $h_a(B)=\min\{|B'|:B'\supseteq B,\ \Gamma_{B'}(y^{(a)}_{B'})\le\varepsilon\}$ uses training answers only. Validation selected $\sigma=.06$ from $\{.06,.12,.24,.50\}$ in all five fits. Ties follow the training-optimal fixed order. For a triple with $k>0$ missing edges, Triangle sums the observed joint errors and uses the Fréchet lower bounds $\max(0,r_i+r_j-1)$ for the missing ones. Calling this sum $b_{\rm low}$, it ranks candidate edges by the largest positive $(1-b_{\rm low}-V_Q(y))/k$ among their triples, then by $p_i+p_j$. Remaining ties are random. If no score is positive, it draws a legal edge uniformly.
 
-For the complementary-triple example in Section~\ref{sec:five-queries} (test index 42, counting from zero), the eight successive joint-error counts $120d_e$ are $10,6,6,7,10,0,0,0$. After seven queries a compatible law assigns masses $6/120$ and $26/120$ to the complementary correctness states $01000$ and $10111$. A strict vote loses on at least one, so $V_Q\le.95$. The actual full vector gives $U_Q=1$. Thus $\Gamma_Q\ge.05$ through query seven and $\Gamma_Q=0$ after query eight.
+On the familiar-family example (test index 42, zero-based), the neighbor queries $14,34,45,23,13,12,25,15$, with joint-error counts $120d_e$ of $10,6,6,7,10,0,0,0$. After seven queries a compatible law assigns masses $6/120$ and $26/120$ to the complementary correctness states $01000$ and $10111$. A strict vote loses on at least one, so $V_Q\le.95$. The actual full vector gives $U_Q=1$. Thus $\Gamma_Q\ge.05$ through query seven and $\Gamma_Q=0$ after query eight. With the complementary-triple family held out, the neighbor needed all ten pairs on this task.
 
 \paragraph{Double DQN and fixed orders.}
 Inputs are the ten-edge mask, ten masked $\tilde d_e$ values and depth divided by ten. Two 96-unit ReLU layers precede the action scores. Offline replay samples nonterminal training histories by depth. Stopping after $j$ queries earns $10-j$, with zero intermediate rewards and unit discount. The online network selects an unqueried action and the target network evaluates it. Validation selects one checkpoint per seed. For a fixed order, let $n_{\mathcal D}(B)$ count tasks in $\mathcal D$ uncertified after observing $B$. Each of these tasks pays one for the same next edge. The minimum total remaining cost therefore satisfies $F(\mathcal E)=0$ and $F(B)=n_{\mathcal D}(B)+\min_{e\notin B}F(B\cup\{e\})$.
 
 \paragraph{Uncertainty.}
-For each task we first average the query counts over runs of each policy, then take the difference between policies. With policies fixed, we resample tasks within each mechanism 10,000 times and take the 2.5th and 97.5th percentiles of the mean paired difference. Table~\ref{tab:heldout-queries} reports the empirical mean for the hindsight order fitted on the test tasks.
+We averaged runs within each policy and task, then resampled tasks within families 10,000 times. Intervals use the 2.5th and 97.5th percentiles of the paired mean differences with fitted policies fixed. Validation favored the neighbor over the MLP in all five fits. Its mean saving over Triangle was $.18$ on familiar families ($[-.10,.45]$). On 16 held-out complementary-triple tasks Triangle averaged $8.56$ queries and the neighbor $9.44$.
 
-\clearpage
-\section{Exact certification and a ten-query witness}\label{app:ten-witness}
-\paragraph{Computing the stopping test.}
-For a state $z$, let $\phi(z)=((z_i)_{i=1}^5,(z_i z_j)_{i<j})$. For a fixed payoff $g_w$, the convex hull of the 32 points $(\phi(z),g_w(z))$ contains exactly the moment and accuracy vectors of joint laws. Adding the upward vertical ray gives the epigraph of this rule's lowest accuracy. Its lower faces express that accuracy as the maximum of finitely many affine functions. Taking the maximum over 81 tie-free voting rules (seven classes under permutation) gives the convex, piecewise-affine $V_{\rm full}$. Its maximum on a nonempty completion polytope is attained at a vertex. We compute the faces with rational arithmetic, using verified bounds or vertex evaluations for~\eqref{eq:query-stop} and moment LPs when sharper bounds on $V_Q(y)$ are needed. All $192\cdot 2^{10}=196{,}608$ task/subset decisions were resolved. Independent LP and convex-hull calculations reproduced the 64 test full-information values and 144 selected partial decisions.
-
-\paragraph{An explicit input.}
-Number the correctness states by $k=\sum_{i=1}^5 2^{5-i}z_i$. Assign state $k$ probability $N_k/240$, where
-\[
- \TenQueryAtomCounts
-\]
-The marginal counts are $(168,174,180,192,204)$. In the edge order of Table~\ref{tab:ten-witness}, the pair counts $240q_e$ are $(124,122,136,142,132,144,144,150,160,170)$. Complementary states $k$ and $31-k$ cannot both win a strict vote. Under this law every weight vector therefore loses at least
-$\sum_{k=0}^{15}\min(N_k,N_{31-k})/240=36/240$.
-Classifier 5 attains $204/240=17/20$ under every compatible law. Hence $V_Q(y)=17/20$ for any subset of this input's answers.
-
-\paragraph{A completion for each omitted pair.}
-Omit $e=(i,j)$ and hold the other three bits fixed at $u$. In the resulting $2\times2$ table write $N_{ab,u}$ for the count at $(z_i,z_j)=(a,b)$. Move $\ell_u=\min(N_{00,u},N_{11,u})$ units out of each diagonal cell and add $\ell_u$ to each off-diagonal cell. Counts stay nonnegative. The stratum total and both single-bit counts in each stratum stay fixed, so all marginals and every other pair moment are preserved. Only $q_e$ changes, by $-\sum_u\ell_u/240$. Call the resulting full vector $\mathbf q'$ and its joint errors $d'_{ij}$. Majority on a triple $T$ fails only if some pair in $T$ errs together, so every law with these pair moments gives it accuracy at least $1-\sum_{\{i,j\}\subset T}d'_{ij}$. The last row of Table~\ref{tab:ten-witness} subtracts $17/20$ from this guarantee.
-
-\begin{table}[htbp]
+\begin{center}
+\begin{minipage}{\linewidth}
+ \makeatletter\def\@captype{figure}\makeatother
  \centering
- \caption{Ten feasible one-edge completions of the same input. The triple $125$ denotes $\{1,2,5\}$. The gain $\Delta_e=1-\sum_{\{i,j\}\subset T_e}d'_{ij}-17/20$ lower-bounds the gap left by omitting $e$.}
- \label{tab:ten-witness}
- \small\TenQueryWitnessTable
-\end{table}
-For example, omitting $25$ reduces $240q_{25}$ by six. For triple $245$ the joint error counts are $18,0,14$ on $24,25,45$, respectively, giving guarantee $208/240$. Even this smallest gain, $4/240=1/60$, exceeds $.01$. Each possible nine-edge prefix fails the stopping test. Its monotonicity rules out every shorter prefix as well.
+ \includegraphics[width=\linewidth]{task_b2/research_extension/figures/paired_query_savings.pdf}
+ \caption{Paired savings on the 64 test tasks. Positive values favor the neighbor over the training-optimal fixed order.}
+ \label{fig:paired-query-savings}
+\end{minipage}
+\end{center}

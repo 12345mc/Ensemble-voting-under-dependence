@@ -1,0 +1,97 @@
+\section{三元组认证结构与查询策略的规模推广}\label{app:structural-transfer}
+\subsection{结构基准与精确最优值}
+附录~\ref{app:five-details} 和~\ref{app:general-queries} 的隐藏三元组构造与缺边反例可直接用于七模型。均匀先验的支持集分别有 $\binom53=10$ 和 $\binom73=35$ 个位置。评价遍历全部位置；精确自适应最优均值为 $5.1$ 和 $8$，最优最坏次数为 $7$ 和 $13$。这是有限支持集上的理论最优值对照，与附录~\ref{app:variable-pilot} 的一般五模型独立留出测试分工不同。
+\begin{table}[!htb]\centering\small
+\caption{Exact mathematical benchmarks under the uniform hidden-location prior.}\label{tab:structural-exact}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Five nodes & Seven nodes\\\midrule
+Pairs &10&21\\
+Triple locations &10&35\\
+Optimal fixed mean &7.6&14.6\\
+Optimal adaptive mean &5.1&8.0\\
+Optimal adaptive worst cost &7&13\\\bottomrule
+\end{tabular}
+\end{table}
+各边的初始命中概率为 $3/\binom K2$，而缺边反例与闭合三角形的认证条件不随 $K$ 改变。
+
+\subsection{共享三元组表示}
+附录~\ref{app:variable-pilot} 的图网络在各节点、边及三元组间共享参数；分别对 $K-1$ 个邻居、每边 $K-2$ 个三元组和 $K$ 个节点取均值，使同一组 28,961 个参数能作用于不同规模。迁移的源权重由 Hidden Triple 5 单独训练，沿用一般五模型选出的架构和训练方法，并非一般五模型的冻结权重。
+
+\subsection{学习策略与数学最优值对照}
+\begin{table}[!htb]\centering\small
+\caption{Seven-classifier uniform Hidden Triple: five-seed mean $\pm$ sample SD. The zero-shot checkpoint is the separate five-node structural policy.}\label{tab:seven-learning}
+\begin{tabular}{@{}rccc@{}}\toprule
+Target queries & Scratch & Fine-tuning & Scratch minus fine-tuning\\\midrule
+0 & --- & $9.286\pm.384$ & ---\\
+10000 & $9.777\pm.934$ & $8.674\pm.164$ & $1.103$\\
+25000 & $8.371\pm.216$ & $8.760\pm.599$ & $-.389$\\
+50000 & $8.109\pm.138$ & $8.246\pm.333$ & $-.137$\\\bottomrule
+\end{tabular}
+\end{table}
+五节点预训练在 6k、15k 档的均值为 5.400、5.300，最优为 5.1。七节点末档从头组和微调组分别比最优值多 .109、.246 次；两组各有一个种子同时达到均值 8、最坏 13。预训练、零样本、从头与微调各档共 1,325 个评价回合全部获证。表~\ref{tab:seven-learning} 以目标域交互为预算，源域训练的代价另计。
+\begin{table}[!htb]\centering\small
+\caption{Seven-classifier seed-level final and zero-shot mean/worst costs over all 35 locations.}\label{tab:seven-seeds}
+\begin{tabular}{@{}lccc@{}}\toprule
+Seed & Scratch 50k & Zero-shot & Fine-tune 50k\\\midrule
+11&8.000 / 13&9.857 / 17&8.314 / 17\\
+22&8.029 / 13&9.400 / 17&8.000 / 13\\
+33&8.343 / 17&9.029 / 17&8.800 / 17\\
+44&8.057 / 13&8.857 / 17&8.057 / 13\\
+55&8.114 / 13&9.286 / 17&8.057 / 13\\\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{依照数学证书分解查询阶段}
+令 $t_j$ 为第 $j$ 条真实内部零边的命中序号。由认证的充要条件，$\tau=t_3$，故有逐回合恒等式
+\[
+ \tau=t_1+(t_2-t_1)+(t_3-t_2).
+\]
+三项分别对应首次发现、确定第三个成员及闭合。对保存的动作序列解码，仅在评价结束后用任务真值标注内部边。表~\ref{tab:stage-decomp} 各行均遍历 35 个位置和五个种子（175 回合）。
+\begin{table}[!htb]\centering\small
+\caption{Observed stage costs. Totals use unrounded values. The last column counts episodes above the optimal worst-cost reference 13.}\label{tab:stage-decomp}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Policy & $t_1$ & $t_2-t_1$ & $t_3-t_2$ & Total & $>13$ / 175\\\midrule
+Zero-shot &5.623&2.360&1.303&9.286&24\\
+Scratch 10k &5.823&2.886&1.069&9.777&40\\
+Fine-tune 10k &5.303&2.371&1.000&8.674&16\\
+Scratch 25k &4.966&2.406&1.000&8.371&10\\
+Fine-tune 25k &5.440&2.320&1.000&8.760&17\\
+Scratch 50k &4.577&2.531&1.000&8.109&2\\
+Fine-tune 50k &4.817&2.429&1.000&8.246&5\\\bottomrule
+\end{tabular}
+\end{table}
+在 10k 档，微调首次命中阶段节省 .520 次，第二次命中阶段节省 .514，闭合阶段节省 .069。50k 档从头组首次命中早 .240 次，微调组第二阶段反而省 .103 次，最后一段完全相同。两条内部边已知时，最后一条证书边唯一，两组末档策略在每个评价回合均立即测量它。这是实际行为与数学证明结构的一致性。七节点实验未单独屏蔽三元组通道，尚未识别该模块的独立因果贡献。
+
+均匀隐藏位置下，首次查询任意指定边的命中概率为 $3/\binom K2$，从五节点的 $3/10$ 降至七节点的 $3/21$。负回答会排除候选三元组，首次命中之前的组合搜索问题随规模变化。阶段分解将末档差距定位到这一搜索阶段，无须假设网络内部如何表示候选集合。
+
+\paragraph{源域与目标域交互代价} 五个微调种子均在首个 10k 观测档达到均值不超过 8.8，从头组均在 25k 档首次达到。两组实际目标查询合计为 50,046、125,009，微调减少约 60\%。计入源域 75,011 次查询后，微调总数为 125,057，与从头组接近。达标时刻只能定位到观测档。已有源权重或目标域测量较昂贵时，迁移具有目标域成本价值；相同单位价格下，两组观测到的首次达标总交互量接近。
+
+\clearpage
+\subsection{训练协议、联合训练与结构变化}
+\begin{table}[!htb]\centering\small
+\caption{Structural training protocols, with budgets per seed in actual queries.}\label{tab:transfer-protocol}
+\begin{tabular}{@{}lp{.27\linewidth}p{.37\linewidth}@{}}\toprule
+Policy & Initialization & Training and evaluation\\\midrule
+Five-node pretraining & Random & Uniform Hidden Triple 5; 6k, 15k; evaluate 10 positions\\
+Seven-node scratch & Random & Uniform Hidden Triple 7; 10k, 25k, 50k; evaluate 35 positions\\
+Seven-node zero-shot & Five-node 15k & No target training; evaluate 35 positions\\
+Seven-node fine-tuning & Five-node 15k & Reset optimizer, target network and replay; same budget as scratch\\
+Joint five/seven & Five-node 15k & Shared online parameters; total budgets 10k, 30k; evaluate both supports\\\bottomrule
+\end{tabular}
+\end{table}
+结构任务按先验有放回抽样，每波至多 48 个回合。探索率在最终查询预算前 60\% 内由 1 线性降至 .1，随后保持。每条实测边产生连续的一至三步经验，从当前规模回放库均匀有放回抽取 128 行。前 1,024 次查询预热经验，按已取得的查询数配给更新，达到评价档位时补足同名预算的更新数。联合训练优先采集查询较少的规模，按规模交替更新，单批次内规模固定。结构评价采用固定单回合形状的 CPU float32 推理与合法动作贪心选择。
+
+\begin{table}[!htb]\centering\small
+\caption{A shared five/seven policy: uniform-prior costs averaged over five seeds.}\label{tab:joint-five-seven}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Evaluation & Initial & Joint 10k & Joint 30k & Optimum\\\midrule
+Five nodes &5.300&5.420&5.200&5.100\\
+Seven nodes &9.286&8.480&8.354&8.000\\\bottomrule
+\end{tabular}
+\end{table}
+联合末档每种子在两种规模上各更新 15,000 次，五节点均达到均值 5.2、最坏 7，七节点均值均不超过 8.8。联合与单域目标预算不同，结果支持共享权重在两个规模上同时有效。
+
+另以两个种子的联合末档权重适应有偏和偏移位置先验。七节点均值由 8.119/8.881 降至 7.677/8.581（有偏/偏移），五节点则由 4.862/5.448 变为 4.931/5.345。均匀先验的最优值 8 不能用作非均匀先验下界。纯冗余五、七节点任务分别用 3、5 次获证，冗余/三元组混合库均值为 4.125、6.607。纯冗余任务的已测相等边可合并连通分量，剩余至多两个分量时可认证单模型的 $3/4$ 保证，故需要 $K-2$ 次有效合并。高价值查询随数学证书结构改变。混合、先验与结构适配共 1,596 个评价回合获证；两种子的适配结果用于描述现象。
+
+\paragraph{适用范围与实验记录} 独立重放覆盖最后一轮评价的 1,208 个回合。对一般七模型输入，给定一组权重后可用 Moment LP 评价其保证准确率。查全时，该 LP 有 128 个状态概率和 29 个等式约束。本文的七模型策略比较使用隐藏三元组的停止条件。训练曲线与逐回合查询记录见文献~\cite{structural-runs}，精确最优成本见文献~\cite{triangle-dp}。

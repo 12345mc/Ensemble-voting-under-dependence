@@ -1,0 +1,97 @@
+\section{Generalization of triple-based certification and query policies}\label{app:structural-transfer}
+\subsection{Structural benchmark and exact optima}
+The hidden-triple construction and missing-edge witness of Appendices~\ref{app:five-details} and~\ref{app:general-queries} apply unchanged to seven classifiers. Under the uniform prior the supports contain $\binom53=10$ and $\binom73=35$ locations. Every location is evaluated, and the exact adaptive means are $5.1$ and $8$; the optimal worst costs are $7$ and $13$. This is a test against a known optimum on a finite support. The independent general-five test in Appendix~\ref{app:variable-pilot} serves a different purpose.
+\begin{table}[!htb]\centering\small
+\caption{Exact mathematical benchmarks under the uniform hidden-location prior.}\label{tab:structural-exact}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Five nodes & Seven nodes\\\midrule
+Pairs &10&21\\
+Triple locations &10&35\\
+Optimal fixed mean &7.6&14.6\\
+Optimal adaptive mean &5.1&8.0\\
+Optimal adaptive worst cost &7&13\\\bottomrule
+\end{tabular}
+\end{table}
+The initial hit probability of an edge is $3/\binom K2$, while the missing-edge witness and the triangle closure condition are independent of $K$.
+
+\subsection{Shared triple representation}
+The network of Appendix~\ref{app:variable-pilot} shares parameters across nodes, edges and triangles. Averaging over $K-1$ neighbors, $K-2$ triples per edge, and $K$ nodes makes the same 28,961 parameters applicable to a different graph size. The source weights here come from separate training on Hidden Triple 5, rather than the general-five frozen checkpoints. The architecture and learning procedure were selected through the general-five development studies.
+
+\subsection{Comparison with exact optimal query costs}
+\begin{table}[!htb]\centering\small
+\caption{Seven-classifier uniform Hidden Triple: five-seed mean $\pm$ sample SD. The zero-shot checkpoint is the separate five-node structural policy.}\label{tab:seven-learning}
+\begin{tabular}{@{}rccc@{}}\toprule
+Target queries & Scratch & Fine-tuning & Scratch minus fine-tuning\\\midrule
+0 & --- & $9.286\pm.384$ & ---\\
+10000 & $9.777\pm.934$ & $8.674\pm.164$ & $1.103$\\
+25000 & $8.371\pm.216$ & $8.760\pm.599$ & $-.389$\\
+50000 & $8.109\pm.138$ & $8.246\pm.333$ & $-.137$\\\bottomrule
+\end{tabular}
+\end{table}
+The five-node pretraining means are 5.400 at 6k and 5.300 at 15k, compared with the optimum 5.1. On seven nodes the final scratch and fine-tuning means exceed the optimum by .109 and .246. Both routes have a seed attaining both exact optimal mean 8 and worst cost 13. All 1,325 evaluated episodes in the pretraining, zero-shot, scratch and fine-tuning series obtained certificates. Table~\ref{tab:seven-learning} concerns target interaction budget; it does not charge the source training to the target.
+\begin{table}[!htb]\centering\small
+\caption{Seven-classifier seed-level final and zero-shot mean/worst costs over all 35 locations.}\label{tab:seven-seeds}
+\begin{tabular}{@{}lccc@{}}\toprule
+Seed & Scratch 50k & Zero-shot & Fine-tune 50k\\\midrule
+11&8.000 / 13&9.857 / 17&8.314 / 17\\
+22&8.029 / 13&9.400 / 17&8.000 / 13\\
+33&8.343 / 17&9.029 / 17&8.800 / 17\\
+44&8.057 / 13&8.857 / 17&8.057 / 13\\
+55&8.114 / 13&9.286 / 17&8.057 / 13\\\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Decomposing search into mathematical certificate stages}
+Let $t_j$ be the query number of the $j$th true internal zero edge. By the necessity and sufficiency proof, $\tau=t_3$. Thus the exact identity
+\[
+ \tau=t_1+(t_2-t_1)+(t_3-t_2)
+\]
+separates first discovery, identification of the remaining member, and closure. We decode each saved action sequence and mark its internal edges using the hidden location only after evaluation. Each row of Table~\ref{tab:stage-decomp} averages all 35 locations and five seeds (175 episodes).
+\begin{table}[!htb]\centering\small
+\caption{Observed stage costs. Totals use unrounded values. The last column counts episodes above the optimal worst-cost reference 13.}\label{tab:stage-decomp}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Policy & $t_1$ & $t_2-t_1$ & $t_3-t_2$ & Total & $>13$ / 175\\\midrule
+Zero-shot &5.623&2.360&1.303&9.286&24\\
+Scratch 10k &5.823&2.886&1.069&9.777&40\\
+Fine-tune 10k &5.303&2.371&1.000&8.674&16\\
+Scratch 25k &4.966&2.406&1.000&8.371&10\\
+Fine-tune 25k &5.440&2.320&1.000&8.760&17\\
+Scratch 50k &4.577&2.531&1.000&8.109&2\\
+Fine-tune 50k &4.817&2.429&1.000&8.246&5\\\bottomrule
+\end{tabular}
+\end{table}
+At 10k, fine-tuning saves .520 queries before and including the first hit, .514 between the first two hits, and .069 on closure. At 50k, scratch finds the first edge .240 queries earlier; fine-tuning then saves .103, and closure is identical. Once two internal edges are known, the third edge is unique, and both final policies immediately measure it in every episode. This is direct behavioral agreement with the proof. The experiment has no seven-node triangle-feature ablation, so it does not isolate that feature's causal effect.
+
+Before any measurement a specified edge belongs to a uniform hidden triple with probability $3/\binom K2$. This falls from $3/10$ to $3/21$ between five and seven nodes. Negative replies eliminate candidate locations; the learned search before the first positive reply therefore faces a different combinatorial problem. The stage decomposition locates the residual difference at this search stage without requiring an assumption about the network's internal representation.
+
+\paragraph{Source versus target interaction.} Every fine-tuning seed first reaches mean cost at most 8.8 at the observed 10k target checkpoint; every scratch seed first does so at the observed 25k checkpoint. Across seeds the respective target counts are 50,046 and 125,009, about 60\% fewer target measurements. Adding the 75,011 source queries gives 125,057 for fine-tuning, nearly the scratch total. These are discrete observed budgets, not exact threshold hitting times. Transfer is useful when source training is already available or target queries are more expensive; the measured equal-unit total budgets are similar.
+
+\clearpage
+\subsection{Training protocol, joint learning and structural variations}
+\begin{table}[!htb]\centering\small
+\caption{Structural training protocols, with budgets per seed in actual queries.}\label{tab:transfer-protocol}
+\begin{tabular}{@{}lp{.27\linewidth}p{.37\linewidth}@{}}\toprule
+Policy & Initialization & Training and evaluation\\\midrule
+Five-node pretraining & Random & Uniform Hidden Triple 5; 6k, 15k; evaluate 10 positions\\
+Seven-node scratch & Random & Uniform Hidden Triple 7; 10k, 25k, 50k; evaluate 35 positions\\
+Seven-node zero-shot & Five-node 15k & No target training; evaluate 35 positions\\
+Seven-node fine-tuning & Five-node 15k & Reset optimizer, target network and replay; same budget as scratch\\
+Joint five/seven & Five-node 15k & Shared online parameters; total budgets 10k, 30k; evaluate both supports\\\bottomrule
+\end{tabular}
+\end{table}
+Structural episodes are sampled with replacement from the prior, in waves of at most 48. Exploration decreases linearly from 1 to .1 over the first 60\% of the final query budget and then remains .1. Each measured edge generates a contiguous one- to three-step experience. Batches of 128 are sampled uniformly with replacement from the replay of the current size. The first 1,024 queries warm up replay; updates are allocated according to acquired queries and brought to the named budget at each evaluation point. For joint training, collection favors the size with fewer accumulated queries and updates alternate sizes; batches contain a single size. All reported structural evaluations use fixed single-episode CPU float32 inference and greedy legal actions.
+
+\begin{table}[!htb]\centering\small
+\caption{A shared five/seven policy: uniform-prior costs averaged over five seeds.}\label{tab:joint-five-seven}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Evaluation & Initial & Joint 10k & Joint 30k & Optimum\\\midrule
+Five nodes &5.300&5.420&5.200&5.100\\
+Seven nodes &9.286&8.480&8.354&8.000\\\bottomrule
+\end{tabular}
+\end{table}
+At the final joint checkpoint each seed uses 15,000 updates per size, and all five-node policies attain mean 5.2 and worst 7. Seven-node means are all at most 8.8. Joint and single-size target budgets differ, so the table establishes simultaneous competence rather than a controlled joint-training benefit.
+
+Two seeds were further adapted to biased and shifted hidden-location priors. The seven-node means changed from 8.119/8.881 to 7.677/8.581 (biased/shifted); the five-node means changed from 4.862/5.448 to 4.931/5.345. The uniform-prior optimum 8 is not a bound for nonuniform priors. On pure redundancy tasks, two seeds certified five/seven nodes in 3/5 queries; mixed redundancy/triple means were 4.125/6.607. Under pure redundancy, measured equality edges merge components; when at most two components remain, the single-classifier guarantee $3/4$ is certified, requiring $K-2$ useful merges. Thus valuable measurements depend on the structure of the mathematical certificate. The mixed, prior and structural adaptation evaluations comprise 1,596 certified episodes. These two-seed adaptation results are descriptive.
+
+\paragraph{Scope and records.} Independent replays cover 1,208 final evaluation episodes. For general seven-classifier inputs, a fixed vote can be evaluated by a Moment LP with 128 state probabilities and 29 equality constraints at full observation. Our seven-classifier policy comparisons use the hidden-triple certificate. The training curves and per-episode traces are archived in~\cite{structural-runs}. The exact optimal costs are recorded in~\cite{triangle-dp}.

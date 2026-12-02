@@ -1,19 +1,98 @@
 \section{查询策略与评估方法}\label{app:query-evidence}
-\paragraph{三模型的已知输入分布}
-已知输入分布 $\nu$ 时，令 $J(\eta)$ 为最小预期剩余成本。满足式~\eqref{eq:query-stop} 时，其值为零。否则，记查询 $e$ 后的历史为 $\eta'$，则
+\subsection{三模型判据的证明}\label{app:three-proof}
+\paragraph{至少一对未查}
+设已知 $ij$ 和 $ik$。对 $\ell\in\{j,k\}$，按模型 $i$ 判对或判错拆分模型 $\ell$ 的错误概率：
+\[
+ \Pr(Z_i=1,Z_\ell=0)=r_\ell-d_{i\ell},\qquad
+ \Pr(Z_i=0,Z_\ell=0)=d_{i\ell}.
+\]
+在 $i$ 判对的区域，按左式给出的质量将两个错误集合排为互相包含的区间。在 $i$ 判错的区域，按右式给出的质量取区间，重叠可任取可行值。这样就保留了两个已查的成对矩和全部三个边际。
+
+在第一个区域中错误区间较小的模型不可能单独出错。它每次出错都导致多数票出错，故该分布下多数票的准确率至多为该模型的准确率，进而至多为 $p_\star$。单选最强模型可保证 $p_\star$。若已查不足两对，先取任意可行的两对补全，再用同一构造即可。
+
+\paragraph{三对已知}
+设 $u=\Pr(D=\{1,2,3\})$ 为三票全错的概率，$s_i=\sum_{j\ne i}d_{ij}$，其中 $d_{ji}=d_{ij}$。其余状态的概率为
+\[
+ \Pr(D=\{i,j\})=d_{ij}-u,\quad \Pr(D=\{i\})=r_i-s_i+u,\quad
+ \Pr(D=\varnothing)=1-R+b-u .
+\]
+这些概率与 $u$ 的总和为 1。每项均非负，给出 $u$ 的精确可行区间
 \begin{equation}
- J(\eta)=\min_{e\in\mathcal E\setminus Q}
-       \{G(Q,e)+\mathbb E_\nu[J(\eta')\mid\eta,e]\}.
- \label{eq:cost-bellman}
+ u_-=\max\{0,\max_i(s_i-r_i)\}\ \le u\le\
+ u_+=\min\{1-R+b,\min_{i<j}d_{ij}\}.
+ \label{eq:three-u-range}
 \end{equation}
-若 $\varepsilon<\Gamma_\varnothing$ 且每问成本为 1，以 $e,f$ 开头的固定顺序需查 $1+\mathbf1\{d_e<h\}+\mathbf1\{d_e+d_f<h\}$ 次。取期望，再对 $e\ne f$ 取最小值，即得式~\eqref{eq:three-fixed-mean}。图~\ref{fig:three-query-tree} 的三个输入上，tabular Q-learning 以 $-G$ 为奖励，折扣取 1，以 $1/4$ 的概率均匀探索。每个状态动作对在第 $j$ 次访问时的步长为 $j^{-0.6}$。每个种子训练 6,000 个回合，十个贪心策略均达到初始最优平均成本 $J(\eta_0)$。单位价格下，自适应与固定顺序的最优均值为 $7/3$ 和 $8/3$。对 $(12,13,23)$ 收费 $(1,2,4)$ 时为 $5$ 和 $17/3$。若查 $13$ 之前查 $12$ 收费四，其余查询收费一，两者均为 $8/3$。
+恰有两票错的样本在 $b$ 中计一次，三票全错的样本计三次，所以多数票准确率为 $1-b+2u$，下界为 $1-b+2u_-$。
+
+若 $u_-=0$，多数票保证 $1-b$。若 $u_->0$，在下端点处，至少有一个模型单独出错的概率为零。该模型一旦出错，多数票也错，故 $1-b\le1-b+2u_-\le p_\star$。将多数票与最强单模型比较，即得式~\eqref{eq:three-value}。
+
+\paragraph{未查全时达到下界的构造}
+设 $\beta=\max\{b_Q,R-1\}<r_\star$。先令三错概率 $u=0$。对每个已查模型对 $ij$，给恰好这两个模型出错的状态 $D=\{i,j\}$ 分配已观测的 $d_{ij}$。任选一个未查对，分配 $\beta-b_Q$，其余未查对均取零。由于 $u=0$，这些双错状态的概率就是补全后的共同错误概率 $d_{ij}$，其总和为 $b=\beta$。
+
+对模型 $i$，双错状态已占用错误概率 $s_i=\sum_{j\ne i}d_{ij}$。因此其边际唯一确定单错概率 $\Pr(D=\{i\})=r_i-s_i$，由 $s_i\le\beta<r_\star\le r_i$ 可知它非负。每个双错状态在 $\sum_i s_i$ 中计两次，故 $\sum_i s_i=2\beta$。单错总质量为 $R-2\beta$，余下的全对质量为 $\Pr(D=\varnothing)=1-(R-2\beta)-\beta=1-R+\beta\ge0$。各状态质量之和为一，已查对的回答均保留，每个模型的错误边际也恰为 $(r_i-s_i)+s_i=r_i$。这就证明了式~\eqref{eq:three-gap} 所需的可达性。
+
+若 $\varepsilon<\Gamma_\varnothing$，对 $Q=\varnothing$ 用上述构造，可得一个 $b=\max(0,R-1)<h$ 的输入。它的任一真子集都满足 $b_Q<h$，故任何策略在这个输入上都必须查全三对，而三问总是足够的。因此最优最坏次数在这一情形为三，否则为零。当 $\varepsilon=0$ 时，零次查询足够的充要条件为 $p_{(1)}=1$ 或 $p_{(2)}+p_{(3)}\le1$。
+
+\subsection{三模型的最优查询成本}\label{app:three-costs}
+固定边际，记 $\nu$ 为完整成对矩向量的先验，$\tau$ 为策略 $\pi$ 的查询次数。已查模型对为 $Q_t$ 时，查询 $e_t$ 的价格为 $G(Q_t,e_t)>0$。在满足式~\eqref{eq:query-stop} 的策略中，最小期望成本为
+\begin{equation}
+ C_\pi=\sum_{t=0}^{\tau-1}G(Q_t,e_t),\qquad
+ C_\nu^\star=\inf_{\pi}\mathbb E_{\nu,\pi}[C_\pi],
+ \label{eq:query-cost}
+\end{equation}
+
+设每问成本为一，且 $\varepsilon<\Gamma_\varnothing$。每条路径至少一问、至多三问，因此 $\mathbb E_\nu[\tau]=1+\Pr_\nu(\tau\ge2)+\Pr_\nu(\tau=3)$。首问得到 $d_e=\delta$ 时，继续查询的充要条件是 $\delta<h$。此时若第二问选 $f$，只有 $d_f<h-\delta$ 才需第三问。于是对 $\nu$ 下几乎处处的首问回答，有
+\begin{equation}
+ \begin{aligned}
+ \ell_e(\delta)&=\min_{f\in\mathcal E\setminus\{e\}}\Pr_\nu(d_f<h-\delta\mid d_e=\delta),\\
+ C_\nu^\star&=1+\min_{e\in\mathcal E}\left\{\Pr_\nu(d_e<h)+\mathbb E_\nu[\ell_e(d_e)]\right\}.
+ \end{aligned}
+ \label{eq:three-mean}
+\end{equation}
+若 $\delta\ge h$，由共同错误概率非负可知 $\ell_e(\delta)=0$。对于以 $e,f$ 开头的固定顺序，需要第三问的事件为 $d_e+d_f<h$。由同一计数恒等式可得
+\begin{equation}
+ C_{\nu,\mathrm{fixed}}^\star
+ =1+\min_{e\ne f}\bigl\{\Pr_\nu(d_e<h)+\Pr_\nu(d_e+d_f<h)\bigr\}.
+ \label{eq:three-fixed-mean}
+\end{equation}
+
+\paragraph{有限先验下的数值验证}
+已知输入分布 $\nu$ 时，令 $J(\eta)$ 为最小预期剩余成本。满足式~\eqref{eq:query-stop} 时，其值为零。
+递推见式~\eqref{eq:cost-bellman}。
+图~\ref{fig:three-query-tree} 的三个输入上，tabular Q-learning 以 $-G$ 为奖励，折扣取 1，以 $1/4$ 的概率均匀探索。每个状态动作对在第 $j$ 次访问时的步长为 $j^{-0.6}$。每个种子训练 6,000 个回合，十个贪心策略均达到初始最优平均成本 $J(\eta_0)$。单位价格下，自适应与固定顺序的最优均值为 $7/3$ 和 $8/3$。对 $(12,13,23)$ 收费 $(1,2,4)$ 时为 $5$ 和 $17/3$。若查 $13$ 之前查 $12$ 收费四，其余查询收费一，两者均为 $8/3$。
 
 以 $0.1$ 为状态概率的网格步长，穷举 $19{,}448$ 个联合分布。在所得 $17{,}732$ 个完整成对矩输入上，可达区间和最优值均与解析式相符。在 $35{,}651$ 个未查全的历史上，认证差值也一致。
 
-\paragraph{隐藏三元组开发基准}
-固定种子 11，取 $\varepsilon=.01$。Graph DQN 在 4,000 和 8,000 次交互预算下，对同样十个位置取得的最佳开发集平均查询次数分别为 $6.6$ 和 $5.2$~\cite{graph-query-dev}。该网络通过消息传递为候选模型对评分。
+\paragraph{最后一问究竟认证什么？}
+取 $p_i=3/4$ 且 $d_{12}=d_{13}=0$。模型 2 和 3 只可能在模型 1 判对时出错，二者的错误重叠 $d_{23}$ 可在 $[0,1/4]$ 内任意取值。多数票恰在重叠处出错，所以对每种补全均最优，且 $V_{\rm full}=1-d_{23}$。
 
-\paragraph{五模型任务}
+相同的前两问既容许多数票全对，也容许它与最强单模型持平。即使已知最优规则，其保证值仍介于 $V_Q=3/4$ 和 $U_Q=1$ 之间。容差 $\varepsilon<1/4$ 时，认证这个值仍须查最后一对。
+
+\clearpage
+\subsection{五模型的策略与评估}\label{app:five-eval}
+已见机制的训练、验证和测试集分别含 96、32、64 个任务，成对矩向量不重复。整类留出时，每折从三类中取 72 个训练任务和 24 个验证任务，用第四类的 16 个任务测试。两种协议评估同一组 64 个输入。
+
+\paragraph{查询策略与测试结果}
+对训练任务 $a$，记 $h_a(B)$ 为包含 $B$ 且足以完成认证的最小模型对集合的大小。近邻策略比较已查模型对的共同错误概率，根据这些概率与当前观测的接近程度确定训练任务的核权重 $\lambda_a(\eta)$，并选择
+\begin{equation}
+ e^\star\in\arg\min_{e\in\mathcal E\setminus Q}\sum_a \lambda_a(\eta)\,h_a(Q\cup\{e\}) .
+ \label{eq:neighbor-query}
+\end{equation}
+Triangle 优先查询有望提高三模型投票保证的边。Masked Double DQN 用多层感知机（MLP）估计动作价值~\cite{double-dqn}。包括固定顺序在内，所有策略都在式~\eqref{eq:query-stop} 首次成立时停止。本组实验对每个任务的全部查询子集都得到了确定判定（附录~\ref{app:five-eval}、\ref{app:ten-witness}）。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+ \makeatletter\def\@captype{table}\makeatother
+ \centering
+ \caption{Mean queries on 64 test tasks. The fixed baseline minimizes training cost. The hindsight order minimizes test cost. Each is fitted per fold under holdout. Double DQN and Triangle average five seeds.}
+ \label{tab:heldout-queries}
+ \HeldoutQueryTable
+\end{minipage}
+\end{center}
+
+
+
+\paragraph{任务机制}
 每个任务含 120 个等质量样本，模型 $i$ 在其中 $120r_i$ 个样本上出错，$r_i=1-p_i$。嵌套机制取同一随机排列的不同长度前缀作为各模型的错误集合。随机机制为各模型独立抽取规定大小的错误集合。互补三元组机制随机选出三个模型，为它们分配互不相交的错误集合，其余两个模型各自随机抽样。分组机制将模型随机分为两个非空组，每组独立生成嵌套顺序。除随机机制外，每个任务从 0、3、12、30 中抽取一个交换次数，每个模型按该次数交换一个错误样本与一个正确样本。依次抽取任务时，完整矩向量不重复。例如，无扰动的嵌套机制只产生一个完整矩向量，它出现在训练集中。测试均值对保留下来的四类任务等权。
 
 \paragraph{近邻与 Triangle 的评分}
@@ -28,37 +107,20 @@
 \]
 五次拟合均在验证集上从 $\{.06,.12,.24,.50\}$ 中选中 $\sigma=.06$。评分相同时按训练最优固定顺序选边。对缺 $k>0$ 条边的三元组，Triangle 将已查边的共同错误概率与未查边的 Fréchet 下界 $\max(0,r_i+r_j-1)$ 相加，记为 $b_{\rm low}$。对于每条候选边，先比较含该边的三元组中最大的正值 $(1-b_{\rm low}-V_Q(y))/k$，再比较 $p_i+p_j$，仍相同则随机选。没有正值时在未查边中均匀抽取。
 
-第~\ref{sec:five-queries} 节的互补三元组实例为测试集编号 42 的任务（从 0 编号）。八次查询依次给出共同错误次数 $120d_e$ 为 $10,6,6,7,10,0,0,0$。与前七次观测相容的一个分布，在互补正确性状态 $01000$ 和 $10111$ 上分别有 $6/120$ 和 $26/120$ 的概率质量。严格多数投票至少在其中一个状态上失败，故 $V_Q\le.95$。该任务的完整矩向量给出 $U_Q=1$。因此从开始到第七问均有 $\Gamma_Q\ge.05$，第八问后 $\Gamma_Q=0$。
+在测试集第 42 号任务（从零编号）上，近邻先查 $14,34,45,23$，再查 $13,12,25,15$。对应的共同错误次数 $120d_e$ 为 $10,6,6,7,10,0,0,0$。与前七次观测相容的一个分布，在互补正确性状态 $01000$ 和 $10111$ 上分别有 $6/120$ 和 $26/120$ 的概率质量。严格多数投票至少在其中一个状态上失败，故 $V_Q\le.95$。该任务的完整矩向量给出 $U_Q=1$。因此从开始到第七问均有 $\Gamma_Q\ge.05$，第八问后 $\Gamma_Q=0$。训练时留出互补三元组机制后，近邻在这个任务上需要查满十对。
 
 \paragraph{Double DQN 与固定顺序}
 网络输入包括十条边的观测 mask、仅保留已查值的十维 $\tilde d_e$ 向量，以及除以十的查询深度。两个 ReLU 隐层各有 96 个单元。离线 replay 按查询深度从训练任务的可达非终止历史中抽样。第 $j$ 次查询后认证成功得奖励 $10-j$，中间奖励为零，折扣为 1。在线网络从未查动作中作选择，目标网络对所选动作估值。五个种子分别按验证集选择 checkpoint。拟合固定顺序时，对任务集 $\mathcal D$ 记 $n_{\mathcal D}(B)$ 为查完 $B$ 仍未通过认证的任务数。每个任务为同一条待查边各付一次，因此最小总剩余成本满足 $F(\mathcal E)=0$ 和 $F(B)=n_{\mathcal D}(B)+\min_{e\notin B}F(B\cup\{e\})$。
 
 \paragraph{区间估计}
-在每个测试任务上，先对同一策略各次运行的查询次数取平均，再求两种策略的差。固定已训练的策略，在每类机制内按任务重采样 10,000 次，以配对差均值的第 2.5 和 97.5 百分位数为区间端点。表~\ref{tab:heldout-queries} 中事后最优固定顺序的均值来自拟合该顺序的测试任务。
+在每个测试任务上，先对同一策略各次运行的查询次数取平均，再求两种策略的差。固定已训练的策略，在每类机制内按任务重采样 10,000 次，以配对差均值的第 2.5 和 97.5 百分位数为区间端点。五次拟合中，验证集均在近邻与 MLP 之间选中了近邻。与 Triangle 相比，近邻在已见机制上平均少查 $.18$ 次（$[-.10,.45]$）。在留出的 16 个互补三元组任务上，Triangle 平均查 $8.56$ 次，近邻查 $9.44$ 次。
 
-\clearpage
-\section{精确认证及必须查满十对的实例}\label{app:ten-witness}
-\paragraph{如何计算停止条件}
-对状态 $z$，记 $\phi(z)=((z_i)_{i=1}^5,(z_i z_j)_{i<j})$。固定投票规则 $g_w$，32 个点 $(\phi(z),g_w(z))$ 的凸包含有联合分布所能给出的全部矩和对应准确率。加上竖直向上的射线，即得该规则最低准确率函数的上图集。其下侧各面将最低准确率表示为有限个仿射函数的最大值。对全部 81 个无平票规则（按模型置换分为七类）再取最大，得到凸的分段仿射函数 $V_{\rm full}$。该函数在非空补全多面体上的最大值可在顶点取得。各面用有理数运算求出，式~\eqref{eq:query-stop} 可用已验证的界或顶点取值判定，需要进一步收紧 $V_Q(y)$ 的界时再解 moment LP。全部 $192\cdot2^{10}=196{,}608$ 个任务与查询子集组合均得到确定判定。独立的 LP 和凸包算法复核了 64 个测试任务的全信息值及 144 个选定的中间状态。
-
-\paragraph{一个具体输入}
-将正确性状态编号为 $k=\sum_{i=1}^5 2^{5-i}z_i$。赋予状态 $k$ 概率 $N_k/240$，其中
-\[
- \TenQueryAtomCounts
-\]
-五个边际的正确次数为 $(168,174,180,192,204)$。按表~\ref{tab:ten-witness} 的边顺序，成对正确次数为
-\[
- 240\mathbf q=(124,122,136,142,132,144,144,150,160,170).
-\]
-状态 $k$ 与 $31-k$ 互补，严格多数投票至多在其中一个状态上成功。因此在该分布上，任意权重的错误概率至少为 $\sum_{k=0}^{15}\min(N_k,N_{31-k})/240=36/240$。单选模型 5 在任一相容分布上都达到 $204/240=17/20$，故对该输入任何已查子集都有 $V_Q(y)=17/20$。
-
-\paragraph{为每条漏查边构造补全}
-设漏查的边为 $e=(i,j)$。将另外三位固定为 $u$，记分层后的 $2\times2$ 表中 $(z_i,z_j)=(a,b)$ 对应的计数为 $N_{ab,u}$。从两个对角格各减去 $\ell_u=\min(N_{00,u},N_{11,u})$，再向两个非对角格各加 $\ell_u$。所有计数仍非负。每层的总数、行和与列和都保持不变，所以五个边际和其余九个成对矩均不变，只有 $q_e$ 减少 $\sum_u\ell_u/240$。记补全为 $\mathbf q'$，相应共同错误概率为 $d'_{ij}$。三元组 $T$ 的多数票出错至少需要其中一对同时出错，因此在每个与 $\mathbf q'$ 相容的分布上，准确率至少为 $1-\sum_{\{i,j\}\subset T}d'_{ij}$。表~\ref{tab:ten-witness} 末行列出了该保证超过 $17/20$ 的幅度。
-
-\begin{table}[htbp]
+\begin{center}
+\begin{minipage}{\linewidth}
+ \makeatletter\def\@captype{figure}\makeatother
  \centering
- \caption{Ten feasible one-edge completions of the same input. Triple $125$ denotes $\{1,2,5\}$. The gain $\Delta_e=1-\sum_{\{i,j\}\subset T_e}d'_{ij}-17/20$ lower-bounds the gap left by omitting $e$.}
- \label{tab:ten-witness}
- \small\TenQueryWitnessTable
-\end{table}
-例如，漏查 $25$ 时，$240q_{25}$ 减少六。三元组 $245$ 的 $24,25,45$ 三对共同错误次数分别为 $18,0,14$，故可保证 $208/240$。最小提升也有 $4/240=1/60$，超过容差 $.01$。任意九对观测都不足以停止。由停止条件的单调性，更短的查询历史也都不足以停止。
+ \includegraphics[width=\linewidth]{task_b2/research_extension/figures/paired_query_savings.pdf}
+ \caption{Paired savings on the 64 test tasks. Positive values favor the neighbor over the training-optimal fixed order.}
+ \label{fig:paired-query-savings}
+\end{minipage}
+\end{center}

@@ -1,3 +1,5 @@
 *.pdf binary
 *.zip binary
+*.pptx binary
+*.docx binary
 submission/neurips_2026.sty -text

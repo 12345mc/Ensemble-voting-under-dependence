@@ -6,6 +6,7 @@ Each worker runs in its own process with the current Python interpreter.
 """
 from __future__ import annotations
 import argparse
+import csv
 import json
 import os
 from pathlib import Path
@@ -13,14 +14,38 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from fractions import Fraction
+from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def summarize_five_model_pilot():
+    """Aggregate the frozen pilot runs separately from the held-out test tasks."""
+    source = ROOT / "task_b2/research_extension/results/five_model_pilot.csv"
+    with source.open(encoding="utf-8", newline="") as records:
+        rows = list(csv.DictReader(records))
+    if len(rows) != 256 or len({row["task_id"] for row in rows}) != 256:
+        raise ValueError("Expected one pilot run for each of 256 distinct tasks")
+    print("Variable-marginal pilot                 Gain > .01     Median gain (pp)")
+    for family in ("F1", "F2", "F3", "F4"):
+        gains = [Fraction(row["gain"]) for row in rows if row["family"] == family]
+        if len(gains) != 64:
+            raise ValueError(f"Expected 64 pilot tasks in {family}")
+        above = sum(gain > Fraction(1, 100) for gain in gains)
+        print(f"{family:35s} {above:5d}/64 {float(100 * median(gains)):18.2f}")
+    zero = [row for row in rows if Fraction(row["gain"]) == 0]
+    all_ten = sum(int(row["queries"]) == 10 for row in zero)
+    unequal = sum(Fraction(row["nonuniform_gain"]) > 0 for row in rows)
+    print(f"Zero-gain tasks querying all ten pairs: {all_ten} of {len(zero)}.")
+    print(f"Tasks improving on the best odd-sized equal-weight subset: {unequal} of {len(rows)}.")
 
 
 def query_experiment():
     """Replay the two test protocols from frozen checkpoints without altering saved results."""
     from math import isclose
 
+    summarize_five_model_pilot()
     source = ROOT / "task_b2/research_extension/heldout_queries"
     print(run_child([str(source / "verify_ten_query_witness.py")]).strip())
     print(run_child([str(source / "verify_neighbor_example.py")]).strip())
@@ -48,7 +73,7 @@ def query_experiment():
         run_child([str(source / "compare_families.py"), str(target)])
         new = json.loads((target / "results.json").read_text(encoding="utf8"))
         held = json.loads((target / "leave_family_out/summary.json").read_text(encoding="utf8"))
-        print("Mean queries                            New instance   Held-out family")
+        print("Mean queries                        Familiar families   Held-out family")
         for method in ("Neighbor", "Double DQN", "Triangle", "Fixed (train)", "Fixed (test oracle)"):
             print(f"{method:36s} {new['methods'][method]['mean']:11.4f} {held['methods'][method]:16.4f}")
         print(f"Test inputs requiring ten queries: {new['unavoidable_ten']} of {new['n_test']}.")
@@ -148,9 +173,16 @@ def run_child(arguments, log_name=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("smoke", "full", "queries"), default="smoke")
+    parser.add_argument("--mode", choices=("smoke", "full", "queries", "frozen-five", "transfer-seven"), default="smoke")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.mode in ("frozen-five", "transfer-seven"):
+        from graph_query_results import frozen_five, transfer_seven
+        if args.mode == "frozen-five":
+            frozen_five()
+        else:
+            transfer_seven()
+        return
     if args.mode == "queries":
         query_experiment()
         return

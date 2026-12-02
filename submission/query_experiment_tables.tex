@@ -1,4 +1,12 @@
 % Shared numerical tables for the English paper and its Chinese edition.
+% A gain of .01 is one percentage point in guaranteed accuracy.
+\newcommand{\PilotGainTable}{%
+ \begin{tabular}{@{}lrrrr@{}}\toprule
+ & Nested & Random & Complementary triple & Grouped\\ \midrule
+ Tasks with gain $>.01$ & 15 & 62 & 64 & 19\\
+ Median gain & 0 & 6.67 & 11.25 & 0\\ \bottomrule
+ \end{tabular}}
+
 \newcommand{\HeldoutQueryTable}{%
  \begin{tabular}{@{}lrr@{}}\toprule
  Query policy & Familiar families & Held-out family\\ \midrule
@@ -22,3 +30,10 @@
  (N_0,\ldots,N_{15})&=(0,3,0,6,0,7,1,5,0,3,2,0,2,1,5,37),\\
  (N_{16},\ldots,N_{31})&=(1,5,1,2,0,2,3,30,5,1,7,24,6,12,3,66).
  \end{aligned}}
+
+\newcommand{\PlanningCostTable}{%
+ \begin{tabular}{@{}lrrr@{}}\toprule
+ Policy & Mean queries & Median simulator calls & Median time\\ \midrule
+ Expected1 (one step) & 8.814 & 338 & 81.5 s\\
+ Lookahead2 (two steps) & 8.671 & 13,477 & 41.8 min\\ \bottomrule
+ \end{tabular}}

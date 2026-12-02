@@ -1,0 +1,68 @@
+\section{等权多数票的证明与算例}
+\subsection{不同边际下的下界达到构造}\label{app:marginal-attainment}
+沿用第~\ref{sec:marginals} 节的边际排序，记式~\eqref{eq:unequal} 的下界为 $\alpha$。以下构造一个具有指定边际且多数票准确率恰为 $\alpha$ 的联合分布。
+
+\textbf{分配概率质量。} 当 $0<\alpha<1$ 时，先抽取分支 $B$，使 $\Pr(B=+)=\alpha$、$\Pr(B=-)=1-\alpha$。将模型 $i$ 正确的概率质量中的 $\min(p_i,\alpha)$ 分配给 $+$ 分支，余量 $(p_i-\alpha)_+=\max(p_i-\alpha,0)$ 分配给 $-$ 分支。上述联合概率分别除以所在分支的概率，得到条件准确率 $v_i^\pm=\Pr(Z_i=1\mid B=\pm)$ 和边际分解
+\begin{equation}
+ v_i^+=\frac{\min(p_i,\alpha)}{\alpha},\qquad
+ v_i^-=\frac{(p_i-\alpha)_+}{1-\alpha},\qquad
+ \alpha v_i^++(1-\alpha)v_i^-=p_i .
+ \label{eq:split}
+\end{equation}
+
+\textbf{正分支必胜。} 取使式~\eqref{eq:unequal} 中比值最大的 $j_*$。若 $j_*=m$，分母为 $m-m+1=1$。由 $P_{m-1}\le m-1$ 得 $\alpha=(P_m-m+1)/1=P_m-(m-1)\le p_{(m)}$。若 $j_*>m$，最大化前缀及其前一个前缀满足
+\[
+ P_{j_*}-(m-1)=(j_*-m+1)\alpha,\qquad
+ P_{j_*-1}-(m-1)\le(j_*-m)\alpha .
+\]
+两式相减得 $p_{(j_*)}\ge\alpha$。两种情形下，排序靠前的 $j_*\ge m$ 个模型的边际准确率均至少为 $\alpha$，故对应的 $v_i^+=1$。在正分支中按各自均值 $v_i^+$ 独立抽取 Bernoulli 指标，即可保证每次至少有 $m$ 票正确。
+
+\textbf{负分支必输。} 记该分支的平均正确票数为 $\mu=\sum_i v_i^-$，令 $J=\{i:p_i>\alpha\}$、$j=|J|$。只有 $J$ 中模型的条件准确率为正。若 $j<m$，则 $\mu\le j$，因而至多为 $m-1$。否则，$J$ 内每个边际均大于集合外的任意边际，所以它们恰好构成排序后的前 $j$ 项，$\sum_{i\in J}p_i=P_j$。由式~\eqref{eq:unequal} 得 $P_j\le m-1+(j-m+1)\alpha$，故
+\[
+ \mu=\frac{P_j-j\alpha}{1-\alpha}\le
+ \frac{(m-1)(1-\alpha)}{1-\alpha}=m-1 .
+\]
+还需让每次抽样的票数都满足这个上限。将 $[0,\mu)$ 依次划分为半开区间 $I_i$，各段长度为 $v_i^-$。在负分支内，从 $[0,1)$ 均匀抽取 $U$，并用 $Z_i$ 记录格点集 $U+\mathbb Z$ 落入 $I_i$ 的点数。每个区间长至多为 1，因此点数只能为 0 或 1。模型的条件正确概率为
+\[
+ \Pr(Z_i=1\mid B=-)=\sum_{k\in\mathbb Z}\int_0^1\mathbf1\{u+k\in I_i\}\,du
+ =\int_{\mathbb R}\mathbf1\{t\in I_i\}\,dt=v_i^- ,
+\]
+这些积分可合并，因为区间 $[k,k+1)$ 划分了实数轴。所得积分就是 $I_i$ 的长度。整个 $[0,\mu)$ 内的格点数满足 $\lceil\mu-U\rceil\le\lceil\mu\rceil\le m-1$。因此仅正分支获胜，$A=\alpha$。由式~\eqref{eq:split}，混合后每个模型的边际也恰好恢复为原值。
+
+\textbf{端点与上界。} 若 $\alpha=0$，取前缀 $j=K$ 即得 $\sum_i p_i\le m-1$，在上述格点构造中改用长度 $p_i$ 即可。若 $\alpha=1$，某个最大化前缀满足 $P_{j_*}=j_*$，故至少 $m$ 个模型的边际准确率为 1。当 $K$ 为奇数，对所有票取补恰好交换胜负，边际变为 $\mathbf1-\mathbf p$，从而得到式~\eqref{eq:unequal} 的上界。
+
+\clearpage
+\subsection{有限模型算例}\label{app:finite-counts}
+\paragraph{边际差异如何影响下界}
+$(.75,.75,.75)$ 与 $(.85,.85,.55)$ 的平均准确率均为 $.75$。前者的 $A_-=.625$。后者中，最强两票同时正确的概率至少为 $.85+.85-1=.70$。在式~\eqref{eq:unequal} 中，$j=2$ 给出 $.70$，$j=3$ 给出 $.625$，因此 $.70$ 就是可达下界。
+
+\paragraph{成对矩的联合可行性}
+取 $p=.5$、$\rho=-.4$，每一对单独看都有合法分布。但共同成对矩 $q=.15$ 低于式~\eqref{eq:q-range} 的 $q_{\min}=1/6$，所以三对不能同时实现。
+
+\paragraph{从三个模型到五个模型的下界下降}
+取 $p=.7$、$q=.49$，表~\ref{tab:three-joint} 给出 $K=3$ 时的最小准确率 $.73$。当 $K=5$ 时，让 $S$ 取 $2,4,5$ 的概率分别为 $.30,.60,.10$。此时 $\mathbb E[S]=3.5$、$\mathbb E[S(S-1)]=9.8$，满足式~\eqref{eq:count-lp}。多数票仅在 $S=2$ 时输，故 $A=.70$。
+
+要验证它确是最小值，注意当 $s=0,1,2$ 时，$(s-4)(s-5)$ 至少为六，而在其余可能票数上也非负。因此，对任一可行分布都有
+\[
+ \Pr(S\le2)\le \frac{\mathbb E[(S-4)(S-5)]}{6}
+ =\frac{\mathbb E[S(S-1)]-8\mathbb E[S]+20}{6}=.30 .
+\]
+上面的票数分布恰好达到这个错误率上界。
+
+\subsection{七个模型在不同信息下的准确率}\label{app:seven-marginals}
+设 $p_i=.55+.05(i-1)$，$i=1,\ldots,7$。以概率 $.65$ 按这些边际独立取样，其余情形令各票共用一个在 $[0,1)$ 上均匀分布的 $U$，取 $Z_i=\mathbf1\{U<p_i\}$。因此 $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$。对同一多数票规则，moment LP 给出以下区间（端点保留至多六位小数）。
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Known pair moments & Lower accuracy & Upper accuracy\\
+\midrule
+None & .475 & 1\\
+Six adjacent pairs $(i,i+1)$ & .497667 & 1\\
+All 21 pairs & .549958 & .931\\
+\bottomrule
+\end{tabular}
+\end{center}
+给定上述完整联合分布，独立分支中 $\Pr(S\ge4)=.880275$。在共享分支中，至少四票正确等价于 $U$ 低于第四大的边际 $.70$。按分支概率加权得
+\[
+ A=.65(.880275)+.35(.70)=.81717875 .
+\]

@@ -1,0 +1,256 @@
+\section{认证差距的数学计算与结构化查询策略验证}\label{app:variable-pilot}
+\subsection{最优鲁棒投票规则的有限表示}\label{app:gap-rules}
+令 $B_Q$ 的各行分别为 $1$、各 $z_i$ 及 $ij\in Q$ 的 $z_i z_j$，列按 $z\in\{0,1\}^K$ 编号。矩约束的右端向量为 $\mathbf m_Q=(1,\mathbf p,y)$。可行的 $x$ 与相容联合分布一一对应。非负归一化权重的严格多数规则为 $g_w(z)=\mathbf1\{w^\top z>1/2\}$，只产生有限个 payoff 向量。全部严格胜局的得分余量在有限状态上有正的最小值，故向单纯形相对内部作足够小的扰动可保留所有严格胜局，再避开有限个平票超平面 $w^\top z=1/2$ 即得 tie-free 权重。新规则逐状态支配原规则，因此只需在各 tie-free 规则的代表中优化最坏保证。
+
+五模型共有五个 singleton 规则（一个权重过半）。其余规则中单模型均不能获胜，任意四模型子集均获胜，三模型子集的胜负由互补模型对的胜负决定。因此获胜边图完全决定规则。任意两条获胜边必须相交，否则两对权重之和超过 1。两两相交的边族为空、star 或 triangle：若含 $ab,ac$ 及一条不经过 $a$ 的边，则该边只能为 $bc$，任何新增边也必须与这三条边相交。下表列出的正整数权重总和均为奇数，归一化后无平票；重标号可实现全部相应图。
+\begin{table}[!htb]\centering\small
+\caption{Complete tie-free rule enumeration for five labeled classifiers.}\label{tab:gap-rules}
+\begin{tabular}{@{}lcr@{}}\toprule
+Rule class & Integer representative & Count\\\midrule
+Singleton & $(5,1,1,1,1)$ & 5\\
+No winning pair & $(1,1,1,1,1)$ & 1\\
+One winning pair & $(3,3,1,1,1)$ & 10\\
+Two-edge star & $(5,3,3,1,1)$ & 30\\
+Three-edge star & $(4,2,2,2,1)$ & 20\\
+Four-edge star & $(3,1,1,1,1)$ & 5\\
+Triangle & $(3,3,3,1,1)$ & 10\\\midrule
+Total &&81\\\bottomrule
+\end{tabular}
+\end{table}
+对每个代表求解原始与对偶 LP：
+\begin{equation}
+ L_{\mathcal P_Q(y)}(w)=\min_{x\ge0,\ B_Qx=\mathbf m_Q}g_w^\top x
+ =\max_{B_Q^\top\lambda\le g_w}\mathbf m_Q^\top\lambda .\label{eq:gap-primal-dual}
+\end{equation}
+对偶乘子符号不受限。非空紧原始可行集保证有限最优值可达，并满足强对偶。可行有理数原始解和对偶解的目标相等即认证内层最优值；比较全部 81 个值即得 $V_Q$。附录~\ref{app:gap-info} 的五模型 star 算例保证为 $37/38$，严格高于最佳奇数等权子集的 $18/19$，因此只枚举等权子集会改变原问题。
+
+\clearpage
+\subsection{补全值的精确计算}\label{app:gap-exact}
+\paragraph{凸性与顶点最优性。} 对完整矩 $\mathbf m_{\mathcal E}(\mathbf q)=(1,\mathbf p,\mathbf q)$，式~\eqref{eq:gap-primal-dual} 中对偶可行域固定，最优值是关于 $\mathbf q$ 的仿射函数逐点最大值，因此为凸函数。该函数的上图是有限维多面体的投影（附录~\ref{app:ten-witness} 中矩--payoff 点的凸包加上向上射线），因而是分段仿射函数。对有限规则取最大值后，$V_{\rm full}$ 仍凸且分段仿射。令 $H_{\mathcal E}$ 为 $B_{\mathcal E}$ 中对应成对矩的行，则 $\mathcal C_Q(y)=H_{\mathcal E}\mathcal P_Q(y)$ 是非空紧多面体。任意补全 $\mathbf q=\sum_j\alpha_j\mathbf q^{(j)}$ 均为其顶点的凸组合，故
+\[
+ V_{\rm full}(\mathbf q)\le\sum_j\alpha_j V_{\rm full}(\mathbf q^{(j)})\le\max_j V_{\rm full}(\mathbf q^{(j)}).
+\]
+每个顶点本身可行，因此对补全取最大值时上界可达：
+\begin{equation}
+ U_Q(y)=\max_{\mathbf q\in\operatorname{vert}(\mathcal C_Q(y))}\max_{w\in\mathcal W_K}
+ L_{\mathcal P_{\mathcal E}(\mathbf q)}(w),\qquad \Gamma_Q=U_Q-V_Q.
+\end{equation}
+也可枚举 $\mathcal P_Q(y)$ 的全部顶点再投影，每个投影多面体顶点都有一个原多面体顶点作为原像。该算法有限，但顶点数可能很大。查全后补全集合为单点，$\Gamma_Q=0$。
+
+\paragraph{仅有一个自由未知矩。} 若除 $e=ij$ 外的所有成对矩均已固定（包括由已有约束唯一确定的矩），求解
+\[
+ q_e^- = \min_{x\in\mathcal P_Q(y)}\sum_z z_i z_jx_z,\qquad
+ q_e^+ = \max_{x\in\mathcal P_Q(y)}\sum_z z_i z_jx_z.
+\]
+混合两个端点的达到分布即可实现区间内的任意值，故可行区间精确。由顶点最优性，
+\[
+ U_Q=\max\{V_{\rm full}(\mathbf q^-),V_{\rm full}(\mathbf q^+)\},\qquad
+ \Gamma_Q=\max\{V_{\rm full}(\mathbf q^-),V_{\rm full}(\mathbf q^+)\}-V_Q.
+\]
+多条未查边中只有一条自由变化时同样成立，无需数值网格。
+\begin{table}[!htb]\centering\small
+\caption{Exact one-missing-pair computations: $\mathbf p=(.60,.65,.70,.75,.80)$; other pairs return $q_{ij}=p_ip_j$.}\label{tab:gap-examples}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Missing $12$ & Missing $45$\\\midrule
+Feasible interval &$[.25,.60]$&$[.55,.75]$\\
+$V_Q$ &.815&.800\\
+$V_{\rm full}(\mathbf q^-)$&.850&.865\\
+$V_{\rm full}(\mathbf q^+)$&.815&.800\\
+$U_Q$&.850&.865\\
+$\Gamma_Q$&.035&.065\\
+Optimistic upper bound (floating point)&.99375&.99375\\\bottomrule
+\end{tabular}
+\end{table}
+求解记录~\cite{cert-design} 核验了两组端点 LP 的有理数原始--对偶证书及每组三个矩输入的全部规则下界证书；最后一行乐观界为浮点诊断值。附录~\ref{app:ten-witness} 另给出 192 个固定边际任务的有理数凸包计算，对全部 $2^{10}$ 个查询子集完成 196,608 个精确阈值判定，并独立复核 64 个完整最优值与 144 个部分历史判定。该验证针对停止阈值，未逐一记录所有差距的精确数值。
+
+\clearpage
+\subsection{基于互补条件的认证优化}\label{app:gap-cert}
+\paragraph{乐观界与等价优化。} 令 $U_w=\max_{\mathbf q\in\mathcal C_Q(y)}L_{\mathcal P_{\mathcal E}(\mathbf q)}(w)$。完整矩问题的每个可行分布也满足部分矩约束，因此
+\[
+ U_Q=\max_{w\in\mathcal W_K}U_w\le \max_{w\in\mathcal W_K}\max_{x\in\mathcal P_Q(y)}g_w^\top x.
+\]
+右侧最大化实际准确率而非完整信息下的最坏保证，即使查全也可能大于 $U_Q$。例如表~\ref{tab:gap-examples} 的第一例在容差 .04 时已经可以精确停止，简单乐观界仍不足以认证。由强对偶，每条规则的 $U_w$ 等价于
+\begin{equation}
+\begin{aligned}
+ \max_{x,\lambda}\quad &g_w^\top x\\
+ \text{s.t.}\quad &x\ge0,\quad B_Qx=\mathbf m_Q,\\
+ &B_{\mathcal E}^\top\lambda\le g_w,\\
+ &x_z\bigl(g_w(z)-(B_{\mathcal E}^\top\lambda)_z\bigr)=0\quad\forall z.
+\end{aligned}\label{eq:gap-complementarity}
+\end{equation}
+任意可行 $(x,\lambda)$ 决定相容的完整矩 $B_{\mathcal E}x$。对互补乘积求和得 $g_w^\top x=\lambda^\top B_{\mathcal E}x$，故两者正是该补全下的原始及对偶最优解。反过来，任意合法补全的最优原始解及对偶解均满足上述条件。因此两种最大化等价，无需预设对偶乘子的大小上限。
+
+\paragraph{有限析取搜索。} 每个状态对应原始坐标为零或对偶约束为紧的析取。设节点中 $I$ 为已固定为零的状态集合，$J$ 为已固定紧约束的状态集合。实际阈值搜索使用两个 LP：
+\[
+\begin{aligned}
+ M_I&=\max\{g_w^\top x:x\in\mathcal P_Q(y),\ x_z=0\ (z\in I)\},\\
+ D_J(x)&=\max\{(B_{\mathcal E}x)^\top\lambda:B_{\mathcal E}^\top\lambda\le g_w,
+ (B_{\mathcal E}^\top\lambda)_z=g_w(z)\ (z\in J)\}.
+\end{aligned}
+\]
+该节点任意互补可行解的目标至多为 $M_I$。记阈值 $h=L+\varepsilon$。若原始或受限对偶不可行已经得到证明，或 $M_I\le h$，即可剪枝。否则取最大化原始解 $x$，再求受限对偶。若存在可行对偶目标 $>h$，则它构成补全见证：该完整矩合法，且由弱对偶可知对应规则的最坏保证大于 $h$。若两 LP 可行而无此见证，则至少有一个互补乘积为正，否则互补解的目标为 $M_I>h$。对该状态分为两个子节点：
+\begin{center}
+\fbox{$x_z=0$}\quad 或 \quad\fbox{$(B_{\mathcal E}^\top\lambda)_z=g_w(z)$}。
+\end{center}
+两个分支覆盖整个析取，且固定至少一个此前未固定的状态。深度至多为 $2^K$（五模型为 32）。在 LP 证书严格核验且搜索不受预算限制时，完整证明树排除所有规则或找到见证，因而精确判定阈值，无需求出完整数值最优解。最坏节点数随状态数指数增长。
+
+\paragraph{预算受限认证。} 求解器先核验有限规则的当前最优保证，再判断查全、单位上界及可用的端点法。其余历史先算各规则乐观界、尝试相容 LP 补全，再对未排除规则搜索。LP 的可行性、上下界及不可行证明均经有理数核验。见证只使用公开矩。给定返回权重的可靠保证 $L$ 与 $U_Q\le\overline U$，
+\[
+ U_Q-V_Q\le\overline U-L\le\varepsilon
+\]
+即可停止（PASS）。存在保证大于 $L+\varepsilon$ 的补全时为 CONTINUE（当 $L=V_Q$ 时即证明精确差距超出容差）；UNRESOLVED 表示预算耗尽。后两种均继续查询。一般五模型取容差 .01、16 个搜索节点（不含初始规则 LP）及四个候选见证，先验仅用于选边。实现与证书核对见文献~\cite{cert-design}。
+
+\clearpage
+\subsection{依赖结构与信息价值}\label{app:gap-info}
+一个任务是一组正确性指标的联合分布。以 120 个等概率原子生成五模型任务，从 $\{.700,.725,\ldots,.850\}$ 中指定五个边际，第 $i$ 列恰有 $120(1-p_i)$ 个错误。设 $Z_{mi}$ 为第 $m$ 个原子上模型 $i$ 的正确性，则
+\[
+ x_z=\frac1{120}\sum_{m=1}^{120}\mathbf1\{Z_{m\cdot}=z\},\qquad
+ p_i=\frac1{120}\sum_m Z_{mi},\qquad q_{ij}=\frac1{120}\sum_m Z_{mi}Z_{mj}.
+\]
+四类机制用于安排各列错误：F1 按同一随机顺序截取不同长度的前缀，F2 各列独立抽取固定数量的错误行，F3 随机选三个模型使初始错误集合互斥、其余两列分别抽样，F4 将模型分成两组、组内共用错误顺序。对 F1、F3 和 F4，从 0、3、12、30 中抽取每列交换次数，每次互换一条正确行与一条错误行，保持边际不变。生成时随机排列模型编号，并对等边际模型重标号后的完整矩去重，各分割共用去重集合。策略不能访问家族标签和未观测矩。
+\begin{table}[!htb]\centering\small
+\caption{General five-classifier task banks. Each training or ID profile contains 32 tasks, eight per family.}\label{tab:five-splits}
+\begin{tabular}{@{}lrl@{}}\toprule
+Bank & Tasks & Construction\\\midrule
+Training &1536&48 marginal profiles\\
+Validation &384&12 separate profiles\\
+ID (primary) &384&12 further profiles, same generator\\
+Conditional &384&12 training profiles, new dependence\\
+Shifted &256&One marginal $7/8$; F1,F2,F3,F3,F4,F4 cycle\\
+External &20&Two data sources, ten splits each\\\bottomrule
+\end{tabular}
+\end{table}
+另有 256 个先导任务用于表~\ref{tab:pilot-triple-gain} 中的信息价值分析。记 $V_{\rm odd}$ 为全部奇数等权子集中的最佳保证，则
+\[
+ \Delta V=V_{\rm full}-p_\star=(V_{\rm odd}-p_\star)+(V_{\rm full}-V_{\rm odd}),\qquad p_\star\le V_{\rm odd}\le V_{\rm full}.
+\]
+先导集中第二项均为零，特定结构的 16 个压力任务中有 7 个为正~\cite{query-pilot}。已有星形算例中，全体等权、最佳奇数等权子集与最优加权保证分别为 $15/19,18/19,37/38$。子集结构具有经验价值，而一般保证需要完整权重空间。即使 $\Delta V=0$，部分历史仍可能容许增益较大的补全，因此仍需查询以取得证书。
+
+\clearpage
+\subsection{基于结构的非学习策略与前瞻代价}\label{app:planning-cost}
+固定边际下采用精确认证的近邻、Triangle、MLP 与固定顺序比较见附录~\ref{app:five-eval}。对未查边 $e$，Triangle 的评分为
+\[
+ s(e)=\max_{T:e\in\mathcal E_T}\frac{(1-b_T^--V_Q)_+}{|\mathcal E_T\setminus Q|}.
+\]
+单模型保证已经不超过 $V_Q$，因而不会提供正的潜在增益。同分时比较两端边际之和，再随机选择；所有评分非正时均匀选择合法边。表~\ref{tab:triple-policy} 遍历隐藏三元组的十个位置。早期 Graph DQN 在 4,000、8,000 次训练交互下（种子 11，$\varepsilon=.01$）的均值为 $6.6$、$5.2$，训练与评价共享有限支持集~\cite{graph-query-dev,query-pilot}。
+
+一般任务中，Random 均匀选边，Fixed 按边际排序，Strong-3 优先最强三元组，VWQ 针对固定票的区间宽度，Product-myopic 以乘积矩作为假想回答，Expected1 与 Lookahead2 分别考虑一层和两层后继。八种策略使用同一保守认证器。在计划的 384 个任务、6,528 个回合中，因前瞻计算耗时而停止时已完成 2,817 回合，八种策略共同完成 161 个任务（F1--F4 分别为 44、43、39、35 个）。Random 每任务平均十次，其余策略各一次。
+\begin{table}[!htb]\centering\small
+\caption{Non-learning policies on the common 161-task validation subset.}\label{tab:nonrl-common}
+\begin{tabular}{@{}lrlr@{}}\toprule
+Policy & Mean & Policy & Mean\\\midrule
+Random&9.139&VWQ&9.137\\
+Fixed&8.950&Product-myopic&8.957\\
+Strong-3&8.963&Expected1&8.814\\
+Triangle&8.820&Lookahead2&8.671\\\bottomrule
+\end{tabular}
+\end{table}
+Lookahead2 相比 Expected1 共少查 23 次，27 个任务改善、126 个持平、8 个增加；假想后继调用中位数由 338 增至 13,477，实际耗时中位数由 81.5 秒增至 41.8 分钟。耗时受原并发调度和缓存影响。减少测量可能增加内部计算。该共同子集未覆盖整个验证库，也不能与正式图策略的独立测试均值直接作排名比较。
+
+\clearpage
+\subsection{数学结构驱动的图学习}\label{app:gap-graph}
+策略的公开历史为 $\eta=(\mathbf p,Q,y)$，合法动作集合为 $\mathcal E\setminus Q$。单位查询奖励为 $-1$、折扣为一，回合回报为 $-\tau$。策略不决定停止。一般任务由独立认证器返回权重的已证保证 $L$ 及可用的 $U_Q$ 上界 $\overline U$；$\overline U-L\le .01$ 足以保证式~\eqref{eq:query-stop}。每状态最多搜索 16 个节点、尝试 4 个候选见证，未决时继续查询。附录~\ref{app:ten-witness} 给出精确停止判据，有限预算可能使实际证书晚于精确停止时刻。
+
+记未查共同错误概率的 Fr\'echet 下上界为 $\ell_{ij}=(r_i+r_j-1)_+$、$u_{ij}=\min(r_i,r_j)$。网络的公开输入如下。
+\begin{table}[!htb]\centering\small
+\caption{Input channels of the revised graph policy. Missing quantities have explicit presence indicators.}\label{tab:graph-features}
+\begin{tabular}{@{}lp{.72\linewidth}@{}}\toprule
+Channel & Features\\\midrule
+Node (1)&$p_i$\\
+Edge (5)&Measured flag, measured $d_{ij}$, $\ell_{ij}$, $u_{ij}$, $d_{ij}/u_{ij}$ (zero placeholder when undefined)\\
+Triple (6)&Measured fraction, sum of measured errors, sums of lower and upper bounds on missing edges, optimistic local accuracy bound, excess over current guarantee\\
+Global (13)&Best marginal, current guarantee, measured fraction, tolerance, bounds on $U_Q$ and presence flags, upper gap and bound span, three certificate statuses\\\bottomrule
+\end{tabular}
+\end{table}
+实际网络的三元组特征区别于 Triangle 使用的内部矩鲁棒保证界。令已查边的 $u_e^{(Q)}=d_e$，未查边的 $u_e^{(Q)}=u_e$。三元组多数票准确率为 $1-\sum_{e\in\mathcal E_T}d_e+2\Pr(\text{三票全错})$，全错概率至多为 $\min_{e\in\mathcal E_T}u_e^{(Q)}$，故代码中的乐观特征为
+\[
+ a_T^+=\max\left\{\max_{i\in T}p_i,\ 1-\left(b_T^--2\min_{e\in\mathcal E_T}u_e^{(Q)}\right)_+\right\}.
+\]
+第六个三元组特征为 $(a_T^+-L)_+$。该局部可达准确率上界仅用于动作评分，不能作为全体集成的认证上界。各特征的定义见文献~\cite{graph-frozen}。
+
+记边和三元组原始特征为 $v_{ij},t_T$。各输入编码层为线性层加 ReLU，宽度 32。初始节点、边表示与两轮共享消息为
+\begin{align*}
+ h_i^{(0)}&=\phi_v(p_i),& b_{ij}&=\phi_e(v_{ij})+\frac1{K-2}\sum_{T\supset\{i,j\}}\phi_\triangle(t_T),\\
+ m_i^{(l)}&=\frac1{K-1}\sum_{j\ne i}\psi_l([h_i^{(l)},h_j^{(l)},b_{ij}]),&
+ h_i^{(l+1)}&=h_i^{(l)}+\xi_l([h_i^{(l)},m_i^{(l)}]).
+\end{align*}
+方括号表示向量拼接。令 $h_i=h_i^{(2)}$，全局特征为 $g$，共享的边评分为
+\[
+ c=\phi_g([K^{-1}\textstyle\sum_i h_i,g]),\qquad Q_\theta(\eta,ij)=f_\theta([h_i+h_j,|h_i-h_j|,b_{ij},c]).
+\]
+评分头有 128 个 ReLU 隐藏单元，总参数量为 28,961，与 $K$ 无关。精确运算时重标号使边分数相应置换；确定性同分处理仍可能依赖边序。
+
+\paragraph{学习目标} 令 $k=\min(3,\tau-t)$，$\eta'$ 为该段查询后的公开历史。三步 Double DQN 的目标和损失为
+\[
+\begin{gathered}
+ Y_t=\begin{cases}-k,&\eta'\text{ terminal},\\
+ -k+Q_{\bar\theta}(\eta',\arg\max_{a\notin Q'}Q_\theta(\eta',a)),&\text{otherwise},\end{cases}
+ \\[2pt] \mathcal L=\frac1{128}\sum_{b=1}^{128}\operatorname{Huber}_1(Q_\theta(\eta_b,a_b)-Y_b).
+\end{gathered}
+\]
+目标使用实际行为轨迹中的连续回报。AdamW 学习率为 $3\cdot10^{-4}$，权重衰减 $10^{-5}$，梯度范数裁剪为 10，每 500 次更新同步目标网络。探索、贪心选择及后继估值均排除已查边。
+
+\clearpage
+\subsubsection{训练、消融与检查点选择}
+正式五个种子（11、22、33、44、55）先使用 2,048 个离线可达锚点（64 个训练任务，每个 32 个）。一步、两步和三步训练行分别为 360、341 和 1,347 个，其中 1,008 个后继已终止。初始 10,000 次更新每批均匀无放回取 128 行。在线覆盖 epoch 中，按家族和边际组合分层打乱，遍历全部 1,536 个任务一次。每波至多采集 128 个完整回合，使用同一网络快照，探索率为 $1-.95\min(1,q/3000)$，$q$ 为波开始时累计在线查询数。1,000 次查询预热后，每批混合 64 个离线行与 64 个在线行；预算 $q$ 对应的累计混合更新数为
+\[
+ M(q)=\min\left(20000,\left\lfloor\frac{20000\max(q-1000,0)}{29000}\right\rfloor\right).
+\]
+每种子最终更新 30,000 次，在 6,000、15,000、30,000 次在线查询档位遍历 384 个验证任务，按验证成本选权重并冻结。种子 11 的两个完整 epoch 与最后部分分别完成 1,536、1,536、301 个回合，新增 13,737、13,587、2,677 次查询，体现回合、查询、梯度更新三种计数的区别。五种子共完成 16,906 个训练回合、150,014 次在线查询，均覆盖全部训练任务。
+\begin{table}[!htb]\centering\small
+\caption{Mean validation queries on the same development tasks. Rows 1--4 show successive changes to the model or training target.}\label{tab:graph-ablation}
+\begin{tabular}{@{}lr@{}}\toprule
+Configuration & Mean queries\\\midrule
+One-step graph baseline & 9.159\\
+Add certificate features & 9.091\\
+Extend targets to three steps & 9.073\\
+Add shared triangle encoding & 8.995\\\midrule
+Triangle model with reward shaping & 9.020\\
+Smaller MLP in place of the graph & 9.251\\\bottomrule
+\end{tabular}
+\end{table}
+两个开发种子对各候选共用离线数据，每次训练 10,000 次更新。三元组编码的条件改善为 $.078$ 次，奖励塑形未进一步改善；MLP 有 13,066 个参数，同时改变了模型容量。覆盖方式与混合回放由另行开发实验选定，后者复用已有轨迹以降低新增在线交互。这些结果用于模型选型，不能相加分解正式留出效应。
+\begin{table}[!htb]\centering\small
+\caption{Formal validation learning curve (five seeds). The first point follows offline pretraining and 6,000 online queries.}\label{tab:five-learning}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Online queries & Total updates & Mean & Seed SD\\\midrule
+6000&13448&8.949&.051\\
+15000&19655&8.939&.030\\
+30000&30000&8.902&.031\\\bottomrule
+\end{tabular}
+\end{table}
+种子 22 选择首档，其余四个选择末档，入选权重平均验证成本为 8.897。历史图策略在验证库中的初始与选型后均值为 9.248 和 9.136~\cite{query-pilot}。正式冻结比较使用相同任务与认证器。
+
+\clearpage
+\subsection{独立验证与数学解释}
+设 $C_{ts}^{\rm old},C_{ts}^{\rm new}$ 为任务 $t$、匹配种子 $s$ 的成本，按测试先验 $\nu$ 估计配对节省：
+\[
+ \widehat\Delta=\sum_t\nu_t\frac15\sum_{s=1}^{5}(C_{ts}^{\rm old}-C_{ts}^{\rm new}).
+\]
+三个合成测试的 95\% 区间以边际组合为簇，保留簇内任务和种子配对，有放回重抽样 2,000 次。主测试有 12 个簇。区间反映固定已拟合策略时任务构成的变动，种子间波动另行报告。全部 10,440 个评价回合获证，共核验分割内 64,500 个不同状态。
+\begin{table}[!htb]\centering\small
+\caption{Mean measurements per episode. Positive savings favor the revised policy.}\label{tab:graph-frozen}
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+Split & Tasks & Legacy & Revised & Saving & 95\% interval\\\midrule
+In-distribution &384&9.138&8.847&.291&[.195,.402]\\
+Conditional &384&9.3125&9.032&.281&[.227,.333]\\
+Shifted &256&8.728&8.484&.244&[.144,.354]\\
+External &20&7.770&7.550&.220&Descriptive\\\bottomrule
+\end{tabular}
+\end{table}
+主测试 1,920 对回合共少查 559 次，相对节省 3.19\%；全查由 1,097 降至 892 个（57.14\% 至 46.46\%）。按任务取种子均值，149 个改善、198 个持平、37 个增加，两策略第 95 百分位均为十问。五种子的节省分别为 $.240,.266,.310,.359,.281$。
+\begin{table}[!htb]\centering\small
+\caption{Family-level comparison across separate pilot and frozen task banks. Median gain is in percentage points; savings are queries.}\label{tab:family-savings}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mechanism & Pilot median gain & ID saving & Shifted saving\\\midrule
+F1 Nested &0&.050&-.088\\
+F2 Random &6.67&.094&-.014\\
+F3 Complementary triple &11.25&.621&.451\\
+F4 Grouped &0&.400&.333\\\bottomrule
+\end{tabular}
+\end{table}
+收益主要来自 F3 与 F4。第~\ref{sec:query-weights} 节的认证差距分解说明，排除有利补全也可能产生查询价值。先导与正式测试任务库不同，故这些数据用于家族层面的比较，尚未识别逐任务相关性或学习效应的因果分解。
+
+\paragraph{外部经验联合分布} German Credit（1,000 行）与 Wisconsin Diagnostic（569 行）分别进行十次分层 70/30 划分。在训练部分拟合逻辑回归、决策树、随机森林、极端随机树和 SVM，用同一批留出行上的正确性向量构造经验联合分布。两个数据源的旧/新均值分别为 9.00/9.00、6.54/6.10。认证适用于经验分布，重复划分共享原数据。
+
+\paragraph{数值敏感性} 固定批形状重放 640 个回合，动作、成本和证书引用均一致。改用单回合推理重放整个 ID 测试，有 1,009 条轨迹、90 项成本改变，全部仍获证；旧/新均值为 9.142/8.855，节省 .287，区间 [.187,.399]。近并列动作可改变个体轨迹，整体比较保持一致。训练与评价记录见文献~\cite{graph-frozen,query-pilot}。

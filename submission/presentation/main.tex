@@ -1,0 +1,139 @@
+% Main talk. The backup slides follow in the same projected PDF.
+\vspace*{17mm}
+\rule{\linewidth}{1.6pt}\par\vspace{2pt}
+{\fontsize{30}{34}\selectfont\bfseries Ensemble Voting under Dependence\par}
+{\fontsize{21}{25}\selectfont Sharp Accuracy Bounds and the Cost of Pair Queries\par}
+\vspace{2pt}\rule{\linewidth}{0.55pt}\par\vspace{8mm}
+Group 09 \quad DSAA2011, Fall 2026 \quad Task B, Project 2
+
+\slide{Does adding accurate voters help?}
+On one binary example, let \(Z_i=\mathbf1\{f_i(X)=Y\}\). With odd \(K\), majority
+wins when at least \(m=(K+1)/2\) classifiers are correct. Suppose each has
+accuracy \(p=.70\).
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Majority accuracy & \(K=1\) & \(K=3\) & \(K=5\) & \(K\to\infty\)\\
+\midrule
+Mutually independent votes & .700 & .784 & .837 & 1\\
+Worst case with these marginals & .700 & .550 & .500 & .400\\
+\bottomrule
+\end{tabular}
+\end{center}
+In an attaining law, all \(K\) are correct on a win,
+and exactly \(m-1\) are correct on a loss. Choosing the successful voters
+uniformly preserves each marginal.
+
+\slide{Pairwise independence leaves an accuracy interval}
+Keep \(p=.70\). Suppose each pair is independent, so the probability that
+both are correct is \(q=.49\). Let \(t=\Pr(Z_1=Z_2=Z_3=1)\).
+
+Each outcome with exactly two correct voters has probability \(q-t\). Adding the
+all-correct outcome gives majority accuracy
+\[
+ A=3(q-t)+t=3q-2t .
+\]
+The eight state probabilities are nonnegative exactly when
+\(t\in[.28,.37]\). Thus every \(A\in\mathbf{[.73,.91]}\) is attainable.
+
+Mutual independence fixes the remaining moment at \(t=.70^3=.343\),
+giving \(A=\mathbf{.784}\).
+
+\slide{What does the full joint distribution add?}
+Seven voters have accuracies \(.55,.60,\ldots,.85\). Their correctness
+indicators are independent with probability \(.65\) and share a single
+uniform draw otherwise.
+
+% All bars share the axis [.45,1]; units = 400 pt per probability unit.
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\spanbar}[2]{\begin{picture}(220,9)
+  \put(#1,4){\linethickness{1.8pt}\line(1,0){#2}}
+  \put(#1,1){\rule{.8pt}{6pt}}\put(\number\numexpr#1+#2\relax,1){\rule{.8pt}{6pt}}
+  \end{picture}}
+\begin{center}
+{\fontsize{15}{18}\selectfont
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Known information & & Possible accuracy\\ \midrule
+Marginals & \spanbar{10}{210} & $[.475,1]$\\
+Add 6 adjacent pairs & \spanbar{19}{201} & $[.498,1]$\\
+All 21 pairs & \spanbar{40}{152} & $[.550,.931]$\\
+Full joint law & \begin{picture}(220,9)\put(147,4){\makebox(0,0){\(\bullet\)}}\end{picture}
+ & $.81718$\\ \bottomrule
+\end{tabular}}
+\end{center}
+\endgroup
+For \(x_z=\Pr(Z=z)\), sum \(x_z\) over the winning states to get \(A\).
+With only moments known, minimizing and maximizing that sum gives the interval.
+
+\slide{How many pairs are worth measuring?}
+Choose weights \(w_i\ge0\) with \(\sum_iw_i=1\). The hard vote wins if
+\(w^\top Z>1/2\). A tie counts as a loss. Each query reveals one exact
+\(q_{ij}=\Pr(Z_i=1,Z_j=1)\).
+
+\point{What can we guarantee now?} For measured pairs \(Q\) and their
+answers, let \(\mathcal P_Q\) contain all compatible joint laws. Choose
+weights maximizing the worst-case accuracy:
+\[
+ V_Q=\max_w\min_{P\in\mathcal P_Q}\Pr_P(w^\top Z>1/2).
+\]
+\point{When do we stop?} Let \(U_Q\) be the largest full-pair optimum
+over compatible answers to the remaining queries. Stop when
+\(U_Q-V_Q\le\varepsilon\). Each query costs one.
+
+\slide{The first answer selects the second pair}
+Take \(\mathbf p=(.80,.60,.50)\) and \(\varepsilon=0\). Until all three pairs are
+known, the best single voter attains \(V_Q=.80\). Here \(d_{ij}\) is the
+probability that both voters err.
+\begin{center}
+\includegraphics[width=.94\linewidth,height=46mm,keepaspectratio]{task_b2/research_extension/figures/three_model_query_tree.pdf}
+\end{center}
+On three equally likely inputs, adaptation takes \(2,2,3\) queries (mean
+\(\mathbf{7/3}\)). The best fixed order with early stopping takes \(2,3,3\)
+(mean \(\mathbf{8/3}\)).
+
+\slide{Five voters can hide a perfect majority of three}
+Each voter has accuracy \(.75\). In a hidden triple, no two members err
+together (\(d_{ij}=0\)). Every other pair has \(d_{ij}=1/12\).
+
+The first zero identifies two members. Test a pair from one of them to a
+candidate third member. Once all three internal zeros are measured, at
+most one member can err. Equal weights on the triple guarantee accuracy \(1\).
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Mean queries & Worst case\\ \midrule
+Best fixed order with early stopping & 7.6 & 10\\
+Optimal adaptive policy & \textbf{5.1} & \textbf{7}\\ \bottomrule
+\end{tabular}
+\end{center}
+The ten triple locations are equally likely, with \(0\le\varepsilon<1/8\).
+
+\slide{How often does measuring pairs improve the guarantee?}
+On 256 five-voter tasks with varying marginals, compare the optimum with
+all ten pairs to the best individual accuracy \(p_\star=\max_i p_i\).
+
+\begin{center}
+{\fontsize{15}{18}\selectfont\PilotGainTable}
+\end{center}
+Each family contributes 64 tasks. The first row counts gains above one
+percentage point. The second gives the median gain in percentage points.
+
+In the complementary-triple family, all 64 gains exceed one point.
+Across all families, \(\mathbf{160/256}\) exceed it. Nested errors give a
+median gain of zero.
+
+\slide{Does a learned query order transfer to new tasks?}
+Mean queries on the same 64 test inputs, with fixed marginals and
+\(\varepsilon=.01\). Holdout excludes the test family during fitting.
+\par\smallskip
+{\centering\renewcommand{\arraystretch}{1.00}\fontsize{15}{18}\selectfont
+\HeldoutQueryTable\par}
+\medskip
+The neighbor favors short certificates on similar training tasks. Its
+savings over the training-optimal order are \(\mathbf{.31}\) on familiar
+families and \(\mathbf{-.06}\) under holdout. The paired 95\% intervals
+are \([.11,.52]\) and \([-.30,.16]\), respectively.

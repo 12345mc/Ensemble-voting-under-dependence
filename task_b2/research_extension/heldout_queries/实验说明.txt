@@ -47,7 +47,7 @@ VWQ                             9.0875           9.0875
 
 在同类新实例评估的测试任务 7b766bc91818680cc64e15c7 上，运行 python verify_neighbor_example.py 可复算近邻策略的八问路径。两份整数计数的联合分布验证前七问留下至少 1/20 的差距。第八问确认模型 1、2、5 的三对共同错误概率均为零，各赋权 1/3 就能保证正确，故 V_Q(y) = U_Q(y) = 1。仓库根目录的 python submission/reproduce.py --mode queries 会一并复算这一路径、十查询实例与两个评估协议。
 
-课程论文附录 B 对同一组矩给出一个 240 计数的构造。按遗漏边调整分层的 2×2 表，用三模型多数票直接证明保证值至少提升 1/60。运行 python verify_ten_query_witness.py 可逐项核对，标准库即可。worst_case.json 记录逐边优化得到的补全，附录 B 的十种单边补全表记录分层交换得到的补全，两者使用相同的原始输入。
+课程论文附录 F 对同一组矩给出一个 240 计数的构造。按遗漏边调整分层的 2×2 表，用三模型多数票直接证明保证值至少提升 1/60。运行 python verify_ten_query_witness.py 可逐项核对，标准库即可。worst_case.json 记录逐边优化得到的补全，附录 F 的十种单边补全表记录分层交换得到的补全，两者使用相同的原始输入。
 
 tasks.json 包含边顺序、以 120 为分母的成对矩、数据划分，以及每个任务通过认证的子集编码。最低位对应 edges 的第一条边。results.json 给出同类新实例的逐任务次数、按家族均值、配对比较和种子结果。leave_family_out/summary.json 汇总四折跨机制结果。training.json 和 checkpoints.npz 保存验证选择和权重。structured_paths.json 保存只根据公开信息生成的基线路径。
 

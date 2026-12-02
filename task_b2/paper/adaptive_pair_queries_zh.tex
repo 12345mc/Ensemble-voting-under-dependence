@@ -1,0 +1,52 @@
+% Compile with XeLaTeX or Tectonic.
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=23mm,footskip=11mm]{geometry}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}}{\setCJKmainfont{Noto Serif CJK SC}}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\DeclareMathSizes{11}{10.95}{7}{5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.13}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\fontsize{11pt}{15pt}\selectfont
+{\small DSAA2011 \quad Task B, Project 2 \quad Group 09}\par
+\vspace{3pt}\hrule\vspace{9pt}
+{\LARGE\bfseries 稳健加权投票需要查询多少个成对矩？}\par
+\vspace{3pt}
+\textbf{研究问题。} 已知各分类器的准确率 $p_i$，能否根据已查询的成对矩 $q_{ij}$ 选择下一对模型，用尽量少的查询找到一组投票权重，使其可保证的准确率接近查完全部模型对时的最优保证？
+
+\heading{1\quad 背景与定义}
+设 $f_1,\ldots,f_K$ 为 $K\ge2$ 个固定的二分类器。对同一个随机样本 $(X,Y)$，用 $Z_i$ 表示模型 $i$ 是否预测正确。边际准确率 $p_i$ 已知，查询模型对 $(i,j)$ 可获得两者同时正确的概率 $q_{ij}$：
+\[
+ Z_i=\mathbf 1\{f_i(X)=Y\},\qquad p_i=\Pr(Z_i=1),\qquad
+ q_{ij}=\Pr(Z_i=1,Z_j=1).
+\]
+两模型同时犯错的概率为 $1-p_i-p_j+q_{ij}$。例如，两家机构可分别报告各自模型的准确率，但计算 $q_{ij}$ 需要对齐双方在同一批样本上的预测记录。本文假设每次查询成本为 1，返回精确的总体矩。
+
+\textbf{正确性状态与联合分布。} 随机向量 $Z=(Z_1,\ldots,Z_K)$ 记录所有模型在同一样本上的预测对错。小写 $z=(z_1,\ldots,z_K)\in\{0,1\}^K$ 表示 $Z$ 的一个可能取值，$z_i=1$ 表示模型 $i$ 正确，$z_i=0$ 表示错误。以 $K=3$ 为例，$z=(1,0,1)$ 表示模型 1、3 正确，模型 2 错误。这个状态发生的概率为
+\[
+ x_{(1,0,1)}=\Pr(Z_1=1,Z_2=0,Z_3=1).
+\]
+一般地，$x_z=\Pr(Z=z)$ 是状态 $z$ 的概率，而 $x=(x_z)_{z\in\{0,1\}^K}$ 是由全部 $2^K$ 个状态概率组成的向量，即 $Z$ 的完整联合分布。下文的 $\sum_z$ 均对这 $2^K$ 个状态求和。
+
+\textbf{哪些分布与观测相容？} 设 $Q$ 为已查询的模型对集合，$y=(q_{ij})_{(i,j)\in Q}$ 为收到的回答。将模型 $i$ 正确的各状态概率相加得到 $p_i$，将模型 $i,j$ 同时正确的各状态概率相加得到 $q_{ij}$。因此相容分布集合为
+\[
+ \mathcal C=\mathcal P_Q(y)=\left\{x:
+ \begin{aligned}
+ &x_z\ge0,\quad \sum_z x_z=1,\quad \sum_z z_i x_z=p_i\quad (1\le i\le K),\\
+ &\sum_z z_i z_j x_z=q_{ij}\quad ((i,j)\in Q)
+ \end{aligned}\right\}.
+\]
+即使所有成对矩都已知，集合里仍可能有多个分布。原文中，三个模型均有 $p_i=0.7$ 且每对均有 $q_{ij}=0.49$ 时，等权多数投票准确率仍可取 $[0.73,0.91]$ 内的任意值。
+
+\textbf{怎样评价投票权重？} 取 $w\in\Delta_K=\{w\in\mathbb R^K:w_i\ge0,\ \sum_i w_i=1\}$。在状态 $z$ 下，$w^\top z$ 为投对票的总权重。严格多数规则的得分为 $g_w(z)=\mathbf 1\{w^\top z>1/2\}$，平票计零。对非空的 $\mathcal C$，定义
+\[
+ L_{\mathcal C}(w)=\min_{x\in\mathcal C}\sum_z g_w(z)x_z,\qquad
+ V(\mathcal C)=\max_{w\in\Delta_K}L_{\mathcal C}(w).
+\]
+前者是指定权重 $w$ 在所有相容分布下能保证的准确率，后者是利用当前信息选择权重后能达到的最优保证。
+\end{document}

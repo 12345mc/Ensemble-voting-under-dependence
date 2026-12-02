@@ -1,0 +1,79 @@
+\slide{Why is the marginal bound sharp?}
+\renewcommand{\decksection}{Q\&A\qquad}
+For \(S=\sum_i Z_i\), a loss has \(S\le m-1\) and a win has \(S\le K\).
+At common \(p\), \(\mathbb{E}S=Kp\le(m-1)(1-A)+KA\), so
+\[
+ A\ge L_K(p)=\max\{0,(Kp-m+1)/(K-m+1)\}.
+\]
+The two-count construction on slide 2 attains the positive branch.
+For \(Kp\le m-1\), mix the adjacent integer counts around \(Kp\) to get
+this mean while always losing.
+
+For unequal marginals, let \(P_j\) sum the \(j\) largest \(p_i\).
+At most \(j\) of these voters are correct on a win and at most \(m-1\) on a loss.
+The sharp bound is
+\[
+ A_-(\mathbf p)=\max\!\left\{0,\max_{m\le j\le K}
+     \frac{P_j-m+1}{j-m+1}\right\}.
+\]
+
+\slide{Which joint laws attain the three-voter interval?}
+With common \(p\), common pair moment \(q\), and triple moment \(t\),
+the probabilities below specify all eight states.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Number correct & 0 & 1 & 2 & 3\\ \midrule
+Mass per state & \(1-3p+3q-t\) & \(p-2q+t\) & \(q-t\) & \(t\)\\
+Number of states & 1 & 3 & 3 & 1\\ \bottomrule
+\end{tabular}
+\end{center}
+Nonnegativity gives
+\[
+ \max(0,2q-p)\le t\le\min(q,1-3p+3q).
+\]
+Every \(t\) in the interval gives a joint law. Since \(A=3q-2t\), its
+largest feasible \(t\) attains the lower accuracy endpoint.
+
+\slide{What changes for three unequal accuracies?}
+Let \(r_i=1-p_i\), \(r_\star=\min_i r_i\), \(R=\sum_i r_i\), and
+\(b_Q=\sum_{ij\in Q}d_{ij}\), where \(d_{ij}=1-p_i-p_j+q_{ij}\).
+
+\point{Any pair missing.} A compatible law can make majority no better
+than the best single voter. Hence \(V_Q=p_\star\), and the exact gap is
+\[
+ U_Q-V_Q=\max\{0,\,r_\star-\max(b_Q,R-1)\}.
+\]
+\point{All three pairs measured.} The optimum is \(\max\{p_\star,1-b_Q\}\).
+Use equal weights when \(1-b_Q>p_\star\) and a best voter otherwise.
+
+The optimal worst-case count is zero if the initial gap is within
+\(\varepsilon\), and three otherwise.
+
+\slide{How far does the hidden-triple result extend?}
+For the hidden-triple family on \(K\ge3\) voters and
+\(0\le\varepsilon<1/8\), the optimal worst-case count is
+\[
+                    W_K=\lfloor K^2/4\rfloor+1 .
+\]
+\point{Finding the triple.} Split the vertices into two balanced groups.
+Every triple has an internal pair in one group. Query within groups to
+find a zero, then probe candidates for the third member.
+
+\point{Certifying the triple.} Until all three internal edges are measured,
+a compatible law lets every weighted vote fail with probability at least
+\(1/8\). The actual triple still admits accuracy one. The gap therefore
+exceeds the tolerance.
+
+\slide{Why can a five-voter task require all ten pairs?}
+On the fixed-marginal test, 14 of 64 tasks provably require ten queries
+at \(\varepsilon=.01\). On one such task, model 5 guarantees \(.85\) and
+remains optimal after every pair is known.
+
+\point{Omit any one pair.} The other nine answers admit a completion
+in which a three-voter majority guarantees at least \(.85+1/60\).
+So \(U_Q-V_Q\ge1/60>.01\), even with nine answers.
+
+\point{A separate pilot count.} In the variable-marginal pilot, a
+budget-limited certification procedure queried all ten pairs on 23 of the
+90 zero-gain tasks. This counts purchases made by that procedure.

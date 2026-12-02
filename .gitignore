@@ -4,6 +4,10 @@ __pycache__/
 .jupyter_runtime/
 .matplotlib/
 tmp/
+/.chart-data-*/
+# Local recovery snapshots duplicate the repository and its Git history.
+/archive/Group_09_TaskB_Project2_2026-12-02.zip
+/archive/Group_09_Working_History_2026-12-02.zip
 submission/dist/report_build.log
 submission/dist/presentation_build.log
 submission/reproduction_logs/

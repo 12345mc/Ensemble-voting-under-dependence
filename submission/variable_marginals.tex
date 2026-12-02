@@ -1,0 +1,260 @@
+\section{Computing certification gaps and verifying structural query policies}\label{app:variable-pilot}
+\subsection{Finite representation of robust voting rules}\label{app:gap-rules}
+Let $B_Q$ have rows $1$, $z_i$ for each $i$, and $z_i z_j$ for $ij\in Q$, indexed by $z\in\{0,1\}^K$. Its right-hand side $\mathbf m_Q=(1,\mathbf p,y)$ is a vector of moments. Feasible $x$ are exactly the compatible joint laws. With strict majority and nonnegative normalized weights, the payoff of a rule is $g_w(z)=\mathbf1\{w^\top z>1/2\}$. There are finitely many payoff vectors. A sufficiently small perturbation into the relative interior of $\Delta_K$ preserves every strict win, since their margins have a positive minimum over finitely many states. Avoiding the finitely many hyperplanes $w^\top z=1/2$ makes this perturbation tie-free. The old rule is dominated pointwise, so maximizing its worst-case guarantee requires only one representative of each tie-free rule.
+
+For $K=5$, five rules are singletons (one weight exceeds $1/2$). Otherwise no singleton wins, every four-element subset wins, and each triple wins precisely when its complementary pair loses. Thus the graph of winning pairs determines the entire rule. Two disjoint winning pairs would have total weight greater than one, which is impossible. A pairwise intersecting edge family is empty, a star, or a triangle: if it contains $ab,ac$ and an edge not incident on $a$, that edge must be $bc$, and any additional edge must intersect all three. The following representatives have positive integer weights with odd sum, so they have no ties; normalize by the sum. Relabeling realizes every indicated graph.
+\begin{table}[!htb]\centering\small
+\caption{Complete tie-free rule enumeration for five labeled classifiers.}\label{tab:gap-rules}
+\begin{tabular}{@{}lcr@{}}\toprule
+Rule class & Integer representative & Count\\\midrule
+Singleton & $(5,1,1,1,1)$ & 5\\
+No winning pair & $(1,1,1,1,1)$ & 1\\
+One winning pair & $(3,3,1,1,1)$ & 10\\
+Two-edge star & $(5,3,3,1,1)$ & 30\\
+Three-edge star & $(4,2,2,2,1)$ & 20\\
+Four-edge star & $(3,1,1,1,1)$ & 5\\
+Triangle & $(3,3,3,1,1)$ & 10\\\midrule
+Total &&81\\\bottomrule
+\end{tabular}
+\end{table}
+For each representative solve the primal and its dual:
+\begin{equation}
+ L_{\mathcal P_Q(y)}(w)=\min_{x\ge0,\ B_Qx=\mathbf m_Q}g_w^\top x
+ =\max_{B_Q^\top\lambda\le g_w}\mathbf m_Q^\top\lambda .\label{eq:gap-primal-dual}
+\end{equation}
+The multipliers are unrestricted in sign. Nonempty compact primal feasibility gives an attained finite optimum and strong duality. A rational feasible primal and dual with equal objective certify the inner optimum; comparison of all 81 values certifies $V_Q$. The five-model star example in Appendix~\ref{app:gap-info} has guarantee $37/38$, strictly above the best odd equal-weight subset's $18/19$, so limiting the enumeration to equal-weight subsets would change the problem.
+
+\clearpage
+\subsection{Exact computation of the completion value}\label{app:gap-exact}
+\paragraph{Convexity and vertex maximization.} For complete moments $\mathbf m_{\mathcal E}(\mathbf q)=(1,\mathbf p,\mathbf q)$, the dual feasible set in~\eqref{eq:gap-primal-dual} is fixed. The optimum is a pointwise maximum of affine functions of $\mathbf q$, hence convex. It is polyhedral: equivalently, the epigraph on feasible moments is obtained by projecting a finite-dimensional polyhedron (the convex hull of the moment--payoff points plus the upward ray described in Appendix~\ref{app:ten-witness}). Consequently $V_{\rm full}$, the finite maximum over rules, is convex and piecewise affine. Write $H_{\mathcal E}$ for the pair-moment rows of $B_{\mathcal E}$. Then $\mathcal C_Q(y)=H_{\mathcal E}\mathcal P_Q(y)$ is a nonempty compact polytope. If $\mathbf q=\sum_j\alpha_j\mathbf q^{(j)}$ is a convex combination of its vertices, Jensen's inequality gives
+\[
+ V_{\rm full}(\mathbf q)\le\sum_j\alpha_j V_{\rm full}(\mathbf q^{(j)})\le\max_j V_{\rm full}(\mathbf q^{(j)}).
+\]
+Since each vertex is feasible, equality holds after maximizing over completions. In particular,
+\begin{equation}
+ U_Q(y)=\max_{\mathbf q\in\operatorname{vert}(\mathcal C_Q(y))}\max_{w\in\mathcal W_K}
+ L_{\mathcal P_{\mathcal E}(\mathbf q)}(w),\qquad \Gamma_Q=U_Q-V_Q.
+\end{equation}
+One can also evaluate all vertices of $\mathcal P_Q(y)$ and their projected moments; every projected vertex has a preimage vertex. This is finite, but the number of vertices can be large. With all pairs observed, the completion set is a singleton and $\Gamma_Q=0$.
+
+\paragraph{One free unknown moment.} If all but one pair $e=ij$ are fixed (including logically determined moments), solve
+\[
+ q_e^- = \min_{x\in\mathcal P_Q(y)}\sum_z z_i z_jx_z,\qquad
+ q_e^+ = \max_{x\in\mathcal P_Q(y)}\sum_z z_i z_jx_z.
+\]
+The feasible interval is exact: mixing its attaining distributions realizes every intermediate value. By the vertex result,
+\[
+ U_Q=\max\{V_{\rm full}(\mathbf q^-),V_{\rm full}(\mathbf q^+)\},\qquad
+ \Gamma_Q=\max\{V_{\rm full}(\mathbf q^-),V_{\rm full}(\mathbf q^+)\}-V_Q.
+\]
+The same argument applies if several unmeasured moments have singleton feasible intervals and only one is free. No numerical grid is required.
+
+\begin{table}[!htb]\centering\small
+\caption{Exact one-missing-pair computations: $\mathbf p=(.60,.65,.70,.75,.80)$; other pairs return $q_{ij}=p_ip_j$.}\label{tab:gap-examples}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Missing $12$ & Missing $45$\\\midrule
+Feasible interval &$[.25,.60]$&$[.55,.75]$\\
+$V_Q$ &.815&.800\\
+$V_{\rm full}(\mathbf q^-)$&.850&.865\\
+$V_{\rm full}(\mathbf q^+)$&.815&.800\\
+$U_Q$&.850&.865\\
+$\Gamma_Q$&.035&.065\\
+Optimistic upper bound (floating point)&.99375&.99375\\\bottomrule
+\end{tabular}
+\end{table}
+The solver records~\cite{cert-design} verify rational primal--dual certificates for both endpoint intervals and the rule lower-bound certificates for the three moment inputs in each case. The optimistic bound row is a floating-point diagnostic. Appendix~\ref{app:ten-witness} independently describes the rational convex-hull calculation for 192 fixed-marginal tasks and all $2^{10}$ query subsets: 196,608 exact threshold decisions, with independent checks of 64 full values and 144 partial decisions. These are threshold decisions rather than a table of exact gap values.
+
+\clearpage
+\subsection{Complementarity-based certification}\label{app:gap-cert}
+\paragraph{Optimistic bound and equivalent optimization.} Define $U_w=\max_{\mathbf q\in\mathcal C_Q(y)}L_{\mathcal P_{\mathcal E}(\mathbf q)}(w)$. Every distribution in an inner full-moment problem is feasible for the partial-moment problem. Therefore
+\[
+ U_Q=\max_{w\in\mathcal W_K}U_w\le \max_{w\in\mathcal W_K}\max_{x\in\mathcal P_Q(y)}g_w^\top x.
+\]
+The right side may be much larger, even when all pairs are known: it maximizes actual accuracy rather than the full-information worst-case guarantee. For example, at tolerance .04 the first exact gap in Table~\ref{tab:gap-examples} permits stopping, whereas the simple optimistic bound does not. Strong duality gives an alternative exact formulation for each $U_w$:
+\begin{equation}
+\begin{aligned}
+ \max_{x,\lambda}\quad &g_w^\top x\\
+ \text{s.t.}\quad &x\ge0,\quad B_Qx=\mathbf m_Q,\\
+ &B_{\mathcal E}^\top\lambda\le g_w,\\
+ &x_z\bigl(g_w(z)-(B_{\mathcal E}^\top\lambda)_z\bigr)=0\quad\forall z.
+\end{aligned}\label{eq:gap-complementarity}
+\end{equation}
+Indeed, a feasible pair $(x,\lambda)$ defines a compatible complete moment vector $B_{\mathcal E}x$. Summing the complementary products gives $g_w^\top x=\lambda^\top B_{\mathcal E}x$, so $x$ and $\lambda$ attain the primal and dual optimum for precisely that completion. Conversely, for each feasible completion, an optimal primal and dual satisfy these conditions. Thus the two maximizations have the same value. No bound on the magnitudes of the dual multipliers is needed.
+
+\paragraph{Finite disjunctive search.} Each state has a zero-or-tight disjunction. At a node let $I$ fix zero primal coordinates and $J$ fix tight dual inequalities. The two LPs used in the implemented threshold search are
+\[
+\begin{aligned}
+ M_I&=\max\{g_w^\top x:x\in\mathcal P_Q(y),\ x_z=0\ (z\in I)\},\\
+ D_J(x)&=\max\{(B_{\mathcal E}x)^\top\lambda:B_{\mathcal E}^\top\lambda\le g_w,
+ (B_{\mathcal E}^\top\lambda)_z=g_w(z)\ (z\in J)\}.
+\end{aligned}
+\]
+For any complementary solution in that node its value is at most $M_I$. Let $h=L+\varepsilon$. If the primal or restricted dual is certified infeasible, or $M_I\le h$, prune the node. Otherwise take a maximizing primal $x$ and solve the restricted dual. A feasible dual with objective $>h$ is a witness: the induced complete moments are feasible and their worst-case rule value exceeds $h$, by weak duality. If both LPs are feasible but no such witness is found, a violated complementary product exists, since a complementary solution would have value $M_I>h$. Branch on that state's primal zero or dual tightness:
+\begin{center}
+\fbox{$x_z=0$}\quad or\quad\fbox{$(B_{\mathcal E}^\top\lambda)_z=g_w(z)$}.
+\end{center}
+Both branches exhaust the disjunction, fixing at least one previously unfixed state. Depth is at most $2^K$ (32 for five classifiers). A complete proof tree prunes every rule or exhibits a witness, so threshold testing is exact with verified LP certificates and unlimited search. This does not require finding the entire numerical optimum. The worst tree size is exponential in the number of states.
+
+\paragraph{Budgeted verification.} The solver checks the finite-rule current optimum, complete observations, the unit bound and available endpoint tests. Otherwise it computes optimistic rule bounds, tries compatible LP completions, and searches the unresolved rules. LP certificates, including infeasibility, are verified rationally. A witness uses public moments only. With a proved returned-vote guarantee $L$ and $U_Q\le\overline U$,
+\[
+ U_Q-V_Q\le\overline U-L\le\varepsilon
+\]
+certifies stopping (PASS). A completion above $L+\varepsilon$ gives CONTINUE, proving the exact gap too large if $L=V_Q$. UNRESOLVED means the proof budget is exhausted. Both non-PASS statuses continue querying. General-five experiments use $.01$, 16 search nodes (excluding initial rule LPs) and four candidate witnesses per state. The prior guides selection only. The implementation and certificate checks are documented in~\cite{cert-design}.
+
+\clearpage
+\subsection{Dependence structures and information value}\label{app:gap-info}
+A task is a joint law of correctness indicators, not a labeled example for training the base classifiers. To generate a five-classifier task, use 120 equiprobable atoms and choose the five marginals from $\{.700,.725,\ldots,.850\}$. Column $i$ has exactly $120(1-p_i)$ errors. If $Z_{mi}$ is its correctness on atom $m$, the law and the query responses are
+\[
+ x_z=\frac{1}{120}\sum_{m=1}^{120}\mathbf1\{Z_{m\cdot}=z\},\qquad
+ p_i=\frac{1}{120}\sum_mZ_{mi},\qquad q_{ij}=\frac{1}{120}\sum_mZ_{mi}Z_{mj}.
+\]
+Four families place the errors: F1 uses nested prefixes of one random permutation; F2 draws each column independently; F3 initially assigns disjoint error sets to a random triple and draws the other two columns separately; F4 uses two random groups, each with a common ordering. For F1, F3 and F4, exchanges of an error and a correct entry perturb the initial dependence while preserving each marginal (0, 3, 12 or 30 exchanges per column). The generator randomizes classifier labels and removes duplicate full pair vectors up to relabeling at equal marginals, across splits. The hidden family and unmeasured responses are never inputs to a policy.
+\begin{table}[!htb]\centering\small
+\caption{General five-classifier task banks. Each training or ID profile contains 32 tasks, eight per family.}\label{tab:five-splits}
+\begin{tabular}{@{}lrl@{}}\toprule
+Bank & Tasks & Construction\\\midrule
+Training &1536&48 marginal profiles\\
+Validation &384&12 separate profiles\\
+ID (primary) &384&12 further profiles, same generator\\
+Conditional &384&12 training profiles, new dependence\\
+Shifted &256&One marginal $7/8$; F1,F2,F3,F3,F4,F4 cycle\\
+External &20&Two data sources, ten splits each\\\bottomrule
+\end{tabular}
+\end{table}
+
+The separate 256-task pilot in Table~\ref{tab:pilot-triple-gain} measures $\Delta V=V_{\rm full}-p_\star$ before comparing policies. Define $V_{\rm odd}$ as the best guarantee over odd equal-weight subsets. Then
+\[
+ \Delta V=(V_{\rm odd}-p_\star)+(V_{\rm full}-V_{\rm odd}),\qquad
+ p_\star\le V_{\rm odd}\le V_{\rm full}.
+\]
+The second term vanishes in all 256 pilot tasks but is positive in seven of 16 stress tasks~\cite{query-pilot}. In the star example the full ensemble, best odd subset and best weighted rule attain $15/19$, $18/19$ and $37/38$ respectively. Thus the subset structure is empirically useful, while the full weight space is needed for general guarantees. A zero $\Delta V$ can still require queries, since a partial history may admit a completion with higher value.
+
+\clearpage
+\subsection{Structure-based non-learning policies and planning cost}\label{app:planning-cost}
+The exact fixed-marginal experiment and its neighbor, Triangle, MLP and fixed-order comparisons are defined in Appendix~\ref{app:five-eval}. For an unmeasured edge $e$, the Triangle score is
+\[
+ s(e)=\max_{T:e\in\mathcal E_T}\frac{(1-b_T^--V_Q)_+}{|\mathcal E_T\setminus Q|}.
+\]
+The known single-classifier value is already at most $V_Q$, so it cannot give a positive improvement term. Ties use endpoint marginal sums and then random choice; if no score is positive the policy chooses a legal edge uniformly. The finite hidden-triple comparison (Table~\ref{tab:triple-policy}) uses all ten locations. The earlier graph runs at 4,000 and 8,000 interactions, seed 11 and $\varepsilon=.01$, give $6.6$ and $5.2$. These development runs share the finite support with evaluation~\cite{graph-query-dev,query-pilot}.
+
+In general tasks, Random draws legal edges uniformly; Fixed orders by marginals; Strong-3 prioritizes the strongest triple; VWQ targets vote-width reduction; Product-myopic evaluates a product-moment response; Expected1 and Lookahead2 use one- and two-step hypothetical replies. These were evaluated under a common conservative verifier. Eight policies completed the same 161 validation tasks (44, 43, 39 and 35 of F1--F4). Random is averaged over ten runs per task; other policies use one run. The full planned bank had 384 tasks and 6,528 episodes, of which 2,817 were completed when the study stopped.
+\begin{table}[!htb]\centering\small
+\caption{Non-learning policies on the common 161-task validation subset.}\label{tab:nonrl-common}
+\begin{tabular}{@{}lrlr@{}}\toprule
+Policy & Mean & Policy & Mean\\\midrule
+Random&9.139&VWQ&9.137\\
+Fixed&8.950&Product-myopic&8.957\\
+Strong-3&8.963&Expected1&8.814\\
+Triangle&8.820&Lookahead2&8.671\\\bottomrule
+\end{tabular}
+\end{table}
+Lookahead2 saves 23 actual queries relative to Expected1: 27 tasks improve, 126 tie and eight worsen. Median hypothetical simulator calls increase from 338 to 13,477, and median observed times from 81.5 s to 41.8 min. These times reflect the original concurrent execution and cache conditions. This is a trade-off between measurements and computation. The common subset is not a complete validation bank; neither a ranking over the full bank nor a held-out comparison with the final graph policy follows from it.
+
+\clearpage
+\subsection{Mathematically informed graph learning}\label{app:gap-graph}
+The public history is $\eta=(\mathbf p,Q,y)$. Only $\mathcal E\setminus Q$ is available for actions. With $-1$ reward per measurement and discount one, the discounted return equals $-\tau$. The policy does not choose when to stop. On general tasks an independent verifier returns a weight with proved guarantee $L$ and an upper bound $\overline U$ when available. The condition $\overline U-L\le .01$ is sufficient for (\ref{eq:query-stop}). With at most 16 search nodes and four candidate witnesses per state, inconclusive attempts continue. Appendix~\ref{app:ten-witness} describes the exact stopping test; the budgeted test can require additional information solely because a proof is not yet found.
+
+Write the lower and upper Fr\'echet bounds on an unknown joint error as $\ell_{ij}=(r_i+r_j-1)_+$ and $u_{ij}=\min(r_i,r_j)$. The network receives the following public features:
+\begin{table}[!htb]\centering\small
+\caption{Input channels of the revised graph policy. Missing quantities have explicit presence indicators.}\label{tab:graph-features}
+\begin{tabular}{@{}lp{.72\linewidth}@{}}\toprule
+Channel & Features\\\midrule
+Node (1)&$p_i$\\
+Edge (5)&Measured flag, measured $d_{ij}$, $\ell_{ij}$, $u_{ij}$, $d_{ij}/u_{ij}$ (zero placeholder when undefined)\\
+Triple (6)&Measured fraction, sum of measured errors, sums of lower and upper bounds on missing edges, optimistic local accuracy bound, excess over current guarantee\\
+Global (13)&Best marginal, current guarantee, measured fraction, tolerance, bounds on $U_Q$ and presence flags, upper gap and bound span, three certificate statuses\\\bottomrule
+\end{tabular}
+\end{table}
+The triangle feature used by the implemented network is distinct from the robust internal-moment bound used by Triangle. Set $u_e^{(Q)}=d_e$ for measured edges and $u_e^{(Q)}=u_e$ otherwise. For majority on $T$, accuracy is $1-\sum_{e\in\mathcal E_T}d_e+2\Pr(\text{all three err})$, and the last probability is at most $\min_{e\in\mathcal E_T}u_e^{(Q)}$. The implemented optimistic feature is therefore
+\[
+ a_T^+=\max\left\{\max_{i\in T}p_i,\ 1-\left(b_T^--2\min_{e\in\mathcal E_T}u_e^{(Q)}\right)_+\right\}.
+\]
+The sixth triangle coordinate is $(a_T^+-L)_+$. This bound on attainable local accuracy is a scoring feature, not a certificate for the full ensemble. The feature definitions are documented in~\cite{graph-frozen}.
+
+Let $v_{ij}$ and $t_T$ denote the edge and triple features. Each input encoder is a linear layer followed by ReLU, of width 32. The initial node and edge representations and two rounds of shared messages are
+\begin{align*}
+ h_i^{(0)}&=\phi_v(p_i),&
+ b_{ij}&=\phi_e(v_{ij})+\frac1{K-2}\sum_{T\supset\{i,j\}}\phi_\triangle(t_T),\\
+ m_i^{(l)}&=\frac1{K-1}\sum_{j\ne i}\psi_l([h_i^{(l)},h_j^{(l)},b_{ij}]),&
+ h_i^{(l+1)}&=h_i^{(l)}+\xi_l([h_i^{(l)},m_i^{(l)}]).
+\end{align*}
+Here brackets concatenate vectors. With $h_i=h_i^{(2)}$ and global feature vector $g$, the shared score is
+\[
+ c=\phi_g([K^{-1}\textstyle\sum_i h_i,g]),\qquad
+ Q_\theta(\eta,ij)=f_\theta([h_i+h_j,|h_i-h_j|,b_{ij},c]).
+\]
+The score head has 128 hidden ReLU units. Total trainable parameters are 28,961, independent of $K$. Node relabeling permutes the edge scores in exact arithmetic; a deterministic tie rule can still depend on edge order.
+
+\paragraph{Learning target.} For a transition at step $t$, let $k=\min(3,\tau-t)$ and $\eta'$ be the resulting public history. The three-step Double DQN target and loss are
+\[
+\begin{gathered}
+ Y_t=\begin{cases}-k,&\eta'\text{ terminal},\\
+ -k+Q_{\bar\theta}(\eta',\arg\max_{a\notin Q'}Q_\theta(\eta',a)),&\text{otherwise},\end{cases}
+ \\[2pt] \mathcal L=\frac1{128}\sum_{b=1}^{128}\operatorname{Huber}_1(Q_\theta(\eta_b,a_b)-Y_b).
+\end{gathered}
+\]
+The target uses the observed contiguous behavior trajectory. AdamW uses learning rate $3\cdot10^{-4}$, weight decay $10^{-5}$, gradient-norm clipping at 10, and a hard target sync every 500 updates. Only legal edges are used for exploration, greedy actions and successor maximization.
+
+\subsubsection{Training, ablation and checkpoint selection}
+The final five seeds (11, 22, 33, 44, 55) first use 2,048 reachable offline anchors (64 training tasks, 32 anchors each). Their one-, two- and three-step rows number 360, 341 and 1,347, of which 1,008 have terminal successors. The 10,000 initial updates sample 128 rows uniformly without replacement within a batch. An online coverage epoch then visits all 1,536 training tasks once, interleaving shuffled family--profile strata. A wave of up to 128 complete episodes uses one policy snapshot and exploration probability $1-.95\min(1,q/3000)$, where $q$ is the accumulated online query count at its start. From 1,000 queries onward each mixed batch contains 64 offline and 64 online rows. At a budget $q$ the cumulative mixed updates are
+\[
+ M(q)=\min\left(20000,\left\lfloor\frac{20000\max(q-1000,0)}{29000}\right\rfloor\right).
+\]
+Each seed completes 30,000 updates in total. Evaluation at 6,000, 15,000 and 30,000 online queries uses all 384 validation tasks; one checkpoint per seed is frozen before testing. The seed-11 coverage epochs illustrate the distinct clocks of data and gradient steps: 1,536, 1,536 and 301 episodes with 13,737, 13,587 and 2,677 queries respectively. Across seeds there are 16,906 training episodes and 150,014 online queries. All seeds cover every training task.
+\begin{table}[!htb]\centering\small
+\caption{Mean validation queries on the same development tasks. Rows 1--4 show successive changes to the model or training target.}\label{tab:graph-ablation}
+\begin{tabular}{@{}lr@{}}\toprule
+Configuration & Mean queries\\\midrule
+One-step graph baseline & 9.159\\
+Add certificate features & 9.091\\
+Extend targets to three steps & 9.073\\
+Add shared triangle encoding & 8.995\\\midrule
+Triangle model with reward shaping & 9.020\\
+Smaller MLP in place of the graph & 9.251\\\bottomrule
+\end{tabular}
+\end{table}
+Two development seeds use common offline data and 10,000 updates for each candidate. The incremental triangle representation improves the conditional validation mean by $.078$; shaping does not improve it. The MLP has 13,066 parameters, so its comparison also changes capacity. Coverage and mixed replay were selected in separate development experiments: the latter reuses existing trajectories to reduce additional online interaction. These are model-selection results, not an additive decomposition of the independent test effect.
+\begin{table}[!htb]\centering\small
+\caption{Formal validation learning curve (five seeds). The first point follows offline pretraining and 6,000 online queries.}\label{tab:five-learning}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Online queries & Total updates & Mean & Seed SD\\\midrule
+6000&13448&8.949&.051\\
+15000&19655&8.939&.030\\
+30000&30000&8.902&.031\\\bottomrule
+\end{tabular}
+\end{table}
+Seed 22 selects the first checkpoint; the other four select the last. The five selected weights average 8.897 on validation. The earlier legacy graph policy averaged 9.248 before training and 9.136 at the selected checkpoints, on the validation bank~\cite{query-pilot}. Frozen testing compares the revised and legacy policies using the same tasks and verifier.
+
+\clearpage
+\subsection{Independent evaluation and mathematical interpretation}
+Let $C_{ts}^{\rm old}$ and $C_{ts}^{\rm new}$ be the costs on task $t$ and matched seed $s$. Under test prior $\nu$, the paired saving is estimated by
+\[
+ \widehat\Delta=\sum_t\nu_t\frac15\sum_{s=1}^5(C_{ts}^{\rm old}-C_{ts}^{\rm new}).
+\]
+For each synthetic split the 95\% interval uses 2,000 resamples of whole marginal profiles, retaining all paired tasks and seeds in each sampled profile; the primary split has 12 clusters. Intervals describe variation across tasks conditional on the fitted policies, with seed variation reported separately. All 10,440 evaluation episodes obtained verified certificates; 64,500 distinct states within splits were checked.
+\begin{table}[!htb]\centering\small
+\caption{Mean measurements per episode. Positive savings favor the revised policy.}\label{tab:graph-frozen}
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+Split & Tasks & Legacy & Revised & Saving & 95\% interval\\\midrule
+In-distribution &384&9.138&8.847&.291&[.195,.402]\\
+Conditional &384&9.3125&9.032&.281&[.227,.333]\\
+Shifted &256&8.728&8.484&.244&[.144,.354]\\
+External &20&7.770&7.550&.220&Descriptive\\\bottomrule
+\end{tabular}
+\end{table}
+There are 559 fewer queries over 1,920 matched ID episodes, a relative saving of 3.19\%. Full-query runs decline from 1,097 to 892 (57.14\% to 46.46\%). After averaging seeds, 149 tasks improve, 198 tie and 37 worsen; the 95th percentile remains ten. Savings by seed are $.240,.266,.310,.359,.281$.
+\begin{table}[!htb]\centering\small
+\caption{Family-level comparison across separate pilot and frozen task banks. Median gain is in percentage points; savings are queries.}\label{tab:family-savings}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mechanism & Pilot median gain & ID saving & Shifted saving\\\midrule
+F1 Nested &0&.050&-.088\\
+F2 Random &6.67&.094&-.014\\
+F3 Complementary triple &11.25&.621&.451\\
+F4 Grouped &0&.400&.333\\\bottomrule
+\end{tabular}
+\end{table}
+The largest savings concentrate on F3 and F4. The decomposition of the certificate gap in Section~\ref{sec:query-weights} explains why ruling out better completions may matter even when the eventual gain is zero. The pilot and test banks differ, so this is a comparison of mechanisms, not a per-task correlation or a causal decomposition of the learned effect.
+
+\paragraph{External empirical laws.} German Credit (1,000 rows) and Wisconsin Diagnostic (569 rows) each use ten stratified 70/30 splits. Logistic regression, decision tree, random forest, extremely randomized trees and SVM are fit on the training part; the five correctness indicators on common held-out rows define an empirical joint law. The means are 9.00/9.00 on German Credit and 6.54/6.10 on Wisconsin (legacy/revised). Certificates concern the empirical law, and the repeated splits share original data.
+
+\paragraph{Numerical sensitivity.} Replaying 640 episodes with the same batch shape reproduces actions, costs and certificate references. Repeating the entire ID test using single-episode inference changes 1,009 trajectories and 90 costs but retains all certificates; legacy/revised means become 9.142/8.855, saving .287 with interval [.187,.399]. Near ties can change trajectories without changing the aggregate conclusion. Training and evaluation records are available for the frozen policies and the pilot study~\cite{graph-frozen,query-pilot}.

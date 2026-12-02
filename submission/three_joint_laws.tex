@@ -1,0 +1,20 @@
+% The English and Chinese editions use the same probabilities and caption.
+\begin{center}
+\begin{minipage}{\linewidth}
+ \makeatletter\def\@captype{table}\makeatother
+ \centering
+ \caption{Three joint laws with $p=.70$ and $q=.49$. The per-pattern probabilities have multiplicities $1,3,3,1$ for $S=0,1,2,3$, respectively.}
+ \label{tab:three-joint}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ & \multicolumn{4}{c}{Probability per pattern} & Majority accuracy\\
+ \cmidrule(lr){2-5}
+ Joint law & $S=0$ & $S=1$ & $S=2$ & $S=3$ & $A$\\
+ \midrule
+ Lower endpoint      & .000 & .090 & .120 & .370 & .730\\
+ Mutual independence & .027 & .063 & .147 & .343 & .784\\
+ Upper endpoint      & .090 & .000 & .210 & .280 & .910\\
+ \bottomrule
+ \end{tabular}
+\end{minipage}
+\end{center}

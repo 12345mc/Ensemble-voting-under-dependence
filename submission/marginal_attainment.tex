@@ -1,0 +1,68 @@
+\section{Supplementary results for unweighted majority}
+\subsection{Attaining the bound for unequal marginals}\label{app:marginal-attainment}
+For the ordered marginals of Section~\ref{sec:marginals}, let $\alpha$ be the lower bound in~\eqref{eq:unequal}. We construct a joint law with majority accuracy exactly $\alpha$.
+
+\emph{Split the mass.} For $0<\alpha<1$, draw a branch $B$ with probabilities $\Pr(B=+)=\alpha$ and $\Pr(B=-)=1-\alpha$. Allocate $\min(p_i,\alpha)$ of classifier $i$'s success mass to $+$ and the remaining $(p_i-\alpha)_+=\max(p_i-\alpha,0)$ to $-$. Dividing these joint masses by the branch probabilities gives the conditional accuracies $v_i^\pm=\Pr(Z_i=1\mid B=\pm)$ and the identity
+\begin{equation}
+ v_i^+=\frac{\min(p_i,\alpha)}{\alpha},\qquad
+ v_i^-=\frac{(p_i-\alpha)_+}{1-\alpha},\qquad
+ \alpha v_i^++(1-\alpha)v_i^-=p_i .
+ \label{eq:split}
+\end{equation}
+
+\emph{The plus branch wins.} Let $j_*$ maximize the ratio in~\eqref{eq:unequal}. If $j_*=m$, its denominator is $m-m+1=1$, so $\alpha=(P_m-m+1)/1=P_m-(m-1)\le p_{(m)}$ since $P_{m-1}\le m-1$. If $j_*>m$, the maximizing prefix and its predecessor satisfy
+\[
+ P_{j_*}-(m-1)=(j_*-m+1)\alpha,\qquad
+ P_{j_*-1}-(m-1)\le(j_*-m)\alpha .
+\]
+Subtracting gives $p_{(j_*)}\ge\alpha$. In either case the first $j_*\ge m$ sorted marginals are at least $\alpha$ and thus have $v_i^+=1$. Drawing independent Bernoulli indicators with means $v_i^+$ on this branch guarantees at least $m$ correct votes.
+
+\emph{The minus branch loses.} Let $\mu=\sum_i v_i^-$ be its mean count and $J=\{i:p_i>\alpha\}$, $j=|J|$. Only $J$ has positive conditional accuracy, so $\mu\le j$ if $j<m$. Otherwise every marginal in $J$ exceeds every marginal outside it, hence $\sum_{i\in J}p_i=P_j$. Equation~\eqref{eq:unequal} gives $P_j\le m-1+(j-m+1)\alpha$. Consequently
+\[
+ \mu=\frac{P_j-j\alpha}{1-\alpha}\le
+ \frac{(m-1)(1-\alpha)}{1-\alpha}=m-1 .
+\]
+To enforce this vote limit on every draw, partition $[0,\mu)$ into successive half-open intervals $I_i$ of lengths $v_i^-$. Draw $U$ uniformly on $[0,1)$ within the minus branch and let $Z_i$ count the points of $U+\mathbb Z$ in $I_i$. Each interval has length at most one, so its count is binary. Its conditional success probability is
+\[
+ \Pr(Z_i=1\mid B=-)=\sum_{k\in\mathbb Z}\int_0^1\mathbf1\{u+k\in I_i\}\,du
+ =\int_{\mathbb R}\mathbf1\{t\in I_i\}\,dt=v_i^- ,
+\]
+since $[k,k+1)$ partitions the line as $k$ varies. The total count on $[0,\mu)$ is $\lceil\mu-U\rceil\le\lceil\mu\rceil\le m-1$. Thus only the plus branch wins, giving $A=\alpha$, and~\eqref{eq:split} restores each original marginal.
+
+\emph{Endpoints and upper bound.} If $\alpha=0$, the prefix $j=K$ gives $\sum_i p_i\le m-1$. Use interval lengths $p_i$ in the same lattice construction. If $\alpha=1$, a maximizing prefix satisfies $P_{j_*}=j_*$, so at least $m$ marginals equal one. Finally, complementing all votes swaps wins with losses for odd $K$ and maps the marginals to $\mathbf1-\mathbf p$, giving the upper bound in~\eqref{eq:unequal}.
+
+\clearpage
+\subsection{Finite-ensemble examples}\label{app:finite-counts}
+\paragraph{Effect of unequal marginals.}
+$(.75,.75,.75)$ and $(.85,.85,.55)$ both average $.75$. The first vector gives $A_-=.625$. For the second, the two strongest voters are both correct with probability at least $.85+.85-1=.70$. The $j=2$ and $j=3$ terms in~\eqref{eq:unequal} are $.70$ and $.625$, respectively, so $.70$ is sharp.
+
+\paragraph{Joint feasibility.}
+At $p=.5$ and $\rho=-.4$, each pair has a valid law. The common moment $q=.15$ falls below $q_{\min}=1/6$ in~\eqref{eq:q-range}, so no three-classifier law realizes all three pairs.
+
+\paragraph{A decrease from three to five voters.}
+For $p=.7$, $q=.49$, Table~\ref{tab:three-joint} gives a minimum of $.73$ at $K=3$. At $K=5$, put probabilities $.30,.60,.10$ on $S=2,4,5$, respectively. They give $\mathbb E[S]=3.5$ and $\mathbb E[S(S-1)]=9.8$, as required by~\eqref{eq:count-lp}. This law loses exactly when $S=2$, so $A=.70$.
+
+To verify optimality, observe that $(s-4)(s-5)$ is at least six for $s=0,1,2$ and nonnegative for all other possible counts. Hence every feasible law satisfies
+\[
+ \Pr(S\le2)\le \frac{\mathbb E[(S-4)(S-5)]}{6}
+ =\frac{\mathbb E[S(S-1)]-8\mathbb E[S]+20}{6}=.30 .
+\]
+The construction attains this maximum loss probability.
+
+\subsection{Seven classifiers with unequal marginals}\label{app:seven-marginals}
+Set $p_i=.55+.05(i-1)$ for $i=1,\ldots,7$. With probability $.65$ draw independent indicators with these marginals. Otherwise draw a common uniform $U$ on $[0,1)$ and set $Z_i=\mathbf1\{U<p_i\}$. Thus $q_{ij}=.65p_ip_j+.35\min(p_i,p_j)$. The moment LP gives the following ranges for the same majority vote (rounded to six decimals).
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Known pair moments & Lower accuracy & Upper accuracy\\
+\midrule
+None & .475 & 1\\
+Six adjacent pairs $(i,i+1)$ & .497667 & 1\\
+All 21 pairs & .549958 & .931\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under the specified joint law, the independent branch has $\Pr(S\ge4)=.880275$. On the shared branch, at least four votes are correct exactly when $U<.70$, the fourth-largest marginal. The resulting accuracy is
+\[
+ A=.65(.880275)+.35(.70)=.81717875 .
+\]
