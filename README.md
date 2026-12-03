@@ -6,6 +6,18 @@ DSAA2011 · Fall 2026 · Task B, Project 2 · Group 09
 
 [已提交的课程 ZIP](submission/dist/09_taskB-project2.zip) · [英文论文](submission/dist/report_09_taskB-project2.pdf) · [中文论文](output/pdf/report_09_taskB-project2_zh.pdf) · [现场演示 PDF（43 页）](submission/dist/presentation_09_taskB-project2.pdf)
 
+## From the paper to the experiments · 论文自引与实验
+
+**Looking up a citation?** The [index for references 12–17](references/README.md#项目实验记录) pairs each source at the exact Git commit cited in the paper with the corresponding file in the course submission. References 12–13 cover development and pilot runs, 14 the frozen five-classifier evaluation, 15 the hidden-triple search, 16 the certification solver, and 17 the seven-classifier transfer study.
+
+| To check a result | Open the evidence | Recompute it |
+| --- | --- | --- |
+| Five classifiers, fixed marginals: query strategies on familiar and held-out families | [Experiment protocol and saved inputs](task_b2/research_extension/heldout_queries/实验说明.txt) | `python submission/reproduce.py --mode queries` |
+| Ref. 14: paired comparison of two Graph Double DQN policies on 384 five-classifier tasks | [Query costs by task and seed](task_b2/research_extension/graph_results/n5-costs.csv) | `python submission/reproduce.py --mode frozen-five` |
+| Ref. 17: transfer from five to seven classifiers | [Learning curves](task_RL/artifacts/verification/RG09/learning-curves.csv) · [Episode traces](task_RL/artifacts/verification/RG09/structural-costs.csv) | `python submission/reproduce.py --mode transfer-seven` |
+
+Run these commands from the repository root after installing the [Python dependencies](submission/dist/requirements_09_taskB-project2.txt). To inspect the results without running code, open the [executed notebook](submission/dist/project_09_taskB-project2.ipynb).
+
 ## 提交归档 · 2026-12-02
 
 | 用途 | 文件 |
@@ -14,7 +26,6 @@ DSAA2011 · Fall 2026 · Task B, Project 2 · Group 09
 | 编辑论文 | [中英文完整论文与 LaTeX 源稿](output/B2_Paper_and_LaTeX_EN_ZH.zip) |
 | 演示与排练 | [43 页 PowerPoint](output/presentation/Group_09_Ensemble_Voting_under_Dependence_Combined.pptx) · [Part 1–2 独立稿及备用页](output/presentation/Group_09_Parts_1-2_Majority_Accuracy.pptx) · [三分钟讲稿](output/presentation/Group_09_Parts_1-2_Three_Minute_Script.docx) |
 | 复现实验 | [已运行的 notebook](submission/dist/project_09_taskB-project2.ipynb) · [环境与复现说明](submission/README_SUBMISSION.txt) |
-| 查阅项目自身引用 [12]–[17] | [引用原件与提交包内复算材料对照](references/README.md#项目实验记录) |
 | 深入了解强化学习实验 | [查询建模与求解](task_extention/docs/project_report.md) · [五模型训练与七模型迁移](task_RL/docs/rl_query_training_study.md) |
 
 正式演示第 1–24 页为主讲，第 25–43 页为答疑。课程提交 ZIP 的 SHA-256 为 `7fa6b0efa5f5e712e9e0936bd900e43fd3134512c5117f18c4691ec5419bfe8c`。[归档说明](archive/README.md)
